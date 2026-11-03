@@ -1633,9 +1633,13 @@ function printReport(
         ? CATEGORY_ORDER.indexOf(c)
         : CATEGORY_ORDER.length;
 
+  // 100개부터는 "어떤 category에서 무너지는가"가 핵심이라, 아이템이 없는 category도
+  // 열을 비우지 않고 항상 보여준다 (n=0이면 "-").
   const categories =
     [
       ...new Set([
+        ...CATEGORY_ORDER,
+
         ...records.map(
           (r) => r.category,
         ),
@@ -1836,18 +1840,22 @@ function printReport(
                         ),
 
                       min:
-                        round(
-                          Math.min(
-                            ...vals,
-                          ),
-                        ),
+                        vals.length
+                          ? round(
+                            Math.min(
+                              ...vals,
+                            ),
+                          )
+                          : 0,
 
                       max:
-                        round(
-                          Math.max(
-                            ...vals,
-                          ),
-                        ),
+                        vals.length
+                          ? round(
+                            Math.max(
+                              ...vals,
+                            ),
+                          )
+                          : 0,
                     },
                   ];
                 },
@@ -1920,6 +1928,76 @@ function printReport(
     `  이미지 지표 기준: ${JSON.stringify(IMAGE_METRICS_CONFIG)}`,
   );
 
+  // 성공한 아이템이 없는 그룹(n=0 포함)은 평균/백분위가 의미 없으므로 "-"로 표시한다.
+  const orDash =
+    (
+      g: (typeof summary)[number],
+      v: string | number,
+    ) =>
+      g.success
+        ? v
+        : "-";
+
+  const percent =
+    (v: number) =>
+      `${(v * 100).toFixed(1)}%`;
+
+  // category별로 "어디서 무너지는가"를 한눈에 보는 핵심 표. 세부 지표는 아래 섹션에 있다.
+  console.log(
+    `\n[category별 핵심 지표]`,
+  );
+
+  header();
+
+  row(
+    "n",
+    summary.map(
+      (g) => g.total,
+    ),
+  );
+
+  row(
+    "Success Rate",
+    summary.map(
+      (g) =>
+        g.total
+          ? percent(g.success_rate)
+          : "-",
+    ),
+  );
+
+  row(
+    "Latency p50 (ms)",
+    summary.map(
+      (g) =>
+        orDash(g, g.latency_ms.p50),
+    ),
+  );
+
+  row(
+    "Latency p95 (ms)",
+    summary.map(
+      (g) =>
+        orDash(g, g.latency_ms.p95),
+    ),
+  );
+
+  for (
+    const k of CORE_METRIC_KEYS
+    ) {
+    row(
+      IMAGE_METRIC_LABELS[k],
+      summary.map(
+        (g) =>
+          orDash(g, g.image_metrics[k].avg),
+      ),
+    );
+  }
+
+  console.log(
+    `  * ${FOREGROUND_AREA_NOTE}`,
+  );
+
   console.log(
     `\n[생성 안정성] (재시도 정책 없음)`,
   );
@@ -1937,10 +2015,9 @@ function printReport(
     "Success Rate",
     summary.map(
       (g) =>
-        `${(
-          g.success_rate *
-          100
-        ).toFixed(1)}%`,
+        g.total
+          ? percent(g.success_rate)
+          : "-",
     ),
   );
 
@@ -1948,10 +2025,9 @@ function printReport(
     "Failure Rate",
     summary.map(
       (g) =>
-        `${(
-          g.failure_rate *
-          100
-        ).toFixed(1)}%`,
+        g.total
+          ? percent(g.failure_rate)
+          : "-",
     ),
   );
 
@@ -1973,7 +2049,7 @@ function printReport(
     "Latency p50 (ms)",
     summary.map(
       (g) =>
-        g.latency_ms.p50,
+        orDash(g, g.latency_ms.p50),
     ),
   );
 
@@ -1981,7 +2057,7 @@ function printReport(
     "Latency p95 (ms)",
     summary.map(
       (g) =>
-        g.latency_ms.p95,
+        orDash(g, g.latency_ms.p95),
     ),
   );
 
@@ -1989,7 +2065,7 @@ function printReport(
     "Latency max (ms)",
     summary.map(
       (g) =>
-        g.latency_ms.max,
+        orDash(g, g.latency_ms.max),
     ),
   );
 
@@ -2054,8 +2130,7 @@ function printReport(
     `Raw ${CONFIG.width}px`,
     summary.map(
       (g) =>
-        g.file_kb.raw
-        .toFixed(1),
+        orDash(g, g.file_kb.raw.toFixed(1)),
     ),
   );
 
@@ -2063,8 +2138,7 @@ function printReport(
     `Asset ${CONFIG.outputSize}px`,
     summary.map(
       (g) =>
-        g.file_kb.asset
-        .toFixed(1),
+        orDash(g, g.file_kb.asset.toFixed(1)),
     ),
   );
 
@@ -2072,8 +2146,7 @@ function printReport(
     `Preview ${CONFIG.previewSize}px`,
     summary.map(
       (g) =>
-        g.file_kb.preview
-        .toFixed(1),
+        orDash(g, g.file_kb.preview.toFixed(1)),
     ),
   );
 
@@ -2093,12 +2166,14 @@ function printReport(
 
       summary.map(
         (g) =>
-          g.image_metrics[
-            k
-            ].avg,
+          orDash(g, g.image_metrics[k].avg),
       ),
     );
   }
+
+  console.log(
+    `  * ${FOREGROUND_AREA_NOTE}`,
+  );
 
   console.log(
     `\n[아이템별 이미지 지표]`,
@@ -2199,7 +2274,7 @@ const IMAGE_METRIC_LABELS:
     "Foreground Color Count",
 
   foreground_area_ratio:
-    "Foreground Area Ratio",
+    "Foreground Area Ratio*",
 
   center_offset:
     "Center Offset",
@@ -2207,6 +2282,24 @@ const IMAGE_METRIC_LABELS:
   background_purity:
     "Background Purity",
 };
+
+/**
+ * Foreground Area Ratio는 흰 배경 임계값으로 전경을 나누기 때문에
+ * 흰 크림, 연회색 페이지처럼 밝은 피사체 부분을 배경으로 오판한다.
+ * 절대적인 "피사체 크기"가 아니라 버전 간 비교용 보조지표로만 본다.
+ */
+const FOREGROUND_AREA_NOTE =
+  "Foreground Area Ratio: 밝은 피사체 부분이 배경으로 잡혀 과소측정될 수 있다 — 절대 크기가 아니라 버전 간 비교용 보조지표";
+
+/** [category별 핵심 지표] 표에 넣는 이미지 지표. */
+const CORE_METRIC_KEYS: (keyof ImageMetrics)[] = [
+  "mean_saturation",
+  "high_saturation_pixel_ratio",
+  "top3_color_coverage",
+  "foreground_area_ratio",
+  "center_offset",
+  "background_purity",
+];
 
 const IMAGE_METRIC_SHORT:
   Record<
