@@ -85,6 +85,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -451,7 +452,37 @@ function imageSize(
  * v0.6.1-s2에서는 모델 단계(Style Spec)에서 subject size를 크게 유도하려 했고(효과 없음),
  * s3부터는 Style Spec에서 빼고 후처리 과제로 넘긴다.
  * post-processing 방식 자체는 v0.6.0과 동일하게 유지한다.
+ *
+ * 주의: sips(macOS Cocoa)는 --out 파일명의 한글을 NFD(자모 분리)로 바꿔서 저장한다.
+ * Node가 쓰는 raw/json은 NFC라 같은 아이템인데 파일명 인코딩이 섞이고, NFD 파일은
+ * 일부 앱에서 붙여넣기/업로드가 안 되거나 IDE 커밋 목록에서 누락된다.
+ * 그래서 sips는 ASCII 임시 파일로 쓰게 하고, Node에서 NFC 경로로 rename한다.
  */
+function sipsTo(
+  args: string[],
+  outPath: string,
+) {
+  const tmpPath =
+    join(
+      dirname(outPath),
+      `.sips-tmp-${process.pid}.${CONFIG.outputFormat}`,
+    );
+
+  execFileSync(
+    "sips",
+    [
+      ...args,
+      "--out",
+      tmpPath,
+    ],
+  );
+
+  renameSync(
+    tmpPath,
+    outPath.normalize("NFC"),
+  );
+}
+
 function postProcessImage(
   rawPath: string,
   assetPath: string,
@@ -475,8 +506,7 @@ function postProcessImage(
         String(side),
       ];
 
-  execFileSync(
-    "sips",
+  sipsTo(
     [
       ...squareArgs,
 
@@ -489,14 +519,11 @@ function postProcessImage(
       config.outputFormat,
 
       rawPath,
-
-      "--out",
-      assetPath,
     ],
+    assetPath,
   );
 
-  execFileSync(
-    "sips",
+  sipsTo(
     [
       "-z",
       String(config.previewSize),
@@ -507,10 +534,8 @@ function postProcessImage(
       config.outputFormat,
 
       assetPath,
-
-      "--out",
-      previewPath,
     ],
+    previewPath,
   );
 
   return {
