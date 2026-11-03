@@ -1,0 +1,519 @@
+{
+  "version": "icon-v0.6.1-s3",
+  "image_metrics_config": {
+    "backgroundMin": 235,
+    "pureWhiteMin": 250,
+    "highSaturation": 0.6,
+    "quantizeBits": 3,
+    "colorBinMinShare": 0.01
+  },
+  "groups": [
+    {
+      "group": "ALL",
+      "total": 5,
+      "success": 5,
+      "failure": 0,
+      "success_rate": 1,
+      "failure_rate": 0,
+      "latency_ms": {
+        "p50": 76779,
+        "p95": 82917,
+        "max": 82917
+      },
+      "peak_memory_gb": {
+        "p50": 10.8,
+        "p95": 10.8,
+        "max": 10.8
+      },
+      "file_kb": {
+        "raw": 376.78,
+        "asset": 113.98,
+        "preview": 3.66
+      },
+      "image_metrics": {
+        "mean_saturation": {
+          "avg": 0.531,
+          "p50": 0.509,
+          "min": 0.453,
+          "max": 0.65
+        },
+        "saturation_p90": {
+          "avg": 0.863,
+          "p50": 0.852,
+          "min": 0.733,
+          "max": 1
+        },
+        "high_saturation_pixel_ratio": {
+          "avg": 0.521,
+          "p50": 0.48,
+          "min": 0.367,
+          "max": 0.697
+        },
+        "top3_color_coverage": {
+          "avg": 0.686,
+          "p50": 0.668,
+          "min": 0.652,
+          "max": 0.755
+        },
+        "foreground_color_count": {
+          "avg": 12.8,
+          "p50": 13,
+          "min": 8,
+          "max": 15
+        },
+        "foreground_area_ratio": {
+          "avg": 0.041,
+          "p50": 0.04,
+          "min": 0.022,
+          "max": 0.063
+        },
+        "center_offset": {
+          "avg": 0.026,
+          "p50": 0.024,
+          "min": 0.014,
+          "max": 0.034
+        },
+        "background_purity": {
+          "avg": 0.998,
+          "p50": 0.998,
+          "min": 0.998,
+          "max": 0.999
+        }
+      }
+    },
+    {
+      "group": "FOOD",
+      "total": 1,
+      "success": 1,
+      "failure": 0,
+      "success_rate": 1,
+      "failure_rate": 0,
+      "latency_ms": {
+        "p50": 67517,
+        "p95": 67517,
+        "max": 67517
+      },
+      "peak_memory_gb": {
+        "p50": 10.8,
+        "p95": 10.8,
+        "max": 10.8
+      },
+      "file_kb": {
+        "raw": 365.5,
+        "asset": 110.8,
+        "preview": 3.5
+      },
+      "image_metrics": {
+        "mean_saturation": {
+          "avg": 0.65,
+          "p50": 0.65,
+          "min": 0.65,
+          "max": 0.65
+        },
+        "saturation_p90": {
+          "avg": 0.916,
+          "p50": 0.916,
+          "min": 0.916,
+          "max": 0.916
+        },
+        "high_saturation_pixel_ratio": {
+          "avg": 0.697,
+          "p50": 0.697,
+          "min": 0.697,
+          "max": 0.697
+        },
+        "top3_color_coverage": {
+          "avg": 0.652,
+          "p50": 0.652,
+          "min": 0.652,
+          "max": 0.652
+        },
+        "foreground_color_count": {
+          "avg": 13,
+          "p50": 13,
+          "min": 13,
+          "max": 13
+        },
+        "foreground_area_ratio": {
+          "avg": 0.063,
+          "p50": 0.063,
+          "min": 0.063,
+          "max": 0.063
+        },
+        "center_offset": {
+          "avg": 0.034,
+          "p50": 0.034,
+          "min": 0.034,
+          "max": 0.034
+        },
+        "background_purity": {
+          "avg": 0.998,
+          "p50": 0.998,
+          "min": 0.998,
+          "max": 0.998
+        }
+      }
+    },
+    {
+      "group": "PLACE",
+      "total": 0,
+      "success": 0,
+      "failure": 0,
+      "success_rate": 0,
+      "failure_rate": 0,
+      "latency_ms": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "peak_memory_gb": null,
+      "file_kb": {
+        "raw": 0,
+        "asset": 0,
+        "preview": 0
+      },
+      "image_metrics": {
+        "mean_saturation": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        },
+        "saturation_p90": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        },
+        "high_saturation_pixel_ratio": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        },
+        "top3_color_coverage": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        },
+        "foreground_color_count": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        },
+        "foreground_area_ratio": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        },
+        "center_offset": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        },
+        "background_purity": {
+          "avg": 0,
+          "p50": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    {
+      "group": "OBJECT",
+      "total": 1,
+      "success": 1,
+      "failure": 0,
+      "success_rate": 1,
+      "failure_rate": 0,
+      "latency_ms": {
+        "p50": 82917,
+        "p95": 82917,
+        "max": 82917
+      },
+      "peak_memory_gb": {
+        "p50": 10.8,
+        "p95": 10.8,
+        "max": 10.8
+      },
+      "file_kb": {
+        "raw": 352.7,
+        "asset": 104.1,
+        "preview": 3.1
+      },
+      "image_metrics": {
+        "mean_saturation": {
+          "avg": 0.496,
+          "p50": 0.496,
+          "min": 0.496,
+          "max": 0.496
+        },
+        "saturation_p90": {
+          "avg": 0.813,
+          "p50": 0.813,
+          "min": 0.813,
+          "max": 0.813
+        },
+        "high_saturation_pixel_ratio": {
+          "avg": 0.48,
+          "p50": 0.48,
+          "min": 0.48,
+          "max": 0.48
+        },
+        "top3_color_coverage": {
+          "avg": 0.69,
+          "p50": 0.69,
+          "min": 0.69,
+          "max": 0.69
+        },
+        "foreground_color_count": {
+          "avg": 13,
+          "p50": 13,
+          "min": 13,
+          "max": 13
+        },
+        "foreground_area_ratio": {
+          "avg": 0.041,
+          "p50": 0.041,
+          "min": 0.041,
+          "max": 0.041
+        },
+        "center_offset": {
+          "avg": 0.034,
+          "p50": 0.034,
+          "min": 0.034,
+          "max": 0.034
+        },
+        "background_purity": {
+          "avg": 0.998,
+          "p50": 0.998,
+          "min": 0.998,
+          "max": 0.998
+        }
+      }
+    },
+    {
+      "group": "NATURE",
+      "total": 1,
+      "success": 1,
+      "failure": 0,
+      "success_rate": 1,
+      "failure_rate": 0,
+      "latency_ms": {
+        "p50": 76779,
+        "p95": 76779,
+        "max": 76779
+      },
+      "peak_memory_gb": {
+        "p50": 10.8,
+        "p95": 10.8,
+        "max": 10.8
+      },
+      "file_kb": {
+        "raw": 350.2,
+        "asset": 107.5,
+        "preview": 3.4
+      },
+      "image_metrics": {
+        "mean_saturation": {
+          "avg": 0.453,
+          "p50": 0.453,
+          "min": 0.453,
+          "max": 0.453
+        },
+        "saturation_p90": {
+          "avg": 0.733,
+          "p50": 0.733,
+          "min": 0.733,
+          "max": 0.733
+        },
+        "high_saturation_pixel_ratio": {
+          "avg": 0.367,
+          "p50": 0.367,
+          "min": 0.367,
+          "max": 0.367
+        },
+        "top3_color_coverage": {
+          "avg": 0.668,
+          "p50": 0.668,
+          "min": 0.668,
+          "max": 0.668
+        },
+        "foreground_color_count": {
+          "avg": 15,
+          "p50": 15,
+          "min": 15,
+          "max": 15
+        },
+        "foreground_area_ratio": {
+          "avg": 0.022,
+          "p50": 0.022,
+          "min": 0.022,
+          "max": 0.022
+        },
+        "center_offset": {
+          "avg": 0.024,
+          "p50": 0.024,
+          "min": 0.024,
+          "max": 0.024
+        },
+        "background_purity": {
+          "avg": 0.999,
+          "p50": 0.999,
+          "min": 0.999,
+          "max": 0.999
+        }
+      }
+    },
+    {
+      "group": "ANIMAL",
+      "total": 1,
+      "success": 1,
+      "failure": 0,
+      "success_rate": 1,
+      "failure_rate": 0,
+      "latency_ms": {
+        "p50": 81163,
+        "p95": 81163,
+        "max": 81163
+      },
+      "peak_memory_gb": {
+        "p50": 10.8,
+        "p95": 10.8,
+        "max": 10.8
+      },
+      "file_kb": {
+        "raw": 429.1,
+        "asset": 128.4,
+        "preview": 4.3
+      },
+      "image_metrics": {
+        "mean_saturation": {
+          "avg": 0.509,
+          "p50": 0.509,
+          "min": 0.509,
+          "max": 0.509
+        },
+        "saturation_p90": {
+          "avg": 1,
+          "p50": 1,
+          "min": 1,
+          "max": 1
+        },
+        "high_saturation_pixel_ratio": {
+          "avg": 0.48,
+          "p50": 0.48,
+          "min": 0.48,
+          "max": 0.48
+        },
+        "top3_color_coverage": {
+          "avg": 0.755,
+          "p50": 0.755,
+          "min": 0.755,
+          "max": 0.755
+        },
+        "foreground_color_count": {
+          "avg": 8,
+          "p50": 8,
+          "min": 8,
+          "max": 8
+        },
+        "foreground_area_ratio": {
+          "avg": 0.04,
+          "p50": 0.04,
+          "min": 0.04,
+          "max": 0.04
+        },
+        "center_offset": {
+          "avg": 0.023,
+          "p50": 0.023,
+          "min": 0.023,
+          "max": 0.023
+        },
+        "background_purity": {
+          "avg": 0.998,
+          "p50": 0.998,
+          "min": 0.998,
+          "max": 0.998
+        }
+      }
+    },
+    {
+      "group": "ACTIVITY",
+      "total": 1,
+      "success": 1,
+      "failure": 0,
+      "success_rate": 1,
+      "failure_rate": 0,
+      "latency_ms": {
+        "p50": 71100,
+        "p95": 71100,
+        "max": 71100
+      },
+      "peak_memory_gb": {
+        "p50": 10.8,
+        "p95": 10.8,
+        "max": 10.8
+      },
+      "file_kb": {
+        "raw": 386.4,
+        "asset": 119.1,
+        "preview": 4
+      },
+      "image_metrics": {
+        "mean_saturation": {
+          "avg": 0.549,
+          "p50": 0.549,
+          "min": 0.549,
+          "max": 0.549
+        },
+        "saturation_p90": {
+          "avg": 0.852,
+          "p50": 0.852,
+          "min": 0.852,
+          "max": 0.852
+        },
+        "high_saturation_pixel_ratio": {
+          "avg": 0.579,
+          "p50": 0.579,
+          "min": 0.579,
+          "max": 0.579
+        },
+        "top3_color_coverage": {
+          "avg": 0.663,
+          "p50": 0.663,
+          "min": 0.663,
+          "max": 0.663
+        },
+        "foreground_color_count": {
+          "avg": 15,
+          "p50": 15,
+          "min": 15,
+          "max": 15
+        },
+        "foreground_area_ratio": {
+          "avg": 0.039,
+          "p50": 0.039,
+          "min": 0.039,
+          "max": 0.039
+        },
+        "center_offset": {
+          "avg": 0.014,
+          "p50": 0.014,
+          "min": 0.014,
+          "max": 0.014
+        },
+        "background_purity": {
+          "avg": 0.998,
+          "p50": 0.998,
+          "min": 0.998,
+          "max": 0.998
+        }
+      }
+    }
+  ]
+}
