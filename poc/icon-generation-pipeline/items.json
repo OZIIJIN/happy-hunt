@@ -1,17 +1,332 @@
 [
   {
-    "name": "딸기 케이크",
-    "evidence": "딸기가 올라간 케이크를 먹었다",
+    "name": "라떼",
+    "evidence": "따뜻한 라떼",
     "category": "FOOD",
-    "visual_description": "생크림 케이크 위에 붉은 딸기가 올라가 있다",
+    "visual_description": "흰색 우유 바탕에, 옅은 갈색 커피 크레마가 윗부분에 덮여 있다. 컵 가장자리에 작은 얼룩이 있다.",
     "uniqueness": "SPECIFIC"
   },
   {
-    "name": "책",
-    "evidence": "좋아하는 책 읽었어",
-    "category": "OBJECT",
-    "visual_description": "펼쳐진 하드커버 책, 종이 페이지가 살짝 넘겨져 있다",
+    "name": "된장찌개",
+    "evidence": "된장찌개",
+    "category": "FOOD",
+    "visual_description": "뽀얀 국물에 두부, 칼국수, 무가 담긴 뚝배기",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "딸기 케이크",
+    "evidence": "딸기 케이크",
+    "category": "FOOD",
+    "visual_description": "빨간 딸기가 얹힌 부드러운 생크림 케이크. 겉면은 은은한 황금빛을 띠고 있다.",
+    "uniqueness": "DISTINCTIVE"
+  },
+  {
+    "name": "삼각김밥",
+    "evidence": "삼각 김밥, 밥 포권, 김 포권, 참치 마요",
+    "category": "FOOD",
+    "visual_description": "삼각형의 밥과 김, 가운데 참치 마요네즈가 들어간 모습.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "참치마요",
+    "evidence": "참치 마요네즈가",
+    "category": "FOOD",
+    "visual_description": "둥근 모양의 참치 마요네즈.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "김치전",
+    "evidence": "김치전",
+    "category": "FOOD",
+    "visual_description": "황금빛 김치 반죽에 김치가 섞인 튀김. 튀김옷이 바삭하고, 김치에서 윤기가 흐른다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "막걸리",
+    "evidence": "막걸리",
+    "category": "FOOD",
+    "visual_description": "투명하고 옅은 노란색의 막걸리. 잔에 담겨 있고, 잔 주변에 거품이 일고 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "붕어빵",
+    "evidence": "사 먹은 붕어빵",
+    "category": "FOOD",
+    "visual_description": "황금색 빵 속에 팥 앙금이 가득 들어있는 붕어 모양의 간식. 팥 앙금이 살짝 터져나온 모습.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "첫눈",
+    "evidence": "첫눈 오는 날",
+    "category": "NATURE",
+    "visual_description": "하얀 눈송이들이 흩날리는 모습. 눈이 쌓인 풍경.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "어묵",
+    "evidence": "어묵 국물",
+    "category": "FOOD",
+    "visual_description": "따뜻한 어묵 국물에 든 어묵. 젓가락으로 어묵을 집어 먹는 모습.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "흑돼지",
+    "evidence": "흑돼지 구이",
+    "category": "FOOD",
+    "visual_description": "윤기 있는 흑돼지 한 점, 숯불에 구워진 겉면의 갈색",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "초코라떼",
+    "evidence": "초코라떼 한 잔",
+    "category": "FOOD",
+    "visual_description": "따뜻한 컵에 담긴 초콜릿 음료. 옅은 갈색의 우유 위에 초콜릿 시럽이 뿌려져 있고, 옅은 초콜릿 가루가 흩뿌려져 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "삼겹살",
+    "evidence": "아빠가 구워준 삼겹살",
+    "category": "FOOD",
+    "visual_description": "윤기가 흐르는 삼겹살 한 점, 숯불에 구워지는 모습",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "상추",
+    "evidence": "상추쌈",
+    "category": "FOOD",
+    "visual_description": "잎이 싱싱한 녹색 상추 한 쌈",
     "uniqueness": "GENERIC"
+  },
+  {
+    "name": "흑임자라떼",
+    "evidence": "흑임자라떼",
+    "category": "FOOD",
+    "visual_description": "진한 검은색 라떼 위에 흑임자 가루가 흩뿌려져 있고, 흑임자 가루가 몽글몽글하게 올라온 모습",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "만두",
+    "evidence": "만두를 쪄 먹으니",
+    "category": "FOOD",
+    "visual_description": "황금빛 만두가 屉에서 蒸騰하고 있다. 湯汁가 고우고, 餡이 豐潤하다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "마라탕",
+    "evidence": "먹은 마라탕",
+    "category": "FOOD",
+    "visual_description": "빨간색 국물에 다양한 토핑이 담긴 탕. 면과 고기, 채소가 섞여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "수박",
+    "evidence": "수박 한 조각",
+    "category": "FOOD",
+    "visual_description": "빨간색 수박 과육과 노란색 씨앗이 보이는 둥근 수박 조각",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "국물",
+    "evidence": "투명하고 윤기 있는 국물",
+    "category": "OBJECT",
+    "visual_description": "둥글고 약간 솟아오른 모양의 투명한 국물. 표면에 얇은 윤기가 흐른다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "통닭",
+    "evidence": "구운 통닭",
+    "category": "FOOD",
+    "visual_description": "황금빛 튀김가루를 뒤집은 통닭. 닭다리와 닭날개 일부가 노릇하게 구워져 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "계란말이",
+    "evidence": "계란말이",
+    "category": "FOOD",
+    "visual_description": "부드러운 노란색 계란말이. 얇게 썰린 채소가 섞여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "산 붕어빵",
+    "evidence": "산 붕어빵 세 마리를",
+    "category": "FOOD",
+    "visual_description": "작은 붕어 모양의 튀김 3개. 팥 앙금이 들어있고, 팥의 붉은 색이 튀김 껍질에 보인다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "놀이터",
+    "evidence": "오랜만에 간 동네 놀이터",
+    "category": "PLACE",
+    "visual_description": "녹색 잔디밭 위에 빨간색 그네와 미끄럼틀이 있는 놀이터. 아이들이 놀고 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "그네",
+    "evidence": "그네에 앉아서",
+    "category": "OBJECT",
+    "visual_description": "빨간색 그네. 쇠 지지대가 보인다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "서점",
+    "evidence": "작은 서점에서",
+    "category": "PLACE",
+    "visual_description": "낡은 나무 책장과 책들이 가득한 작은 서점",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "도시 야경",
+    "evidence": "도시 야경을 봤는데",
+    "category": "PLACE",
+    "visual_description": "높이 솟은 건물들의 반짝이는 불빛이 어두운 하늘에 펼쳐진 모습. 빛나는 도시의 풍경.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "골목",
+    "evidence": "오래된 골목 사이 카페",
+    "category": "PLACE",
+    "visual_description": "좁고 구불구불한 골목길. 벽에는 오래된 간판이 붙어 있고, 골목 양쪽으로 작은 카페들이 자리 잡고 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "나무 테이블",
+    "evidence": "낡은 나무 테이블",
+    "category": "OBJECT",
+    "visual_description": "낡은 나무로 만들어진 테이블. 표면에는 긁힘과 흠집이 많고, 나무색은 어둡다. 테이블 위에는 커피잔이 놓여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "커피",
+    "evidence": "커피를 마셨다",
+    "category": "FOOD",
+    "visual_description": "따뜻한 커피잔. 커피는 진한 갈색을 띠고 있으며, 컵 안에서 부드럽게 흔들린다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "바다",
+    "evidence": "바다가 보이는",
+    "category": "PLACE",
+    "visual_description": "푸른 물결이 부서지는 넓은 바다",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "벤치",
+    "evidence": "벤치에 앉아",
+    "category": "OBJECT",
+    "visual_description": "나무로 된 벤치, 낡은 모습",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "도서관",
+    "evidence": "대학 때 자주 가던 도서관",
+    "category": "PLACE",
+    "visual_description": "높은 천장과 책장으로 가득 찬 공간. 책상과 의자가 놓여 있고, 조명이 밝게 비추고 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "열람실",
+    "evidence": "대학 때 자주 가던 도서관 열람실",
+    "category": "PLACE",
+    "visual_description": "개별적인 책상과 의자가 배치된 조용한 공간. 책상 위에는 책과 필기가 놓여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "루프탑 바",
+    "evidence": "새로 생긴 루프탑 바",
+    "category": "PLACE",
+    "visual_description": "도시의 야경을 바라보는 루프탑 바. 붉은색 조명이 켜진 바 테이블과 의자가 놓여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "노을",
+    "evidence": "노을을 배경으로",
+    "category": "NATURE",
+    "visual_description": "하늘을 붉게 물들이는 노을. 구름이 붉은색과 주황색으로 물들어 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "봉숭아",
+    "evidence": "봉숭아",
+    "category": "NATURE",
+    "visual_description": "붉은 꽃잎을 가진 작은 봉숭아 꽃. 꽃잎은 부드럽고 겹겹이 쌓여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "정상",
+    "evidence": "등산 정상",
+    "category": "PLACE",
+    "visual_description": "높은 바위 꼭대기에 서 있는 단단한 돌덩이",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "구름",
+    "evidence": "구름바다",
+    "category": "NATURE",
+    "visual_description": "하늘에 떠 있는 뭉게뭉게 솜처럼 보이는 흰색 구름",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "벽화",
+    "evidence": "오래된 목욕탕 벽화",
+    "category": "OBJECT",
+    "visual_description": "흐릿한 색감의 전통적인 그림. 사람들의 모습과 꽃무늬가 그려져 있다. 벽에 붙어 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "동네 빵집",
+    "evidence": "작은 동네 빵집 앞",
+    "category": "PLACE",
+    "visual_description": "작고 아담한 빵집 외관. 창가에 놓인 빵 진열대와 빨간 간판이 보인다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "빵",
+    "evidence": "고소한 빵",
+    "category": "FOOD",
+    "visual_description": "둥근 모양의 노란색 빵. 빵 표면에 고소한 식감의 빵가루가 묻어있다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "별",
+    "evidence": "별이",
+    "category": "NATURE",
+    "visual_description": "작고 빛나는 푸른색 점",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "학교",
+    "evidence": "학교 앞",
+    "category": "PLACE",
+    "visual_description": "단순한 사각형 건물 형태, 학교 문이 약간 열려 있음.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "분식집",
+    "evidence": "분식집",
+    "category": "PLACE",
+    "visual_description": "간단한 간판이 달린 작은 건물. 튀김 기름이 뚝뚝 떨어지는 모습.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "온천",
+    "evidence": "처음 가본 온천",
+    "category": "PLACE",
+    "visual_description": "푸른색 타일로 덮인 넓은 욕조, 욕조 주변에 나무 의자 여러 개, 욕조 위로 흰색 덮개",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "설경",
+    "evidence": "창밖 설경",
+    "category": "NATURE",
+    "visual_description": "하얀 눈으로 덮인 산, 눈 덮인 나무, 멀리 보이는 푸른 하늘",
+    "uniqueness": "DISTINCTIVE"
+  },
+  {
+    "name": "회전목마",
+    "evidence": "놀이공원 회전목마 앞에서",
+    "category": "OBJECT",
+    "visual_description": "빨간색과 파란색의 회전목마. 둥근 형태의 탑에 좌석이 달려있고, 탑 위에는 빛나는 장식과 톱니바퀴가 보인다.",
+    "uniqueness": "SPECIFIC"
   },
   {
     "name": "강아지",
@@ -21,17 +336,367 @@
     "uniqueness": "SPECIFIC"
   },
   {
-    "name": "노을",
-    "evidence": "노을 봤어",
+    "name": "벚꽃",
+    "evidence": "핀 벚꽃이",
     "category": "NATURE",
-    "visual_description": "붉게 물든 하늘, 어스름한 빛깔",
+    "visual_description": "하얀 꽃잎이 흩날리는 벚꽃 한 송이",
     "uniqueness": "SPECIFIC"
   },
   {
-    "name": "수영",
-    "evidence": "수영을 마치고",
-    "category": "ACTIVITY",
-    "visual_description": "푸른 수영장 물결 위로 팔을 뻗어 헤엄치는 모습",
+    "name": "호수",
+    "evidence": "호수를 걷는데",
+    "category": "PLACE",
+    "visual_description": "잔잔한 호수 표면에 햇빛이 반사되는 모습. 호숫가에는 푸른 풀이 자라고 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "밤바람",
+    "evidence": "시원한 밤바람",
+    "category": "OBJECT",
+    "visual_description": "흐르는 바람, 어두운 하늘 아래 흩날리는 얇은 먼지",
     "uniqueness": "GENERIC"
+  },
+  {
+    "name": "눈길",
+    "evidence": "아무도 안 밟은 눈길을 처음 걸었다",
+    "category": "NATURE",
+    "visual_description": "하얗게 덮인 눈길. 눈결림이 희미하게 보인다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "가을",
+    "evidence": "가을 단풍",
+    "category": "NATURE",
+    "visual_description": "붉은색과 노란색 단풍잎이 흩날리는 모습",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "단풍",
+    "evidence": "가을 단풍",
+    "category": "NATURE",
+    "visual_description": "단풍잎이 흩날리는 나무",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "바닷가",
+    "evidence": "바닷가에서",
+    "category": "PLACE",
+    "visual_description": "푸른 바다와 하얀 모래사장, 파도가 부서지는 모습",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "별똥별",
+    "evidence": "별똥별 하나",
+    "category": "NATURE",
+    "visual_description": "파란색 빛을 내며 하늘을 가로지르는 꼬리가 긴 별 모양",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "흙",
+    "evidence": "흙냄새가",
+    "category": "NATURE",
+    "visual_description": "갈색의 흙덩이, 흙먼지가 살짝 묻어 있음",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "하늘",
+    "evidence": "노을이 지는 하늘",
+    "category": "NATURE",
+    "visual_description": "붉은색과 주황색으로 물든 구름",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "창문",
+    "evidence": "겨울 아침 창문에",
+    "category": "OBJECT",
+    "visual_description": "투명한 유리창, 창틀, 창문 밖으로 보이는 희미한 빛",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "모양",
+    "evidence": "성",
+    "category": "OBJECT",
+    "visual_description": "둥근 형태의 흙덩이, 흙의 질감",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "벚꽃잎",
+    "evidence": "흩날리는 벚꽃잎",
+    "category": "OBJECT",
+    "visual_description": "하얀색 벚꽃잎이 가볍게 날리고 있습니다. 잎맥이 선명하게 보입니다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "산 정상",
+    "evidence": "산 정상에서",
+    "category": "PLACE",
+    "visual_description": "높은 곳에 있는 바위산의 꼭대기. 푸른 하늘과 구름이 보인다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "물",
+    "evidence": "마신 물",
+    "category": "OBJECT",
+    "visual_description": "투명하고 깨끗한 액체. 컵 안에 담겨 있다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "보름달",
+    "evidence": "보름달",
+    "category": "NATURE",
+    "visual_description": "완전히 둥근 달, 밝은 노란색",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "필름 카메라",
+    "evidence": "옛날에 쓰던 필름 카메라",
+    "category": "OBJECT",
+    "visual_description": "빈티지한 느낌의 흑백 필름 카메라. 렌즈는 약간 낡았고, 금속 프레임에 작은 스크래치가 있습니다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "사진",
+    "evidence": "오랜만에 사진을 찍었다",
+    "category": "ACTIVITY",
+    "visual_description": "색깔이 옅은 흑백 사진. 빛이 부드럽게 퍼져 있습니다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "일기장",
+    "evidence": "낡은 일기장을 정리하다",
+    "category": "OBJECT",
+    "visual_description": "노란색 바탕의 낡은 책. 낡은 종이 재질, 펜으로 쓴 글씨가 일부 지워짐. 낡은 끈으로 묶여 있음.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "그림",
+    "evidence": "어릴 적 그림을 발견하고",
+    "category": "OBJECT",
+    "visual_description": "색연필로 그린 단순한 풍경화. 하늘, 나무, 집이 그려져 있음. 그림의 색은 약간 바랬다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "손목시계",
+    "evidence": "손목시계를",
+    "category": "OBJECT",
+    "visual_description": "금빛 밴드와 검은색 아라비아 숫자 시계판. 얇고 반짝이는 금속 케이스.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "노란 우산",
+    "evidence": "새로 산 노란 우산을 쓰고",
+    "category": "OBJECT",
+    "visual_description": "둥근 형태의 노란색 우산. 우산의 가장자리가 약간 둥글게 처리되어 있습니다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "라디오",
+    "evidence": "오래된 라디오",
+    "category": "OBJECT",
+    "visual_description": "녹이 슬고 낡은 나무 케이스를 가진 흑백 라디오. 스피커는 약간 기울어져 있고, 턴테이블은 멈춰 있습니다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "립스틱",
+    "evidence": "첫 월급으로 산 립스틱",
+    "category": "OBJECT",
+    "visual_description": "빨간색 립스틱, 금색 뚜껑",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "손편지",
+    "evidence": "손편지를",
+    "category": "OBJECT",
+    "visual_description": "노란색 종이 바탕에, 옅은 파란색 잉크로 쓰여진 편지. 편지 봉투에는 손글씨로 이름과 주소가 적혀 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "곰인형",
+    "evidence": "낡은 곰인형",
+    "category": "OBJECT",
+    "visual_description": "따뜻한 느낌의 낡은 곰인형. 솜이 살짝 나와 있고, 한쪽 눈이 달려 있습니다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "만년필",
+    "evidence": "새로 산 만년필",
+    "category": "OBJECT",
+    "visual_description": "검은색 깃털 모양 닙이 달린 만년필. 금속 케이스로 덮여 있고, 뚜껑에는 작은 로고가 새겨져 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "운동화",
+    "evidence": "오래 신은 운동화",
+    "category": "OBJECT",
+    "visual_description": "낡은 흰색 운동화, 끈이 풀려 있고 약간 더러움",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "도자기 인형",
+    "evidence": "산 작은 도자기 인형",
+    "category": "OBJECT",
+    "visual_description": "작은 크기의 도자기 인형. 옅은 파란색 바탕에 흰색 옷을 입고 있습니다. 머리에는 작은 꽃 모양의 장식이 달려있습니다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "랜턴",
+    "evidence": "산 랜턴",
+    "category": "OBJECT",
+    "visual_description": "나무로 만들어진 둥근 랜턴. 랜턴 뚜껑에는 작은 구멍이 여러 개 뚫려 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "만능키",
+    "evidence": "아빠가 쓰던 낡은 만능키를 정리하다 발견했다.",
+    "category": "OBJECT",
+    "visual_description": "녹슨 금속 재질의 만능키. 여러 개의 톱니바퀴와 쇠 핀이 달려있고, 손잡이에는 작은 흠집이 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "LP판",
+    "evidence": "오래된 LP판",
+    "category": "OBJECT",
+    "visual_description": "노란색과 검은색으로 된 LP판. 표면에 약간의 스크래치가 보인다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "턴테이블",
+    "evidence": "턴테이블에 올리고",
+    "category": "OBJECT",
+    "visual_description": "검은색 턴테이블. 턴테이블 위에는 LP판이 놓여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "니트 스웨터",
+    "evidence": "새로 산 니트 스웨터",
+    "category": "OBJECT",
+    "visual_description": "부드러운 느낌의 짙은 회색 니트 스웨터. 목선 부분에 꽈배기 무늬가 있습니다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "길고양이",
+    "evidence": "길고양이",
+    "category": "ANIMAL",
+    "visual_description": "황갈색 털을 가진, 웅크리고 앉아있는 고양이. 털이 약간 헝클어져 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "꼬리",
+    "evidence": "꼬리를",
+    "category": "OBJECT",
+    "visual_description": "흰색 털이 있는 강아지의 꼬리. 위로 솟아 있고, 약간 꼬여 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "선물",
+    "evidence": "깜짝 선물",
+    "category": "OBJECT",
+    "visual_description": "포장된 상자, 리본으로 장식됨",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "유기견",
+    "evidence": "처음 만난 유기견",
+    "category": "ANIMAL",
+    "visual_description": "작고 털이 복슬복슬한 갈색 강아지, 큰 눈망울, 약간 젖은 귀",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "앵무새",
+    "evidence": "앵무새가",
+    "category": "ANIMAL",
+    "visual_description": "푸른 깃털을 가진 작은 새. 둥근 눈과 쫑긋한 코가 특징이다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "사진첩",
+    "evidence": "옛날 사진첩을",
+    "category": "OBJECT",
+    "visual_description": "낡은 나무 액자에 닫힌 낡은 사진첩. 낡은 종이 표면과 금색 장식이 약간 벗겨진 모습.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "여행지",
+    "evidence": "여행지에서",
+    "category": "PLACE",
+    "visual_description": "푸른 하늘 아래 펼쳐진 산과 바다의 풍경. 옅은 안개가 드리워져 있다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "냉장고",
+    "evidence": "냉장고에 붙였다",
+    "category": "OBJECT",
+    "visual_description": "흰색 냉장고에 붙여진 스티커. 스티커는 단순한 도형으로 이루어져 있다.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "고양이",
+    "evidence": "고양이가",
+    "category": "ANIMAL",
+    "visual_description": "하얀색 털을 가진 귀여운 고양이",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "자전거",
+    "evidence": "오랜만에 자전거를 타고",
+    "category": "OBJECT",
+    "visual_description": "빨간색 프레임의 자전거, 튼튼한 타이어, 헬멧",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "한강",
+    "evidence": "한강을 달리는데",
+    "category": "PLACE",
+    "visual_description": "푸른 강물, 강변을 따라 늘어선 나무들, 멀리 보이는 빌딩",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "보드게임",
+    "evidence": "보드게임을",
+    "category": "OBJECT",
+    "visual_description": "색색이 칠해진 나무 보드와 카드들이 놓여 있는 모습. 카드들은 다양한 그림과 글자로 장식되어 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "클라이밍",
+    "evidence": "처음으로 도전한 클라이밍",
+    "category": "ACTIVITY",
+    "visual_description": "미끄러운 암벽, 땀을 흘리는 사람의 손, 밧줄",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "노래방",
+    "evidence": "오랜만에 노래방에서",
+    "category": "PLACE",
+    "visual_description": "밝은 조명 아래, 여러 개의 마이크와 스피커가 있는 방. 벽에는 다양한 노래 목록이 표시되어 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "완성작",
+    "evidence": "완성작을 보고",
+    "category": "OBJECT",
+    "visual_description": "완성된 그림의 모습. 섬세한 묘사와 구도가 드러난다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "수영장",
+    "evidence": "푸른색 타일로 덮인 수영장, 주변에 의자와 선베드가 놓여 있다.",
+    "category": "PLACE",
+    "visual_description": "푸른색 타일 수영장, 주변에 의자와 선베드",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "자유형",
+    "evidence": "수영장에서 자유형을 하고 있다.",
+    "category": "ACTIVITY",
+    "visual_description": "사람이 물속에서 팔을 젓고 있다.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "도예 체험",
+    "evidence": "도예 체험",
+    "category": "ACTIVITY",
+    "visual_description": "손으로 흙을 빚어 만드는 도자기를 들고 있는 모습. 흙이 약간 젖어 있고, 도자기는 흰색이다.",
+    "uniqueness": "SPECIFIC"
   }
 ]

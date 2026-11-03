@@ -26,5 +26,20 @@
   "preview_path": "generated-icons/icon-v0.6.0/05-수영.64.png",
   "latency_ms": 70722,
   "load_duration_ms": 44,
-  "created_at": "2026-11-03T04:29:19.031Z"
+  "created_at": "2026-11-03T04:29:19.031Z",
+  "file_kb": {
+    "raw": 337.6,
+    "asset": 104.1,
+    "preview": 3.7
+  },
+  "image_metrics": {
+    "mean_saturation": 0.577,
+    "saturation_p90": 0.839,
+    "high_saturation_pixel_ratio": 0.493,
+    "top3_color_coverage": 0.648,
+    "foreground_color_count": 8,
+    "foreground_area_ratio": 0.163,
+    "center_offset": 0.073,
+    "background_purity": 0.994
+  }
 }

@@ -26,5 +26,20 @@
   "preview_path": "generated-icons/icon-v0.6.0/02-책.64.png",
   "latency_ms": 76057,
   "load_duration_ms": 52,
-  "created_at": "2026-11-03T04:25:51.261Z"
+  "created_at": "2026-11-03T04:25:51.261Z",
+  "file_kb": {
+    "raw": 277.8,
+    "asset": 87.2,
+    "preview": 3.2
+  },
+  "image_metrics": {
+    "mean_saturation": 0.453,
+    "saturation_p90": 0.536,
+    "high_saturation_pixel_ratio": 0.046,
+    "top3_color_coverage": 0.863,
+    "foreground_color_count": 8,
+    "foreground_area_ratio": 0.203,
+    "center_offset": 0.014,
+    "background_purity": 0.983
+  }
 }

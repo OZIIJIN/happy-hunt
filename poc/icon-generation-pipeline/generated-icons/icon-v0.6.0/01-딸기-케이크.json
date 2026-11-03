@@ -26,5 +26,20 @@
   "preview_path": "generated-icons/icon-v0.6.0/01-딸기-케이크.64.png",
   "latency_ms": 64535,
   "load_duration_ms": 48,
-  "created_at": "2026-11-03T04:24:35.143Z"
+  "created_at": "2026-11-03T04:24:35.143Z",
+  "file_kb": {
+    "raw": 361.1,
+    "asset": 112.7,
+    "preview": 3.9
+  },
+  "image_metrics": {
+    "mean_saturation": 0.642,
+    "saturation_p90": 0.93,
+    "high_saturation_pixel_ratio": 0.694,
+    "top3_color_coverage": 0.573,
+    "foreground_color_count": 12,
+    "foreground_area_ratio": 0.158,
+    "center_offset": 0.045,
+    "background_purity": 0.972
+  }
 }

@@ -1,7 +1,27 @@
 /**
- * POC (Happy-Hunt v0.6.0): 아이템 추출 파이프라인의 최종 아이템(Stage 3 결과)을
- * 수집용 아이콘 이미지로 변환하는 첫 번째 Text-to-Image baseline.
- * 설계/실험 기록은 icon-generation-pipeline-v0.6.0.md 참고.
+ * POC (Happy-Hunt v0.6.1-s2): 아이템 추출 파이프라인의 최종 아이템(Stage 3 결과)을
+ * 수집용 아이콘 이미지로 변환하는 Text-to-Image 스타일 개선 실험.
+ * 설계/실험 기록은 icon-generation-pipeline.md 참고.
+ *
+ * v0.6.0:
+ *   최초 Text-to-Image baseline.
+ *
+ * v0.6.1: Style Spec 확정 단계. 시도마다 revision(s1, s2, ...)을 붙여 promptVersion /
+ *   결과 폴더 / 로그 / 결과 md를 분리한다. 채택한 revision이 v0.6.1 최종 Style Spec이 된다.
+ *   - s1: v0.6.0 Style Spec에 색상 규칙 3줄만 추가 (muted palette)
+ *   - s2: 아래 문제를 대상으로 Style Spec 전면 개편 (현재)
+ *
+ * v0.6.1-s2:
+ *   v0.6.0 결과에서 관찰한 다음 문제를 Fixed Style Spec만 수정해 개선한다.
+ *
+ *   - 아이콘마다 그림 언어가 달라 한 세트처럼 보이지 않음
+ *   - glossy highlight / gradient / shading 때문에 클립아트 느낌이 남
+ *   - 색상이 강하고 아이콘마다 palette가 따로 놈
+ *   - simple rounded silhouette 때문에 대상 고유 형태가 rounded blob으로 뭉개짐
+ *   - 피사체가 작아 64px에서 recognizability가 떨어짐
+ *
+ * Content Prompt / item / model / seed / generation parameter는 그대로 유지해서
+ * 동일 조건에서 Fixed Style Spec 변경 효과만 비교한다.
  *
  * 흐름:
  *   items.json → buildIconPrompt (Content Prompt + Fixed Style Spec)
@@ -20,57 +40,182 @@
  * TODO(v0.6.x): 배경 제거(투명 RGBA). 지금은 Style Spec에서 단색 배경만 유도한다.
  *
  * 사전 준비: `ollama pull x/flux2-klein:4b-fp8`
+ *
  * 주의: Homebrew로 설치한 Ollama는 이미지 생성에 필요한 libmlxc.dylib를 실행 파일 옆에서
  * 찾지 못해 "libmlxc.dylib not found"로 실패한다(라이브러리 자체는 mlx-c 의존성으로
  * /opt/homebrew/lib에 있다). Ollama가 OLLAMA_LIBRARY_PATH를 먼저 보므로, 그 경로를 준
  * 서버를 별도 포트로 띄워서 쓴다 (공식 Ollama.app은 dylib를 번들하므로 필요 없다):
+ *
  *   OLLAMA_HOST=127.0.0.1:11435 OLLAMA_LIBRARY_PATH=/opt/homebrew/lib ollama serve
+ *
  * 실행 (출력을 로그 파일로 남기는 것까지가 한 번의 실험이다 — 아이템 추출 eval과 같은 방식):
+ *
  *   OLLAMA_HOST=http://127.0.0.1:11435 OLLAMA_SERVER_LOG=<위 서버의 stdout/stderr 파일> \
  *     node --experimental-strip-types poc/icon-generation-pipeline/generate-icons.ts [items.json 경로] \
  *     > poc/icon-generation-pipeline/generation-run-<버전>.log 2>&1
  *
- * 마지막에 운영 지표 리포트(성공/실패, latency, peak memory, 파일 크기)를 찍는다.
- * 품질 지표(Recognizability/Prompt Fidelity/Style Consistency/Small-size Legibility/
- * Collectibility)는 자동 채점하지 않는다 — 결과 이미지를 보고 별도로 평가한다.
+ * 이미 생성된 결과에 자동 지표만 다시 계산
+ * (생성 없이 metadata에 덮어쓰고 리포트 출력):
+ *
+ *   node --experimental-strip-types \
+ *     poc/icon-generation-pipeline/generate-icons.ts --analyze icon-v0.6.0
+ *
+ * 마지막에 자동 지표 리포트를 ALL + category별로 찍고, 같은 내용을 버전 폴더의
+ * metrics-summary.json에도 남긴다.
+ *
+ * - 생성 안정성/성능/자원:
+ *   Success/Failure Rate, Latency p50/p95/max, Cold Start,
+ *   Peak Memory p50/p95/max, Raw/512/64 파일 크기
+ *
+ * - 색상(512px asset 기준):
+ *   Mean Saturation, Saturation p90, High Saturation Pixel Ratio,
+ *   Top-3 Color Coverage, Foreground Color Count
+ *
+ * - 배치/배경:
+ *   Foreground Area Ratio, Center Offset, Background Purity
+ *
+ * 품질 지표(Recognizability/Prompt Fidelity/Style Consistency 최종 판단/
+ * Small-size Legibility/Collectibility)는 자동 채점하지 않는다.
+ * 결과 이미지를 보고 사람이 평가한다.
  */
+
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { inflateSync } from "node:zlib";
 
-const OLLAMA_HOST = process.env.OLLAMA_HOST ?? "http://localhost:11434";
-const POC_DIR = dirname(fileURLToPath(import.meta.url));
+const OLLAMA_HOST =
+  process.env.OLLAMA_HOST ?? "http://localhost:11434";
 
-// 실험 재현/비교에 필요한 생성 조건은 전부 여기서만 관리한다 — metadata에도 그대로 남긴다.
+const POC_DIR =
+  dirname(fileURLToPath(import.meta.url));
+
+/**
+ * 실험 재현/비교에 필요한 생성 조건은 전부 여기서만 관리한다.
+ * metadata에도 그대로 남긴다.
+ */
 const CONFIG = {
-  // FLUX.2 [klein] 4B (Apache 2.0). Ollama 태그 중 4b(=fp4, 5.7GB)보다 원본에 가까운
-  // fp8(9.5GB)을 baseline으로 쓴다 — 24GB 메모리에서 여유 있게 올라간다.
+  // FLUX.2 [klein] 4B (Apache 2.0).
+  // Ollama 태그 중 4b(=fp4, 5.7GB)보다 원본에 가까운
+  // fp8(9.5GB)을 baseline으로 쓴다.
   model: "x/flux2-klein:4b-fp8",
+
   quantization: "fp8",
+
   seed: 42,
+
   width: 1024,
   height: 1024,
-  // klein은 4-step distilled 모델이라 권장값 4 steps (Ollama 기본값과 동일).
+
+  // klein은 4-step distilled 모델이라 권장값 4 steps.
   steps: 4,
-  // Ollama API는 guidance를 노출하지 않는다 — 내부에서 klein 권장값 1.0으로 고정된다.
-  // 직접 바꿀 수는 없고, 비교용으로 기록만 한다.
+
+  // Ollama API는 guidance를 노출하지 않는다.
+  // 내부에서 klein 권장값 1.0으로 고정된다.
+  // 직접 바꿀 수는 없고 비교용으로 기록한다.
   guidance: 1.0,
-  promptVersion: "icon-v0.6.0",
+
+  /**
+   * v0.6.0
+   * → 최초 Text-to-Image baseline.
+   *
+   * v0.6.1 (Style Spec 확정 단계, revision별로 s1, s2, ...)
+   * → 모델 / Content Prompt / seed / inference parameter는 그대로 두고
+   *   Fixed Style Spec만 바꾼다.
+   *   - s1: 색상 규칙 3줄 추가 (muted palette)
+   *   - s2: 그림 언어 / 형태 / 렌더링 / 색 / 피사체 크기 전면 개편
+   */
+  promptVersion: "icon-v0.6.1-s2",
+
   outputSize: 512,
   previewSize: 64,
   outputFormat: "png",
 };
 
-const OUTPUT_DIR = join(POC_DIR, "generated-icons", CONFIG.promptVersion);
+const OUTPUT_DIR =
+  join(
+    POC_DIR,
+    "generated-icons",
+    CONFIG.promptVersion,
+  );
 
-// Peak memory는 Ollama API로 받을 수 없고 서버 로그의 MLX runner 줄("peak 10.8 GB")에만
-// 찍힌다. 서버 로그 파일 경로를 주면 아이템마다 새로 쌓인 부분에서 최댓값을 읽는다.
-const OLLAMA_SERVER_LOG = process.env.OLLAMA_SERVER_LOG;
+/**
+ * 자동 이미지 지표의 판정 기준.
+ *
+ * 바꾸면 버전 간 수치 비교가 깨지므로 한 곳에서 고정한다.
+ */
+const IMAGE_METRICS_CONFIG = {
+  /**
+   * 배경:
+   * R/G/B가 모두 이 값 이상이면 흰 배경으로 보고
+   * 나머지를 전경(피사체)으로 본다.
+   *
+   * 흰 크림처럼 피사체 안의 거의 흰 부분도
+   * 배경으로 잡히는 한계가 있다.
+   */
+  backgroundMin: 235,
 
-type Uniqueness = "GENERIC" | "SPECIFIC" | "DISTINCTIVE";
+  /**
+   * Background Purity:
+   * 배경 픽셀 중 R/G/B가 모두 이 값 이상인
+   * "순백" 비율.
+   */
+  pureWhiteMin: 250,
 
-/** 아이템 추출 파이프라인 Stage 3의 최종 아이템 형태. */
+  /**
+   * High Saturation Pixel Ratio:
+   * 전경 중 HSV saturation이 이 값을 넘는 픽셀 비율.
+   */
+  highSaturation: 0.6,
+
+  /**
+   * 대표 색 집계용 양자화:
+   * 채널당 상위 3bit(8단계) → 512개 색 bin.
+   */
+  quantizeBits: 3,
+
+  /**
+   * Foreground Color Count:
+   * 전경의 1% 이상을 차지하는 색 bin 수.
+   */
+  colorBinMinShare: 0.01,
+};
+
+const CATEGORY_ORDER = [
+  "FOOD",
+  "PLACE",
+  "OBJECT",
+  "NATURE",
+  "ANIMAL",
+  "ACTIVITY",
+];
+
+/**
+ * Peak memory는 Ollama API로 받을 수 없고
+ * 서버 로그의 MLX runner 줄("peak 10.8 GB")에만 찍힌다.
+ *
+ * 서버 로그 파일 경로를 주면
+ * 아이템마다 새로 쌓인 부분에서 최댓값을 읽는다.
+ */
+const OLLAMA_SERVER_LOG =
+  process.env.OLLAMA_SERVER_LOG;
+
+type Uniqueness =
+  | "GENERIC"
+  | "SPECIFIC"
+  | "DISTINCTIVE";
+
+/**
+ * 아이템 추출 파이프라인 Stage 3의 최종 아이템 형태.
+ */
 interface FinalItem {
   name: string;
   evidence: string;
@@ -79,8 +224,13 @@ interface FinalItem {
   uniqueness: Uniqueness;
 }
 
-// category는 모델이 "무엇을 그리는지" 가늠하게 하는 힌트로만 쓴다.
-// ACTIVITY도 대표 오브젝트로 바꾸지 않고 활동 자체를 그리게 둔다 (매핑 필요성은 결과를 보고 판단).
+/**
+ * category는 모델이 "무엇을 그리는지" 가늠하게 하는
+ * 힌트로만 쓴다.
+ *
+ * ACTIVITY도 대표 오브젝트로 바꾸지 않고 활동 자체를 그리게 둔다.
+ * 매핑 필요성은 결과를 보고 판단한다.
+ */
 const CATEGORY_HINT: Record<string, string> = {
   FOOD: "a food item",
   PLACE: "a place",
@@ -90,38 +240,110 @@ const CATEGORY_HINT: Record<string, string> = {
   ACTIVITY: "an activity",
 };
 
-// 모든 아이콘에 동일하게 붙는 스타일 — Content Prompt만 아이템마다 바뀌고 이건 고정이다.
-// 배경은 이후 배경 제거/UI 배치를 쉽게 하려고 단색으로만 유도한다.
+/**
+ * 모든 아이콘에 동일하게 붙는 Style Spec.
+ * Content Prompt만 아이템마다 바뀌고 이 부분은 고정이다.
+ *
+ * v0.6.1-s2에서는 v0.6.0에서 관찰한 다음 문제를 함께 조정한다.
+ *
+ * 1. 아이콘마다 그림 언어가 달라 한 세트처럼 보이지 않음
+ * 2. glossy highlight / gradient / shading 때문에 클립아트 느낌이 남
+ * 3. 색이 쨍하고 아이콘마다 palette가 따로 놈
+ * 4. simple rounded silhouette 때문에 대상 고유 형태가 blob으로 뭉개짐
+ * 5. 피사체가 작아 64px에서 recognizability가 떨어짐
+ *
+ * Content Prompt와 입력 데이터는 그대로 유지해서
+ * 동일 item / model / seed 조건에서
+ * Style Spec 변경 효과를 비교한다.
+ *
+ * 배경은 이후 background removal / UI 배치를 쉽게 하려고
+ * 단색 흰색으로 유도한다.
+ */
 const FIXED_STYLE_SPEC = [
-  "2D collectible game icon",
-  "single centered subject",
-  "simple rounded silhouette",
-  "clean shape",
-  "minimal small details",
-  "soft simple shading",
-  "consistent lighting",
+  // 전체 그림 언어
+  "modern minimal collectible icon",
+  "consistent flat illustration style across all icons",
+  "single clear centered subject",
+
+  // 피사체 크기 / 배치
+  "subject fills most of the canvas",
+  "subject occupies about 70 to 80 percent of the image width or height",
+  "minimal unnecessary empty space",
+
+  // 형태
+  "accurate and immediately recognizable silhouette",
+  "preserve the subject's characteristic shape and proportions",
+  "do not simplify the subject into a generic rounded blob",
+  "clean geometric forms",
+  "minimal but meaningful details",
+
+  // 렌더링 방식
+  "flat color fills",
+  "very subtle tonal shading only",
+  "no glossy highlights",
+  "no shiny reflections",
+  "no strong gradients",
+  "no heavy dark outlines",
+  "use only thin low-contrast outlines when needed",
+
+  // 색상
+  "muted low-saturation color palette",
+  "limit the illustration to 2 or 3 main colors",
+  "mostly neutral or desaturated base colors",
+  "allow one restrained accent color only for the subject's defining feature",
+  "avoid vivid candy-like or highly saturated colors",
+
+  // 배경 / UI
   "plain solid white background",
   "no text",
   "no logo",
-  "designed to remain recognizable at small UI sizes",
+  "designed to remain clear and recognizable at 64x64 pixels",
 ].join(", ");
 
 /**
- * Content Prompt(무엇을 그릴지) + Fixed Style Spec(어떻게 그릴지).
- * 우선순위는 name → evidence → category → visual_description.
- * visual_description은 Stage 3 텍스트 모델이 만든 것이라 원문에 없는 특징이 섞일 수
- * 있어서, 아이템 정체성을 바꾸지 않는 범위의 참고 정보로만 넘긴다.
- * name/evidence는 번역하지 않고 원문(한국어) 그대로 넘긴다 — 번역 단계 없이도
- * 모델이 알아듣는지가 이번 baseline에서 같이 관찰할 항목이다.
+ * Content Prompt(무엇을 그릴지)
+ * +
+ * Fixed Style Spec(어떻게 그릴지).
+ *
+ * 우선순위:
+ *
+ * 1. name
+ * 2. evidence
+ * 3. category
+ * 4. visual_description
+ *
+ * visual_description은 Stage 3 텍스트 모델이 만든 것이므로
+ * 원문에 없는 특징이 섞일 수 있다.
+ *
+ * 따라서 아이템 정체성을 바꾸지 않는 범위의
+ * 참고 정보로만 넘긴다.
+ *
+ * name/evidence는 번역하지 않고 원문(한국어) 그대로 넘긴다.
+ * 번역 단계 없이도 모델이 이해하는지가 POC 관찰 항목이다.
+ *
+ * v0.6.1의 모든 revision에서 이 부분은 v0.6.0과 동일하게 유지한다.
+ * Style Spec 변경 효과만 비교하기 위해서다.
  */
-function buildIconPrompt(item: FinalItem): { contentPrompt: string; prompt: string } {
-  const hint = CATEGORY_HINT[item.category] ?? "an item";
+function buildIconPrompt(
+  item: FinalItem,
+): {
+  contentPrompt: string;
+  prompt: string;
+} {
+  const hint =
+    CATEGORY_HINT[item.category] ?? "an item";
+
   const contentPrompt = [
     `Subject: "${item.name}" (${hint}).`,
     `Context from the user's memo: "${item.evidence}".`,
     `Appearance reference, only where it does not change what the subject is: "${item.visual_description}".`,
   ].join("\n");
-  return { contentPrompt, prompt: `${contentPrompt}\n\nStyle: ${FIXED_STYLE_SPEC}.` };
+
+  return {
+    contentPrompt,
+    prompt:
+      `${contentPrompt}\n\nStyle: ${FIXED_STYLE_SPEC}.`,
+  };
 }
 
 interface GenerateResult {
@@ -130,227 +352,1917 @@ interface GenerateResult {
   loadDurationMs: number;
 }
 
-/** FLUX.2 [klein] 4B 호출 — Ollama /api/generate (이미지 생성 모델이면 base64 PNG를 돌려준다). */
-async function generateImage(prompt: string, config: typeof CONFIG): Promise<GenerateResult> {
+/**
+ * FLUX.2 [klein] 4B 호출.
+ *
+ * Ollama /api/generate는
+ * 이미지 생성 모델이면 base64 PNG를 반환한다.
+ */
+async function generateImage(
+  prompt: string,
+  config: typeof CONFIG,
+): Promise<GenerateResult> {
   const start = Date.now();
-  const res = await fetch(`${OLLAMA_HOST}/api/generate`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: config.model,
-      prompt,
-      stream: false,
-      width: config.width,
-      height: config.height,
-      steps: config.steps,
-      // seed는 options로만 받는다. 0이면 Ollama가 랜덤 seed를 쓰므로 반드시 고정값을 넘긴다.
-      options: { seed: config.seed },
-    }),
-  });
+
+  const res = await fetch(
+    `${OLLAMA_HOST}/api/generate`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        model: config.model,
+        prompt,
+        stream: false,
+
+        width: config.width,
+        height: config.height,
+        steps: config.steps,
+
+        // seed는 options로만 받는다.
+        // 0이면 Ollama가 랜덤 seed를 사용하므로
+        // 반드시 고정값을 넘긴다.
+        options: {
+          seed: config.seed,
+        },
+      }),
+    },
+  );
+
   if (!res.ok) {
-    throw new Error(`Ollama 이미지 생성 실패 (${res.status}): ${await res.text()}`);
+    throw new Error(
+      `Ollama 이미지 생성 실패 (${res.status}): ${await res.text()}`,
+    );
   }
-  const body = (await res.json()) as { image?: string; load_duration?: number };
+
+  const body =
+    (await res.json()) as {
+      image?: string;
+      load_duration?: number;
+    };
+
   if (!body.image) {
-    throw new Error("Ollama 응답에 image가 없다 (이미지 생성 모델이 아니거나 생성 실패)");
+    throw new Error(
+      "Ollama 응답에 image가 없다 (이미지 생성 모델이 아니거나 생성 실패)",
+    );
   }
+
   return {
     pngBase64: body.image,
     latencyMs: Date.now() - start,
-    loadDurationMs: (body.load_duration ?? 0) / 1_000_000,
+
+    loadDurationMs:
+      (body.load_duration ?? 0) / 1_000_000,
   };
 }
 
-function imageSize(path: string): { width: number; height: number } {
-  const out = execFileSync("sips", ["-g", "pixelWidth", "-g", "pixelHeight", path], { encoding: "utf8" });
+function imageSize(
+  path: string,
+): {
+  width: number;
+  height: number;
+} {
+  const out =
+    execFileSync(
+      "sips",
+      [
+        "-g",
+        "pixelWidth",
+        "-g",
+        "pixelHeight",
+        path,
+      ],
+      {
+        encoding: "utf8",
+      },
+    );
+
   return {
-    width: Number(/pixelWidth: (\d+)/.exec(out)?.[1]),
-    height: Number(/pixelHeight: (\d+)/.exec(out)?.[1]),
+    width:
+      Number(
+        /pixelWidth: (\d+)/.exec(out)?.[1],
+      ),
+
+    height:
+      Number(
+        /pixelHeight: (\d+)/.exec(out)?.[1],
+      ),
   };
 }
 
 /**
- * Raw → 정사각형 유지(아니면 가운데 crop) → 512px asset → 64px preview.
- * 중앙 정렬/여백 정리/배경 제거는 이번 baseline 범위 밖이다.
+ * Raw
+ * → 정사각형 유지(아니면 가운데 crop)
+ * → 512px asset
+ * → 64px preview
+ *
+ * 중앙 정렬 / 여백 정리 / 배경 제거는
+ * 아직 POC 범위 밖이다.
+ *
+ * v0.6.1-s2에서는 모델 단계(Style Spec)에서 subject size를 크게 유도하고,
+ * post-processing 방식은 v0.6.0과 동일하게 유지한다.
  */
-function postProcessImage(rawPath: string, assetPath: string, previewPath: string, config: typeof CONFIG) {
-  const { width, height } = imageSize(rawPath);
-  const side = Math.min(width, height);
-  const squareArgs = width === height ? [] : ["--cropToHeightWidth", String(side), String(side)];
-  execFileSync("sips", [
-    ...squareArgs,
-    "-z",
-    String(config.outputSize),
-    String(config.outputSize),
-    "-s",
-    "format",
-    config.outputFormat,
-    rawPath,
-    "--out",
-    assetPath,
-  ]);
-  execFileSync("sips", [
-    "-z",
-    String(config.previewSize),
-    String(config.previewSize),
-    "-s",
-    "format",
-    config.outputFormat,
-    assetPath,
-    "--out",
-    previewPath,
-  ]);
-  return { rawWidth: width, rawHeight: height, croppedToSquare: width !== height };
+function postProcessImage(
+  rawPath: string,
+  assetPath: string,
+  previewPath: string,
+  config: typeof CONFIG,
+) {
+  const {
+    width,
+    height,
+  } = imageSize(rawPath);
+
+  const side =
+    Math.min(width, height);
+
+  const squareArgs =
+    width === height
+      ? []
+      : [
+        "--cropToHeightWidth",
+        String(side),
+        String(side),
+      ];
+
+  execFileSync(
+    "sips",
+    [
+      ...squareArgs,
+
+      "-z",
+      String(config.outputSize),
+      String(config.outputSize),
+
+      "-s",
+      "format",
+      config.outputFormat,
+
+      rawPath,
+
+      "--out",
+      assetPath,
+    ],
+  );
+
+  execFileSync(
+    "sips",
+    [
+      "-z",
+      String(config.previewSize),
+      String(config.previewSize),
+
+      "-s",
+      "format",
+      config.outputFormat,
+
+      assetPath,
+
+      "--out",
+      previewPath,
+    ],
+  );
+
+  return {
+    rawWidth: width,
+    rawHeight: height,
+    croppedToSquare:
+      width !== height,
+  };
 }
 
 function serverLogSize(): number {
-  return OLLAMA_SERVER_LOG && existsSync(OLLAMA_SERVER_LOG) ? statSync(OLLAMA_SERVER_LOG).size : 0;
+  return (
+    OLLAMA_SERVER_LOG &&
+    existsSync(OLLAMA_SERVER_LOG)
+  )
+    ? statSync(OLLAMA_SERVER_LOG).size
+    : 0;
 }
 
-/** 서버 로그에서 fromByte 이후에 찍힌 "peak N GB" 중 최댓값. 로그 경로가 없으면 null. */
-function peakMemoryGbSince(fromByte: number): number | null {
-  if (!OLLAMA_SERVER_LOG || !existsSync(OLLAMA_SERVER_LOG)) return null;
-  const appended = readFileSync(OLLAMA_SERVER_LOG).subarray(fromByte).toString("utf8");
-  const peaks = [...appended.matchAll(/peak ([\d.]+) GB/g)].map((m) => Number(m[1]));
-  return peaks.length ? Math.max(...peaks) : null;
+/**
+ * 서버 로그에서 fromByte 이후에 찍힌
+ * "peak N GB" 중 최댓값.
+ *
+ * 로그 경로가 없으면 null.
+ */
+function peakMemoryGbSince(
+  fromByte: number,
+): number | null {
+  if (
+    !OLLAMA_SERVER_LOG ||
+    !existsSync(OLLAMA_SERVER_LOG)
+  ) {
+    return null;
+  }
+
+  const appended =
+    readFileSync(OLLAMA_SERVER_LOG)
+    .subarray(fromByte)
+    .toString("utf8");
+
+  const peaks = [
+    ...appended.matchAll(
+      /peak ([\d.]+) GB/g,
+    ),
+  ].map(
+    (m) => Number(m[1]),
+  );
+
+  return peaks.length
+    ? Math.max(...peaks)
+    : null;
 }
 
-function avg(nums: number[]): number {
-  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+function avg(
+  nums: number[],
+): number {
+  return nums.length
+    ? nums.reduce(
+    (a, b) => a + b,
+    0,
+  ) / nums.length
+    : 0;
 }
 
-function percentile(nums: number[], p: number): number {
-  if (nums.length === 0) return 0;
-  const sorted = [...nums].sort((a, b) => a - b);
-  return sorted[Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1)];
+function percentile(
+  nums: number[],
+  p: number,
+): number {
+  if (nums.length === 0) {
+    return 0;
+  }
+
+  const sorted =
+    [...nums].sort(
+      (a, b) => a - b,
+    );
+
+  return sorted[
+    Math.min(
+      sorted.length - 1,
+      Math.ceil(
+        (p / 100) * sorted.length,
+      ) - 1,
+    )
+    ];
 }
 
-function saveMetadata(path: string, metadata: object) {
-  writeFileSync(path, `${JSON.stringify(metadata, null, 2)}\n`);
-}
+/**
+ * 8-bit RGB/RGBA,
+ * non-interlaced PNG만 읽는 최소 디코더.
+ *
+ * sips 출력 형식만 처리한다.
+ * 의존성 추가를 피하기 위해 직접 구현한다.
+ */
+function decodePng(
+  path: string,
+): {
+  width: number;
+  height: number;
+  channels: number;
+  pixels: Uint8Array;
+} {
+  const buf =
+    readFileSync(path);
 
-/** 파일명: 순번 + 아이템명(공백→-). canonical key 규칙은 아직 정하지 않았다. */
-function fileStem(index: number, item: FinalItem): string {
-  return `${String(index + 1).padStart(2, "0")}-${item.name.trim().replace(/\s+/g, "-")}`;
-}
+  let pos = 8;
+  let width = 0;
+  let height = 0;
+  let channels = 0;
 
-async function run() {
-  const inputPath = process.argv[2] ?? join(POC_DIR, "items.json");
-  const parsed = JSON.parse(readFileSync(inputPath, "utf8")) as FinalItem | FinalItem[];
-  const items = Array.isArray(parsed) ? parsed : [parsed];
-  mkdirSync(OUTPUT_DIR, { recursive: true });
+  const idat: Buffer[] = [];
 
-  console.log(`아이템 ${items.length}개 아이콘 생성 시작 — ${CONFIG.model}, seed=${CONFIG.seed}, ${CONFIG.promptVersion}`);
-  const latencies: number[] = [];
-  const peaksGb: number[] = [];
-  const fileKb = { raw: [] as number[], asset: [] as number[], preview: [] as number[] };
-  const failures: { item: string; error: string }[] = [];
+  while (pos < buf.length) {
+    const length =
+      buf.readUInt32BE(pos);
 
-  for (const [index, item] of items.entries()) {
-    const stem = fileStem(index, item);
-    const rawPath = join(OUTPUT_DIR, `${stem}.raw.png`);
-    const assetPath = join(OUTPUT_DIR, `${stem}.${CONFIG.outputFormat}`);
-    const previewPath = join(OUTPUT_DIR, `${stem}.${CONFIG.previewSize}.${CONFIG.outputFormat}`);
-    const { contentPrompt, prompt } = buildIconPrompt(item);
-
-    console.log(`\n[${index + 1}/${items.length}] ${item.name} (${item.category})`);
-    try {
-      const logOffset = serverLogSize();
-      const generated = await generateImage(prompt, CONFIG);
-      const peakMemoryGb = peakMemoryGbSince(logOffset);
-      writeFileSync(rawPath, Buffer.from(generated.pngBase64, "base64"));
-      const processed = postProcessImage(rawPath, assetPath, previewPath, CONFIG);
-      latencies.push(generated.latencyMs);
-      if (peakMemoryGb !== null) peaksGb.push(peakMemoryGb);
-      fileKb.raw.push(statSync(rawPath).size / 1024);
-      fileKb.asset.push(statSync(assetPath).size / 1024);
-      fileKb.preview.push(statSync(previewPath).size / 1024);
-
-      saveMetadata(join(OUTPUT_DIR, `${stem}.json`), {
-        item_name: item.name,
-        category: item.category,
-        evidence: item.evidence,
-        visual_description: item.visual_description,
-        uniqueness: item.uniqueness,
-        model: CONFIG.model,
-        quantization: CONFIG.quantization,
-        prompt_version: CONFIG.promptVersion,
-        content_prompt: contentPrompt,
-        style_spec: FIXED_STYLE_SPEC,
-        prompt,
-        seed: CONFIG.seed,
-        width: CONFIG.width,
-        height: CONFIG.height,
-        steps: CONFIG.steps,
-        guidance: CONFIG.guidance,
-        raw_width: processed.rawWidth,
-        raw_height: processed.rawHeight,
-        cropped_to_square: processed.croppedToSquare,
-        output_size: CONFIG.outputSize,
-        preview_size: CONFIG.previewSize,
-        output_format: CONFIG.outputFormat,
-        raw_path: rawPath.slice(POC_DIR.length + 1),
-        asset_path: assetPath.slice(POC_DIR.length + 1),
-        preview_path: previewPath.slice(POC_DIR.length + 1),
-        latency_ms: generated.latencyMs,
-        load_duration_ms: Math.round(generated.loadDurationMs),
-        peak_memory_gb: peakMemoryGb,
-        created_at: new Date().toISOString(),
-      });
-      console.log(
-        `  → ${assetPath.slice(POC_DIR.length + 1)} (${generated.latencyMs}ms, ` +
-          `모델 로드 ${Math.round(generated.loadDurationMs)}ms, peak ${peakMemoryGb ?? "?"}GB)`,
+    const type =
+      buf.toString(
+        "ascii",
+        pos + 4,
+        pos + 8,
       );
-    } catch (err) {
-      // 자동 재시도는 하지 않는다 — 실패를 기록하고 다음 아이템으로 넘어간다.
-      failures.push({ item: item.name, error: (err as Error).message });
-      console.log(`  → 실패: ${(err as Error).message}`);
+
+    const data =
+      buf.subarray(
+        pos + 8,
+        pos + 8 + length,
+      );
+
+    if (type === "IHDR") {
+      width =
+        data.readUInt32BE(0);
+
+      height =
+        data.readUInt32BE(4);
+
+      const [
+        bitDepth,
+        colorType,
+        ,
+        ,
+        interlace,
+      ] = data.subarray(8, 13);
+
+      if (
+        bitDepth !== 8 ||
+        (
+          colorType !== 2 &&
+          colorType !== 6
+        ) ||
+        interlace !== 0
+      ) {
+        throw new Error(
+          `지원하지 않는 PNG 형식: bitDepth=${bitDepth} colorType=${colorType} interlace=${interlace}`,
+        );
+      }
+
+      channels =
+        colorType === 2
+          ? 3
+          : 4;
+
+    } else if (
+      type === "IDAT"
+    ) {
+      idat.push(data);
+    }
+
+    pos += 12 + length;
+  }
+
+  const raw =
+    inflateSync(
+      Buffer.concat(idat),
+    );
+
+  const stride =
+    width * channels;
+
+  const pixels =
+    new Uint8Array(
+      height * stride,
+    );
+
+  for (
+    let y = 0;
+    y < height;
+    y++
+  ) {
+    const filter =
+      raw[
+      y * (stride + 1)
+        ];
+
+    const line =
+      raw.subarray(
+        y * (stride + 1) + 1,
+        (y + 1) * (stride + 1),
+      );
+
+    for (
+      let x = 0;
+      x < stride;
+      x++
+    ) {
+      const a =
+        x >= channels
+          ? pixels[
+          y * stride +
+          x -
+          channels
+            ]
+          : 0;
+
+      const b =
+        y > 0
+          ? pixels[
+          (y - 1) *
+          stride +
+          x
+            ]
+          : 0;
+
+      const c =
+        x >= channels &&
+        y > 0
+          ? pixels[
+          (y - 1) *
+          stride +
+          x -
+          channels
+            ]
+          : 0;
+
+      let predictor = 0;
+
+      if (filter === 1) {
+        predictor = a;
+
+      } else if (
+        filter === 2
+      ) {
+        predictor = b;
+
+      } else if (
+        filter === 3
+      ) {
+        predictor =
+          (a + b) >> 1;
+
+      } else if (
+        filter === 4
+      ) {
+        const p =
+          a + b - c;
+
+        const pa =
+          Math.abs(p - a);
+
+        const pb =
+          Math.abs(p - b);
+
+        const pc =
+          Math.abs(p - c);
+
+        predictor =
+          pa <= pb &&
+          pa <= pc
+            ? a
+            : pb <= pc
+              ? b
+              : c;
+      }
+
+      pixels[
+      y * stride + x
+        ] =
+        (
+          line[x] +
+          predictor
+        ) & 255;
     }
   }
 
-  printReport(items.length, latencies, peaksGb, fileKb, failures);
+  return {
+    width,
+    height,
+    channels,
+    pixels,
+  };
 }
 
-/** 아이템 추출 eval의 확장 지표 리포트처럼, 실행 한 번의 운영 지표를 로그 끝에 남긴다. */
-function printReport(
-  total: number,
-  latencies: number[],
-  peaksGb: number[],
-  fileKb: { raw: number[]; asset: number[]; preview: number[] },
-  failures: { item: string; error: string }[],
+interface ImageMetrics {
+  mean_saturation: number;
+  saturation_p90: number;
+  high_saturation_pixel_ratio: number;
+
+  top3_color_coverage: number;
+  foreground_color_count: number;
+
+  foreground_area_ratio: number;
+  center_offset: number;
+
+  background_purity: number;
+}
+
+/**
+ * 512px asset 픽셀 통계.
+ *
+ * 전경/배경은 흰 배경 기준
+ * IMAGE_METRICS_CONFIG.backgroundMin으로 나눈다.
+ *
+ * center_offset은:
+ *
+ * 전경 무게중심 ↔ 이미지 중심 거리
+ * -----------------------------
+ *          이미지 한 변 길이
+ *
+ * 로 계산한다.
+ *
+ * 0이면 정중앙이다.
+ */
+function computeImageMetrics(
+  assetPath: string,
+): ImageMetrics {
+  const {
+    width,
+    height,
+    channels,
+    pixels,
+  } = decodePng(assetPath);
+
+  const cfg =
+    IMAGE_METRICS_CONFIG;
+
+  const saturations:
+    number[] = [];
+
+  const bins =
+    new Map<
+      number,
+      number
+    >();
+
+  const shift =
+    8 - cfg.quantizeBits;
+
+  let highSat = 0;
+
+  let sumX = 0;
+  let sumY = 0;
+
+  let background = 0;
+  let pureWhite = 0;
+
+  for (
+    let y = 0;
+    y < height;
+    y++
+  ) {
+    for (
+      let x = 0;
+      x < width;
+      x++
+    ) {
+      const i =
+        (
+          y * width + x
+        ) * channels;
+
+      const r =
+        pixels[i];
+
+      const g =
+        pixels[i + 1];
+
+      const b =
+        pixels[i + 2];
+
+      const min =
+        Math.min(r, g, b);
+
+      if (
+        min >=
+        cfg.backgroundMin
+      ) {
+        background++;
+
+        if (
+          min >=
+          cfg.pureWhiteMin
+        ) {
+          pureWhite++;
+        }
+
+        continue;
+      }
+
+      const max =
+        Math.max(r, g, b);
+
+      const saturation =
+        max === 0
+          ? 0
+          : (
+          max - min
+        ) / max;
+
+      saturations.push(
+        saturation,
+      );
+
+      if (
+        saturation >
+        cfg.highSaturation
+      ) {
+        highSat++;
+      }
+
+      const bin =
+        (
+          (r >> shift) <<
+          (
+            2 *
+            cfg.quantizeBits
+          )
+        ) |
+        (
+          (g >> shift) <<
+          cfg.quantizeBits
+        ) |
+        (b >> shift);
+
+      bins.set(
+        bin,
+        (
+          bins.get(bin) ?? 0
+        ) + 1,
+      );
+
+      sumX += x;
+      sumY += y;
+    }
+  }
+
+  const fg =
+    saturations.length;
+
+  const binCounts =
+    [...bins.values()].sort(
+      (a, b) => b - a,
+    );
+
+  const centerX =
+    fg
+      ? sumX / fg
+      : width / 2;
+
+  const centerY =
+    fg
+      ? sumY / fg
+      : height / 2;
+
+  const round =
+    (n: number) =>
+      Math.round(
+        n * 1000,
+      ) / 1000;
+
+  return {
+    mean_saturation:
+      round(
+        avg(saturations),
+      ),
+
+    saturation_p90:
+      round(
+        percentile(
+          saturations,
+          90,
+        ),
+      ),
+
+    high_saturation_pixel_ratio:
+      round(
+        fg
+          ? highSat / fg
+          : 0,
+      ),
+
+    top3_color_coverage:
+      round(
+        fg
+          ? binCounts
+        .slice(0, 3)
+        .reduce(
+          (a, b) =>
+            a + b,
+          0,
+        ) / fg
+          : 0,
+      ),
+
+    foreground_color_count:
+    binCounts.filter(
+      (n) =>
+        n / fg >=
+        cfg.colorBinMinShare,
+    ).length,
+
+    foreground_area_ratio:
+      round(
+        fg /
+        (
+          width *
+          height
+        ),
+      ),
+
+    center_offset:
+      round(
+        Math.hypot(
+          centerX -
+          width / 2,
+
+          centerY -
+          height / 2,
+        ) / width,
+      ),
+
+    background_purity:
+      round(
+        background
+          ? pureWhite /
+          background
+          : 0,
+      ),
+  };
+}
+
+function saveMetadata(
+  path: string,
+  metadata: object,
 ) {
-  const kb = (nums: number[]) => `avg=${avg(nums).toFixed(1)}KB max=${Math.max(0, ...nums).toFixed(1)}KB`;
-  console.log(`\n=== ${CONFIG.promptVersion} 생성 지표 ===`);
-  console.log(`\n[실행 조건]`);
-  console.log(
-    `  model=${CONFIG.model} (${CONFIG.quantization})  seed=${CONFIG.seed}  ${CONFIG.width}x${CONFIG.height}  ` +
-      `steps=${CONFIG.steps}  guidance=${CONFIG.guidance}  → ${CONFIG.outputSize}px asset / ${CONFIG.previewSize}px preview`,
+  writeFileSync(
+    path,
+    `${JSON.stringify(
+      metadata,
+      null,
+      2,
+    )}\n`,
   );
-  console.log(`\n[성공 / 실패]`);
-  console.log(
-    `  성공 ${latencies.length}/${total}  실패 ${failures.length}/${total} ` +
-      `(Failure Rate ${total ? ((100 * failures.length) / total).toFixed(1) : "0.0"}%)  retry 0 (재시도 정책 없음)`,
-  );
-  for (const f of failures) console.log(`    - ${f.item}: ${f.error}`);
-  console.log(`\n[Generation Latency (ms)] (첫 아이템은 콜드 모델 로드 포함일 수 있음)`);
-  console.log(
-    `  avg=${Math.round(avg(latencies))}  p50=${percentile(latencies, 50)}  p95=${percentile(latencies, 95)}  ` +
-      `max=${Math.max(0, ...latencies)}`,
-  );
-  console.log(`\n[Peak Memory]`);
-  console.log(
-    peaksGb.length
-      ? `  max=${Math.max(...peaksGb)}GB  avg=${avg(peaksGb).toFixed(1)}GB (Ollama MLX runner 로그 기준)`
-      : `  측정 안 됨 — OLLAMA_SERVER_LOG에 Ollama 서버 로그 경로를 주면 기록한다`,
-  );
-  console.log(`\n[파일 크기]`);
-  console.log(`  raw ${CONFIG.width}px:   ${kb(fileKb.raw)}`);
-  console.log(`  asset ${CONFIG.outputSize}px:  ${kb(fileKb.asset)}`);
-  console.log(`  preview ${CONFIG.previewSize}px: ${kb(fileKb.preview)}`);
-  console.log(`\n출력: ${OUTPUT_DIR.slice(POC_DIR.length + 1)}/`);
 }
 
-run().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+/**
+ * 파일명:
+ * 순번(전체 개수 자릿수, 최소 2자리)
+ * +
+ * 아이템명(공백 → -)
+ *
+ * canonical key 규칙은 아직 정하지 않았다.
+ */
+function fileStem(
+  index: number,
+  item: FinalItem,
+  total: number,
+): string {
+  const width =
+    Math.max(
+      2,
+      String(total).length,
+    );
+
+  return `${
+    String(index + 1)
+    .padStart(
+      width,
+      "0",
+    )
+  }-${
+    item.name
+    .trim()
+    .replace(
+      /\s+/g,
+      "-",
+    )
+  }`;
+}
+
+/**
+ * 리포트 집계에 쓰는 metadata 필드.
+ *
+ * 생성 직후든
+ * --analyze로 다시 읽든
+ * 같은 형태를 사용한다.
+ */
+interface IconRecord {
+  item_name: string;
+  category: string;
+
+  latency_ms: number;
+  load_duration_ms: number;
+
+  peak_memory_gb?:
+    | number
+    | null;
+
+  file_kb: {
+    raw: number;
+    asset: number;
+    preview: number;
+  };
+
+  image_metrics:
+    ImageMetrics;
+}
+
+interface Failure {
+  item: string;
+  category: string;
+  error: string;
+}
+
+function fileKb(
+  rawPath: string,
+  assetPath: string,
+  previewPath: string,
+) {
+  const kb =
+    (p: string) =>
+      Math.round(
+        (
+          statSync(p).size /
+          1024
+        ) * 10,
+      ) / 10;
+
+  return {
+    raw: kb(rawPath),
+    asset: kb(assetPath),
+    preview: kb(previewPath),
+  };
+}
+
+async function generateAll(
+  inputPath: string,
+) {
+  const parsed =
+    JSON.parse(
+      readFileSync(
+        inputPath,
+        "utf8",
+      ),
+    ) as
+      | FinalItem
+      | FinalItem[];
+
+  const items =
+    Array.isArray(parsed)
+      ? parsed
+      : [parsed];
+
+  mkdirSync(
+    OUTPUT_DIR,
+    {
+      recursive: true,
+    },
+  );
+
+  console.log(
+    `아이템 ${items.length}개 아이콘 생성 시작 — ` +
+    `${CONFIG.model}, seed=${CONFIG.seed}, ${CONFIG.promptVersion}`,
+  );
+
+  const records:
+    IconRecord[] = [];
+
+  const failures:
+    Failure[] = [];
+
+  for (
+    const [
+      index,
+      item,
+    ] of items.entries()
+    ) {
+    const stem =
+      fileStem(
+        index,
+        item,
+        items.length,
+      );
+
+    const rawPath =
+      join(
+        OUTPUT_DIR,
+        `${stem}.raw.png`,
+      );
+
+    const assetPath =
+      join(
+        OUTPUT_DIR,
+        `${stem}.${CONFIG.outputFormat}`,
+      );
+
+    const previewPath =
+      join(
+        OUTPUT_DIR,
+        `${stem}.${CONFIG.previewSize}.${CONFIG.outputFormat}`,
+      );
+
+    const {
+      contentPrompt,
+      prompt,
+    } =
+      buildIconPrompt(item);
+
+    console.log(
+      `\n[${index + 1}/${items.length}] ${item.name} (${item.category})`,
+    );
+
+    try {
+      const logOffset =
+        serverLogSize();
+
+      const generated =
+        await generateImage(
+          prompt,
+          CONFIG,
+        );
+
+      const peakMemoryGb =
+        peakMemoryGbSince(
+          logOffset,
+        );
+
+      writeFileSync(
+        rawPath,
+        Buffer.from(
+          generated.pngBase64,
+          "base64",
+        ),
+      );
+
+      const processed =
+        postProcessImage(
+          rawPath,
+          assetPath,
+          previewPath,
+          CONFIG,
+        );
+
+      const imageMetrics =
+        computeImageMetrics(
+          assetPath,
+        );
+
+      const record:
+        IconRecord = {
+        item_name:
+        item.name,
+
+        category:
+        item.category,
+
+        latency_ms:
+        generated.latencyMs,
+
+        load_duration_ms:
+          Math.round(
+            generated.loadDurationMs,
+          ),
+
+        peak_memory_gb:
+        peakMemoryGb,
+
+        file_kb:
+          fileKb(
+            rawPath,
+            assetPath,
+            previewPath,
+          ),
+
+        image_metrics:
+        imageMetrics,
+      };
+
+      records.push(record);
+
+      saveMetadata(
+        join(
+          OUTPUT_DIR,
+          `${stem}.json`,
+        ),
+
+        {
+          item_name:
+          item.name,
+
+          category:
+          item.category,
+
+          evidence:
+          item.evidence,
+
+          visual_description:
+          item.visual_description,
+
+          uniqueness:
+          item.uniqueness,
+
+          model:
+          CONFIG.model,
+
+          quantization:
+          CONFIG.quantization,
+
+          prompt_version:
+          CONFIG.promptVersion,
+
+          content_prompt:
+          contentPrompt,
+
+          style_spec:
+          FIXED_STYLE_SPEC,
+
+          prompt,
+
+          seed:
+          CONFIG.seed,
+
+          width:
+          CONFIG.width,
+
+          height:
+          CONFIG.height,
+
+          steps:
+          CONFIG.steps,
+
+          guidance:
+          CONFIG.guidance,
+
+          raw_width:
+          processed.rawWidth,
+
+          raw_height:
+          processed.rawHeight,
+
+          cropped_to_square:
+          processed.croppedToSquare,
+
+          output_size:
+          CONFIG.outputSize,
+
+          preview_size:
+          CONFIG.previewSize,
+
+          output_format:
+          CONFIG.outputFormat,
+
+          raw_path:
+            rawPath.slice(
+              POC_DIR.length + 1,
+            ),
+
+          asset_path:
+            assetPath.slice(
+              POC_DIR.length + 1,
+            ),
+
+          preview_path:
+            previewPath.slice(
+              POC_DIR.length + 1,
+            ),
+
+          latency_ms:
+          record.latency_ms,
+
+          load_duration_ms:
+          record.load_duration_ms,
+
+          peak_memory_gb:
+          peakMemoryGb,
+
+          file_kb:
+          record.file_kb,
+
+          image_metrics:
+          imageMetrics,
+
+          created_at:
+            new Date()
+            .toISOString(),
+        },
+      );
+
+      console.log(
+        `  → ${assetPath.slice(POC_DIR.length + 1)} ` +
+        `(${generated.latencyMs}ms, ` +
+        `모델 로드 ${record.load_duration_ms}ms, ` +
+        `peak ${peakMemoryGb ?? "?"}GB) ` +
+        `sat=${imageMetrics.mean_saturation} ` +
+        `highSat=${imageMetrics.high_saturation_pixel_ratio} ` +
+        `top3=${imageMetrics.top3_color_coverage} ` +
+        `area=${imageMetrics.foreground_area_ratio}`,
+      );
+
+    } catch (err) {
+      // 자동 재시도는 하지 않는다.
+      // 실패를 기록하고 다음 아이템으로 넘어간다.
+      failures.push({
+        item: item.name,
+        category:
+        item.category,
+
+        error:
+        (err as Error)
+          .message,
+      });
+
+      console.log(
+        `  → 실패: ${
+          (err as Error)
+            .message
+        }`,
+      );
+    }
+  }
+
+  printReport(
+    CONFIG.promptVersion,
+    items.length,
+    records,
+    failures,
+  );
+}
+
+/**
+ * 이미 생성된 버전 폴더의 metadata를 읽어
+ * 이미지 지표만 다시 계산한다.
+ *
+ * 이미지 생성은 하지 않는다.
+ *
+ * 지표를 추가/변경했을 때
+ * 과거 버전 결과와 같은 기준으로 비교하기 위해 사용한다.
+ *
+ * 실패한 아이템은 metadata가 없으므로
+ * 이 모드의 Failure Rate는 알 수 없다.
+ */
+function analyzeExisting(
+  version: string,
+) {
+  const dir =
+    join(
+      POC_DIR,
+      "generated-icons",
+      version,
+    );
+
+  const records:
+    IconRecord[] = [];
+
+  for (
+    const file of readdirSync(dir)
+  .filter(
+    (f) =>
+      /^\d+-.*\.json$/.test(f),
+  )
+  .sort()
+    ) {
+    const path =
+      join(
+        dir,
+        file,
+      );
+
+    const meta =
+      JSON.parse(
+        readFileSync(
+          path,
+          "utf8",
+        ),
+      ) as
+        Record<
+          string,
+          unknown
+        > & {
+        item_name: string;
+        category: string;
+
+        latency_ms: number;
+        load_duration_ms: number;
+
+        peak_memory_gb?:
+          | number
+          | null;
+
+        raw_path: string;
+        asset_path: string;
+        preview_path: string;
+      };
+
+    const record:
+      IconRecord = {
+      item_name:
+      meta.item_name,
+
+      category:
+      meta.category,
+
+      latency_ms:
+      meta.latency_ms,
+
+      load_duration_ms:
+      meta.load_duration_ms,
+
+      peak_memory_gb:
+        meta.peak_memory_gb ??
+        null,
+
+      file_kb:
+        fileKb(
+          join(
+            POC_DIR,
+            meta.raw_path,
+          ),
+
+          join(
+            POC_DIR,
+            meta.asset_path,
+          ),
+
+          join(
+            POC_DIR,
+            meta.preview_path,
+          ),
+        ),
+
+      image_metrics:
+        computeImageMetrics(
+          join(
+            POC_DIR,
+            meta.asset_path,
+          ),
+        ),
+    };
+
+    records.push(record);
+
+    saveMetadata(
+      path,
+      {
+        ...meta,
+
+        file_kb:
+        record.file_kb,
+
+        image_metrics:
+        record.image_metrics,
+      },
+    );
+  }
+
+  console.log(
+    `${version}: 기존 결과 ${records.length}개의 자동 지표를 다시 계산했다 (이미지 생성 없음)`,
+  );
+
+  printReport(
+    version,
+    records.length,
+    records,
+    [],
+  );
+}
+
+/**
+ * ALL + category별 자동 지표 집계.
+ *
+ * 로그 출력
+ * +
+ * metrics-summary.json 저장.
+ */
+function printReport(
+  version: string,
+  total: number,
+  records: IconRecord[],
+  failures: Failure[],
+) {
+  const groups:
+    [
+      string,
+      IconRecord[],
+      number,
+      Failure[],
+    ][] = [
+    [
+      "ALL",
+      records,
+      total,
+      failures,
+    ],
+  ];
+
+  const rank =
+    (c: string) =>
+      CATEGORY_ORDER.includes(c)
+        ? CATEGORY_ORDER.indexOf(c)
+        : CATEGORY_ORDER.length;
+
+  const categories =
+    [
+      ...new Set([
+        ...records.map(
+          (r) => r.category,
+        ),
+
+        ...failures.map(
+          (f) => f.category,
+        ),
+      ]),
+    ].sort(
+      (a, b) =>
+        rank(a) - rank(b),
+    );
+
+  for (
+    const category of categories
+    ) {
+    const inCategory =
+      records.filter(
+        (r) =>
+          r.category ===
+          category,
+      );
+
+    const failed =
+      failures.filter(
+        (f) =>
+          f.category ===
+          category,
+      );
+
+    groups.push([
+      category,
+      inCategory,
+      inCategory.length +
+      failed.length,
+      failed,
+    ]);
+  }
+
+  const metricKeys =
+    Object.keys(
+      IMAGE_METRIC_LABELS,
+    ) as (
+      keyof ImageMetrics
+      )[];
+
+  const summary =
+    groups.map(
+      (
+        [
+          name,
+          rs,
+          n,
+          fs,
+        ],
+      ) => {
+        const latencies =
+          rs.map(
+            (r) =>
+              r.latency_ms,
+          );
+
+        const peaks =
+          rs
+          .map(
+            (r) =>
+              r.peak_memory_gb,
+          )
+          .filter(
+            (
+              v,
+            ): v is number =>
+              typeof v ===
+              "number",
+          );
+
+        const stat =
+          (nums: number[]) => ({
+            p50:
+              percentile(
+                nums,
+                50,
+              ),
+
+            p95:
+              percentile(
+                nums,
+                95,
+              ),
+
+            max:
+              nums.length
+                ? Math.max(
+                  ...nums,
+                )
+                : 0,
+          });
+
+        const round =
+          (v: number) =>
+            Math.round(
+              v * 1000,
+            ) / 1000;
+
+        return {
+          group: name,
+          total: n,
+
+          success:
+          rs.length,
+
+          failure:
+          fs.length,
+
+          success_rate:
+            n
+              ? round(
+                rs.length /
+                n,
+              )
+              : 0,
+
+          failure_rate:
+            n
+              ? round(
+                fs.length /
+                n,
+              )
+              : 0,
+
+          latency_ms:
+            stat(latencies),
+
+          peak_memory_gb:
+            peaks.length
+              ? stat(peaks)
+              : null,
+
+          file_kb: {
+            raw:
+              round(
+                avg(
+                  rs.map(
+                    (r) =>
+                      r.file_kb.raw,
+                  ),
+                ),
+              ),
+
+            asset:
+              round(
+                avg(
+                  rs.map(
+                    (r) =>
+                      r.file_kb.asset,
+                  ),
+                ),
+              ),
+
+            preview:
+              round(
+                avg(
+                  rs.map(
+                    (r) =>
+                      r.file_kb.preview,
+                  ),
+                ),
+              ),
+          },
+
+          image_metrics:
+            Object.fromEntries(
+              metricKeys.map(
+                (k) => {
+                  const vals =
+                    rs.map(
+                      (r) =>
+                        r.image_metrics[
+                          k
+                          ],
+                    );
+
+                  return [
+                    k,
+
+                    {
+                      avg:
+                        round(
+                          avg(vals),
+                        ),
+
+                      p50:
+                        round(
+                          percentile(
+                            vals,
+                            50,
+                          ),
+                        ),
+
+                      min:
+                        round(
+                          Math.min(
+                            ...vals,
+                          ),
+                        ),
+
+                      max:
+                        round(
+                          Math.max(
+                            ...vals,
+                          ),
+                        ),
+                    },
+                  ];
+                },
+              ),
+            ),
+        };
+      },
+    );
+
+  const cold =
+    records[0];
+
+  const pad =
+    (
+      v: string | number,
+      n: number,
+    ) =>
+      String(v)
+      .padStart(n);
+
+  const row =
+    (
+      label: string,
+      cells:
+      (
+        | string
+        | number
+        )[],
+    ) =>
+      console.log(
+        `  ${
+          label.padEnd(30)
+        }${
+          cells
+          .map(
+            (c) =>
+              pad(c, 10),
+          )
+          .join("")
+        }`,
+      );
+
+  const header =
+    () =>
+      row(
+        "",
+        summary.map(
+          (g) => g.group,
+        ),
+      );
+
+  console.log(
+    `\n=== ${version} 자동 지표 (ALL + category별) ===`,
+  );
+
+  console.log(
+    `\n[실행 조건]`,
+  );
+
+  console.log(
+    `  model=${CONFIG.model} (${CONFIG.quantization})  ` +
+    `seed=${CONFIG.seed}  ` +
+    `${CONFIG.width}x${CONFIG.height}  ` +
+    `steps=${CONFIG.steps}  ` +
+    `guidance=${CONFIG.guidance}  ` +
+    `→ ${CONFIG.outputSize}px asset / ${CONFIG.previewSize}px preview`,
+  );
+
+  console.log(
+    `  이미지 지표 기준: ${JSON.stringify(IMAGE_METRICS_CONFIG)}`,
+  );
+
+  console.log(
+    `\n[생성 안정성] (재시도 정책 없음)`,
+  );
+
+  header();
+
+  row(
+    "Total",
+    summary.map(
+      (g) => g.total,
+    ),
+  );
+
+  row(
+    "Success Rate",
+    summary.map(
+      (g) =>
+        `${(
+          g.success_rate *
+          100
+        ).toFixed(1)}%`,
+    ),
+  );
+
+  row(
+    "Failure Rate",
+    summary.map(
+      (g) =>
+        `${(
+          g.failure_rate *
+          100
+        ).toFixed(1)}%`,
+    ),
+  );
+
+  for (
+    const f of failures
+    ) {
+    console.log(
+      `    - 실패 ${f.item}(${f.category}): ${f.error}`,
+    );
+  }
+
+  console.log(
+    `\n[성능 / 자원]`,
+  );
+
+  header();
+
+  row(
+    "Latency p50 (ms)",
+    summary.map(
+      (g) =>
+        g.latency_ms.p50,
+    ),
+  );
+
+  row(
+    "Latency p95 (ms)",
+    summary.map(
+      (g) =>
+        g.latency_ms.p95,
+    ),
+  );
+
+  row(
+    "Latency max (ms)",
+    summary.map(
+      (g) =>
+        g.latency_ms.max,
+    ),
+  );
+
+  row(
+    "Peak Memory p50 (GB)",
+    summary.map(
+      (g) =>
+        g.peak_memory_gb
+          ?.p50 ?? "-",
+    ),
+  );
+
+  row(
+    "Peak Memory p95 (GB)",
+    summary.map(
+      (g) =>
+        g.peak_memory_gb
+          ?.p95 ?? "-",
+    ),
+  );
+
+  row(
+    "Peak Memory max (GB)",
+    summary.map(
+      (g) =>
+        g.peak_memory_gb
+          ?.max ?? "-",
+    ),
+  );
+
+  console.log(
+    cold
+      ? `  Cold Start (첫 아이템 ${cold.item_name}): ` +
+      `latency ${cold.latency_ms}ms, ` +
+      `모델 로드 ${cold.load_duration_ms}ms` +
+      (
+        cold.load_duration_ms <
+        1000
+          ? " — 모델이 이미 올라가 있던 상태라 콜드 스타트가 아닐 수 있음"
+          : ""
+      )
+      : "  Cold Start: -",
+  );
+
+  if (
+    summary[0]
+      .peak_memory_gb ===
+    null
+  ) {
+    console.log(
+      `  Peak Memory 측정 안 됨 — OLLAMA_SERVER_LOG에 Ollama 서버 로그 경로를 주면 기록한다`,
+    );
+  }
+
+  console.log(
+    `\n[파일 크기 avg (KB)]`,
+  );
+
+  header();
+
+  row(
+    `Raw ${CONFIG.width}px`,
+    summary.map(
+      (g) =>
+        g.file_kb.raw
+        .toFixed(1),
+    ),
+  );
+
+  row(
+    `Asset ${CONFIG.outputSize}px`,
+    summary.map(
+      (g) =>
+        g.file_kb.asset
+        .toFixed(1),
+    ),
+  );
+
+  row(
+    `Preview ${CONFIG.previewSize}px`,
+    summary.map(
+      (g) =>
+        g.file_kb.preview
+        .toFixed(1),
+    ),
+  );
+
+  console.log(
+    `\n[색상 / 배치 / 배경] (${CONFIG.outputSize}px asset, 그룹 평균)`,
+  );
+
+  header();
+
+  for (
+    const k of metricKeys
+    ) {
+    row(
+      IMAGE_METRIC_LABELS[
+        k
+        ],
+
+      summary.map(
+        (g) =>
+          g.image_metrics[
+            k
+            ].avg,
+      ),
+    );
+  }
+
+  console.log(
+    `\n[아이템별 이미지 지표]`,
+  );
+
+  // 한글 아이템명은 폭이 일정하지 않아서
+  // 정렬이 깨지지 않도록 item을 맨 끝 열에 둔다.
+  console.log(
+    `  ${"category".padEnd(10)}` +
+    `${
+      metricKeys
+      .map(
+        (k) =>
+          pad(
+            IMAGE_METRIC_SHORT[
+              k
+              ],
+            9,
+          ),
+      )
+      .join("")
+    }  item`,
+  );
+
+  for (
+    const r of records
+    ) {
+    console.log(
+      `  ${
+        r.category.padEnd(10)
+      }${
+        metricKeys
+        .map(
+          (k) =>
+            pad(
+              r.image_metrics[
+                k
+                ],
+              9,
+            ),
+        )
+        .join("")
+      }  ${r.item_name}`,
+    );
+  }
+
+  const outDir =
+    join(
+      POC_DIR,
+      "generated-icons",
+      version,
+    );
+
+  writeFileSync(
+    join(
+      outDir,
+      "metrics-summary.json",
+    ),
+
+    `${JSON.stringify(
+      {
+        version,
+
+        image_metrics_config:
+        IMAGE_METRICS_CONFIG,
+
+        groups:
+        summary,
+      },
+      null,
+      2,
+    )}\n`,
+  );
+
+  console.log(
+    `\n출력: ${outDir.slice(POC_DIR.length + 1)}/ (metrics-summary.json 포함)`,
+  );
+}
+
+const IMAGE_METRIC_LABELS:
+  Record<
+    keyof ImageMetrics,
+    string
+  > = {
+  mean_saturation:
+    "Mean Saturation",
+
+  saturation_p90:
+    "Saturation p90",
+
+  high_saturation_pixel_ratio:
+    "High Saturation Pixel Ratio",
+
+  top3_color_coverage:
+    "Top-3 Color Coverage",
+
+  foreground_color_count:
+    "Foreground Color Count",
+
+  foreground_area_ratio:
+    "Foreground Area Ratio",
+
+  center_offset:
+    "Center Offset",
+
+  background_purity:
+    "Background Purity",
+};
+
+const IMAGE_METRIC_SHORT:
+  Record<
+    keyof ImageMetrics,
+    string
+  > = {
+  mean_saturation:
+    "sat",
+
+  saturation_p90:
+    "satP90",
+
+  high_saturation_pixel_ratio:
+    "highSat",
+
+  top3_color_coverage:
+    "top3",
+
+  foreground_color_count:
+    "colors",
+
+  foreground_area_ratio:
+    "area",
+
+  center_offset:
+    "offset",
+
+  background_purity:
+    "bgPure",
+};
+
+async function run() {
+  if (
+    process.argv[2] ===
+    "--analyze"
+  ) {
+    analyzeExisting(
+      process.argv[3] ??
+      CONFIG.promptVersion,
+    );
+
+    return;
+  }
+
+  await generateAll(
+    process.argv[2] ??
+    join(
+      POC_DIR,
+      "items.json",
+    ),
+  );
+}
+
+run().catch(
+  (err) => {
+    console.error(err);
+    process.exit(1);
+  },
+);

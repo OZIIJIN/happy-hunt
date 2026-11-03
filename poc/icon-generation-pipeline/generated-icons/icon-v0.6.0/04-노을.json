@@ -26,5 +26,20 @@
   "preview_path": "generated-icons/icon-v0.6.0/04-노을.64.png",
   "latency_ms": 68029,
   "load_duration_ms": 42,
-  "created_at": "2026-11-03T04:28:08.251Z"
+  "created_at": "2026-11-03T04:28:08.251Z",
+  "file_kb": {
+    "raw": 375.5,
+    "asset": 122.8,
+    "preview": 3.8
+  },
+  "image_metrics": {
+    "mean_saturation": 0.672,
+    "saturation_p90": 0.762,
+    "high_saturation_pixel_ratio": 0.946,
+    "top3_color_coverage": 0.477,
+    "foreground_color_count": 12,
+    "foreground_area_ratio": 0.213,
+    "center_offset": 0.023,
+    "background_purity": 0.995
+  }
 }
