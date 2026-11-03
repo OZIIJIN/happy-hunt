@@ -134,12 +134,14 @@ const CONFIG = {
    *   - s1: 색상 규칙 3줄 추가 (muted palette)
    *   - s2: 그림 언어 / 형태 / 렌더링 / 색 / 피사체 크기 전면 개편
    *   - s3: 색/채움/음영을 제거하고 pure monoline 스타일을 검증
+   *   - s4: 통통한 실루엣 + 채워진 면 + 두꺼운 둥근 외곽선의 cute rounded filled 스타일
    */
   // v0.6.0 = 최초 Text-to-Image baseline.
   // v0.6.1-s1 = muted palette 규칙만 추가.
   // v0.6.1-s2 = flat / muted / shape / layout까지 Style Spec 전면 개편.
   // v0.6.1-s3 = 색/채움/음영을 제거하고 pure monoline 스타일을 검증.
-  promptVersion: "icon-v0.6.1-s3",
+  // v0.6.1-s4 = 통통한 실루엣 + 채워진 면 + 두꺼운 둥근 외곽선의 cute rounded filled 스타일.
+  promptVersion: "icon-v0.6.1-s4",
 
   outputSize: 512,
   previewSize: 64,
@@ -247,45 +249,32 @@ const CATEGORY_HINT: Record<string, string> = {
 };
 
 // 모든 아이콘에 동일하게 붙는 Style Spec.
-// v0.6.1-s3에서는 색상/그라데이션/음영/채움을 모두 제거하고,
-// 단일 monoline 표현만으로 아이콘 세트의 시각 언어를 통일할 수 있는지 검증한다.
+// v0.6.1-s4: s3(pure monoline)는 세트 일관성은 높았지만 선이 길고 날씬하고 내부가 비어
+// 딱딱하고 심심해 보였다. 형태를 정확히 설명하려다 귀여운 데포르메도 빠졌다.
+// s4는 outline only 계열을 빼고 "통통한 실루엣 + 채워진 면 + 두꺼운 둥근 외곽선 +
+// 적은 디테일"의 귀여운 게임 아이콘 방향으로 바꾼다.
 //
 // Content Prompt, item, model, seed, generation parameter, post-processing은
-// s2와 동일하게 유지한다.
-//
-// 아직 icon_subject / 영어 대표 실루엣 변환은 추가하지 않는다.
-// 피사체 표현 개선은 monoline 스타일 효과를 확인한 뒤 별도 실험으로 분리한다.
+// s2/s3와 동일하게 유지한다. icon_subject / 영어 대표 실루엣 변환은 아직 추가하지 않는다.
 const FIXED_STYLE_SPEC = [
-  "minimal monoline collectible icon",
-  "pure outline drawing using a single dark line",
-  "consistent monoline illustration style across all icons",
-
-  // 선
-  "uniform stroke width",
-  "rounded line caps",
-  "rounded line joins",
-
-  // 형태
-  "single clear centered subject",
-  "clear and immediately recognizable silhouette",
-  "preserve the subject's characteristic shape and proportions",
-  "simple geometric construction",
-  "few meaningful details",
-
-  // 채움 / 색 / 렌더링
-  "white interior",
-  "outline only",
-  "no color fills",
-  "no solid filled areas",
-  "no shading",
-  "no gradients",
-  "no glossy highlights",
-
-  // 배경 / UI
+  "cute rounded collectible game icon",
+  "single centered subject",
+  "soft chubby silhouette",
+  "simple and adorable proportions",
+  "minimal simplified details",
+  "thick rounded outline",
+  "clean filled shapes",
+  "flat or very subtle shading",
+  "consistent cute illustration style across all icons",
+  "2 to 3 soft muted colors",
+  "one small accent color only when needed",
+  "avoid realistic structure",
+  "avoid complex inner lines",
+  "avoid sharp corners",
   "plain solid white background",
   "no text",
   "no logo",
-  "designed to remain clear and recognizable at 64x64 pixels",
+  "clear and recognizable at 64x64 pixels",
 ].join(", ");
 
 /**
