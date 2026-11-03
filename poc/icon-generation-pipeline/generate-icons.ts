@@ -132,8 +132,13 @@ const CONFIG = {
    *   Fixed Style Spec만 바꾼다.
    *   - s1: 색상 규칙 3줄 추가 (muted palette)
    *   - s2: 그림 언어 / 형태 / 렌더링 / 색 / 피사체 크기 전면 개편
+   *   - s3: 색/채움/음영을 제거하고 pure monoline 스타일을 검증
    */
-  promptVersion: "icon-v0.6.1-s2",
+  // v0.6.0 = 최초 Text-to-Image baseline.
+  // v0.6.1-s1 = muted palette 규칙만 추가.
+  // v0.6.1-s2 = flat / muted / shape / layout까지 Style Spec 전면 개편.
+  // v0.6.1-s3 = 색/채움/음영을 제거하고 pure monoline 스타일을 검증.
+  promptVersion: "icon-v0.6.1-s3",
 
   outputSize: 512,
   previewSize: 64,
@@ -240,58 +245,40 @@ const CATEGORY_HINT: Record<string, string> = {
   ACTIVITY: "an activity",
 };
 
-/**
- * 모든 아이콘에 동일하게 붙는 Style Spec.
- * Content Prompt만 아이템마다 바뀌고 이 부분은 고정이다.
- *
- * v0.6.1-s2에서는 v0.6.0에서 관찰한 다음 문제를 함께 조정한다.
- *
- * 1. 아이콘마다 그림 언어가 달라 한 세트처럼 보이지 않음
- * 2. glossy highlight / gradient / shading 때문에 클립아트 느낌이 남
- * 3. 색이 쨍하고 아이콘마다 palette가 따로 놈
- * 4. simple rounded silhouette 때문에 대상 고유 형태가 blob으로 뭉개짐
- * 5. 피사체가 작아 64px에서 recognizability가 떨어짐
- *
- * Content Prompt와 입력 데이터는 그대로 유지해서
- * 동일 item / model / seed 조건에서
- * Style Spec 변경 효과를 비교한다.
- *
- * 배경은 이후 background removal / UI 배치를 쉽게 하려고
- * 단색 흰색으로 유도한다.
- */
+// 모든 아이콘에 동일하게 붙는 Style Spec.
+// v0.6.1-s3에서는 색상/그라데이션/음영/채움을 모두 제거하고,
+// 단일 monoline 표현만으로 아이콘 세트의 시각 언어를 통일할 수 있는지 검증한다.
+//
+// Content Prompt, item, model, seed, generation parameter, post-processing은
+// s2와 동일하게 유지한다.
+//
+// 아직 icon_subject / 영어 대표 실루엣 변환은 추가하지 않는다.
+// 피사체 표현 개선은 monoline 스타일 효과를 확인한 뒤 별도 실험으로 분리한다.
 const FIXED_STYLE_SPEC = [
-  // 전체 그림 언어
-  "modern minimal collectible icon",
-  "consistent flat illustration style across all icons",
-  "single clear centered subject",
+  "minimal monoline collectible icon",
+  "pure outline drawing using a single dark line",
+  "consistent monoline illustration style across all icons",
 
-  // 피사체 크기 / 배치
-  "subject fills most of the canvas",
-  "subject occupies about 70 to 80 percent of the image width or height",
-  "minimal unnecessary empty space",
+  // 선
+  "uniform stroke width",
+  "rounded line caps",
+  "rounded line joins",
 
   // 형태
-  "accurate and immediately recognizable silhouette",
+  "single clear centered subject",
+  "clear and immediately recognizable silhouette",
   "preserve the subject's characteristic shape and proportions",
-  "do not simplify the subject into a generic rounded blob",
-  "clean geometric forms",
-  "minimal but meaningful details",
+  "simple geometric construction",
+  "few meaningful details",
 
-  // 렌더링 방식
-  "flat color fills",
-  "very subtle tonal shading only",
+  // 채움 / 색 / 렌더링
+  "white interior",
+  "outline only",
+  "no color fills",
+  "no solid filled areas",
+  "no shading",
+  "no gradients",
   "no glossy highlights",
-  "no shiny reflections",
-  "no strong gradients",
-  "no heavy dark outlines",
-  "use only thin low-contrast outlines when needed",
-
-  // 색상
-  "muted low-saturation color palette",
-  "limit the illustration to 2 or 3 main colors",
-  "mostly neutral or desaturated base colors",
-  "allow one restrained accent color only for the subject's defining feature",
-  "avoid vivid candy-like or highly saturated colors",
 
   // 배경 / UI
   "plain solid white background",
@@ -461,8 +448,9 @@ function imageSize(
  * 중앙 정렬 / 여백 정리 / 배경 제거는
  * 아직 POC 범위 밖이다.
  *
- * v0.6.1-s2에서는 모델 단계(Style Spec)에서 subject size를 크게 유도하고,
- * post-processing 방식은 v0.6.0과 동일하게 유지한다.
+ * v0.6.1-s2에서는 모델 단계(Style Spec)에서 subject size를 크게 유도하려 했고(효과 없음),
+ * s3부터는 Style Spec에서 빼고 후처리 과제로 넘긴다.
+ * post-processing 방식 자체는 v0.6.0과 동일하게 유지한다.
  */
 function postProcessImage(
   rawPath: string,
