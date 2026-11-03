@@ -2,6 +2,12 @@
  * POC: 행복 메모(자연어 문장)에서 "그 순간만의 특색있는 아이템"을 추출한다.
  * 추출에 쓰는 LLM은 로컬(Ollama)이다 — 외부 API 키가 필요 없다.
  *
+ * 파이프라인(extractPipeline)과 그 위의 두 실행 모드를 이 파일 하나에 둔다 — 예전엔
+ * 데모 스크립트와 평가 스크립트(run-eval.ts)에 프롬프트/단계 로직을 복붙해 둬서, 한쪽만
+ * 고치면 데모와 평가가 조용히 어긋날 수 있었다.
+ *   - 데모 모드(기본): 예시 메모 몇 개를 넣고 단계별 결과를 찍는다.
+ *   - 평가 모드(eval): test-memos.ts 정답과 비교해서 채점하고 실험 지표를 낸다.
+ *
  * 파이프라인 (recall → ontology 분류 → 제품 정책 판정 → enrichment로 관심사 분리):
  *   1단계 후보 추출 — 문장에 등장한 후보를 필터링 없이 최대한 빠짐없이 뽑는다
  *     (사람/감각 표현도 포함해서 다 뽑는다. recall 중심).
@@ -20,7 +26,8 @@
  *     41.4%까지 떨어지고 엣지케이스가 94.1%→58.8%로 무너져서 ACTIVITY 전용으로
  *     되돌렸다 — poc/eval-results.md 참고.)
  *   Final Selector — 2단계(ACTIVITY 외) + 2.5단계(COLLECTIBLE)를 통과한 후보 전체를
- *     원문과 함께 한 번에 비교해서, 그 순간을 대표하는 수집 아이템의 id만 고른다.
+ *     원문과 함께 보고, 명백히 불필요한 후보(중복/조각 표현/잘못 자른 후보/단순 배경)만
+ *     제거해서 남길 id를 고른다. 후보끼리 경쟁시키지 않는다(v0.5.2).
  *     1단계가 recall 우선이라 주변적/중복 후보가 끝까지 살아남는 문제를 줄인다.
  *     새 후보 생성이나 name/category/evidence 수정은 하지 않는다.
  *   3단계 구체화 — Final Selector가 선택한 최종 아이템에 대해서만 아이콘 생성용
@@ -34,13 +41,39 @@
  * 책임져야 한다. 그래서 각 단계는 (1) JSON Schema로 형식을 강하게 유도하고,
  * (2) Zod로 결과를 다시 검증하고, (3) 실패하면 재시도하는 동일한 구조로 되어 있다.
  *
- * 사전 준비: `ollama pull gemma3:4b` (또는 OLLAMA_MODEL 환경변수로 다른 모델 지정)
- * 실행: npm run poc:items
+ * 사전 준비: `ollama pull gemma3:4b-it-q8_0` (데모 모드는 OLLAMA_MODEL 환경변수로 다른 모델 지정)
+ * 실행:
+ *   데모: npm run poc:items
+ *   평가 — 인자: eval [모델1,모델2,...] [케이스 수] (기본: gemma3:4b-it-q8_0, 50개)
+ *     node --experimental-strip-types poc/item-extraction-pipeline/extract-items.ts eval gemma3:4b-it-q8_0 999
+ *   평가(원래 100개):     TEST_SET=100 node ... extract-items.ts eval gemma3:4b-it-q8_0 999
+ *   평가(Selector 없이):  FINAL_SELECTOR=off node ... extract-items.ts eval gemma3:4b-it-q8_0 999
  */
 import { z } from "zod";
+import { TEST_CASES as TEST_CASES_500, type ExpectedItem, type TestCase } from "./test-memos.ts";
+import { TEST_CASES as TEST_CASES_100 } from "./test-memos-100.ts";
+
+// ---- 평가 모드 설정 ----
+// test-memos.ts의 정답 카테고리는 한글(음식/장소/자연/사물/동물/활동)이고 파이프라인의
+// 최종 카테고리는 영어(FOOD/PLACE/...)라 CATEGORY_KO_TO_EN으로 채점 시에만 매핑한다.
+// 데이터셋 500개(test-memos.ts) / 원래 100개(test-memos-100.ts) 중 선택 가능 —
+// TEST_SET=100이면 100개짜리(기존 실험 기록과 바로 비교 가능). 기본값은 500개 전체.
+const DATASET = process.env.TEST_SET === "100" ? TEST_CASES_100 : TEST_CASES_500;
+
+// FINAL_SELECTOR=off를 주면 Final Selector 없이 baseline 파이프라인 그대로 돈다
+// (Selector 입력 후보가 그대로 3단계로 넘어감) — baseline 재현/비교용.
+const FINAL_SELECTOR_ENABLED = process.env.FINAL_SELECTOR !== "off";
+
+// Final Selector 실험의 비교 기준 — Selector 도입 직전 baseline(100케이스) 수치.
+const BASELINE_PRF = { precision: 48.4, recall: 80.2, f1: 60.4 };
 
 const OLLAMA_HOST = process.env.OLLAMA_HOST ?? "http://localhost:11434";
-const MODEL = process.env.OLLAMA_MODEL ?? "gemma3:4b";
+
+// gemma3:4b-it-q8_0가 지금까지 실험으로 확정한 baseline 모델이다 — eval-results.md 참고.
+// 데모/평가 모드 공통 기본값.
+const DEFAULT_MODEL = "gemma3:4b-it-q8_0";
+const DEFAULT_MODELS = [DEFAULT_MODEL];
+const DEFAULT_LIMIT = 50;
 
 // 로컬 모델은 JSON Schema로 형식을 유도해도 가끔(모델에 따라 10%대 확률로) JSON
 // 문법 자체가 깨지거나 스키마를 어기는 응답을 낸다 — 연속 호출 중에만 간헐적으로
@@ -66,11 +99,34 @@ type Category = (typeof CATEGORIES)[number];
 // "버릴 이유"를 하나의 IGNORE로 뭉치면 모델이 왜 버려야 하는지 판단하기 어렵다 —
 // 대신 버리는 이유별로 카테고리를 나누면(사람/감정반응/감각/일반표현/기타) 모델
 // 입장에서 "왜 버릴지" 자체가 긍정적인 분류 문제가 된다. keep 여부는 모델에게
-// 시키지 않고, 분류된 category를 code가 이 화이트리스트로 판정한다 — 모델의
-// 책임을 "이게 뭔지 분류하기"로만 좁힌다.
+// 시키지 않고, 분류된 category를 code가 이 화이트리스트로 판정한다.
 const KEEP_CATEGORIES = new Set<Category>(["FOOD", "PLACE", "OBJECT", "NATURE", "ANIMAL", "ACTIVITY"]);
 
 const UNIQUENESS_LEVELS = ["GENERIC", "SPECIFIC", "DISTINCTIVE"] as const;
+
+const CATEGORY_KO_TO_EN: Record<string, Category> = {
+  음식: "FOOD",
+  장소: "PLACE",
+  사물: "OBJECT",
+  자연: "NATURE",
+  동물: "ANIMAL",
+  활동: "ACTIVITY",
+};
+
+/** category confusion matrix를 한글로 보기 좋게 찍기 위한 역매핑(평가 코드 전용). */
+const CATEGORY_EN_TO_KO: Record<Category, string> = {
+  FOOD: "음식",
+  PLACE: "장소",
+  OBJECT: "사물",
+  NATURE: "자연",
+  ANIMAL: "동물",
+  ACTIVITY: "활동",
+  PERSON: "사람",
+  EMOTION_REACTION: "감정반응",
+  SENSORY: "감각",
+  GENERIC: "일반",
+  OTHER: "기타",
+};
 
 interface OllamaChatResponse {
   message: { content: string };
@@ -80,6 +136,7 @@ interface OllamaChatResponse {
 }
 
 async function callOllama(
+  model: string,
   systemPrompt: string,
   jsonSchema: object,
   userContent: string,
@@ -88,7 +145,7 @@ async function callOllama(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: MODEL,
+      model,
       stream: false,
       options: { temperature: 0 },
       format: jsonSchema,
@@ -106,18 +163,63 @@ async function callOllama(
   return res.json() as Promise<OllamaChatResponse>;
 }
 
-/** 세 단계가 공유하는 "JSON Schema로 유도 + Zod로 검증 + 실패 시 재시도" 루프. */
+/**
+ * ollama는 모델을 요청 사이에 메모리에 계속 들고 있다가 유휴 상태가 일정 시간
+ * 지나야 내린다. 여러 모델을 순서대로 비교하는 이 스크립트에서는 그 유휴 시간이
+ * 오기 전에 다음 모델을 또 로드하게 되어, 여러 모델이 동시에 메모리에 쌓인다 —
+ * 이 머신은 여유 메모리가 넉넉하지 않아 이 상태에서 추론이 극단적으로 느려지고
+ * 5분 안에 응답을 못 받으면 fetch 자체가 실패한다. 모델을 바꾸기 전에 명시적으로
+ * 언로드해서 항상 하나의 모델만 메모리에 남도록 한다.
+ */
+async function unloadModel(model: string) {
+  await fetch(`${OLLAMA_HOST}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ model, messages: [], keep_alive: 0 }),
+  });
+}
+
+/**
+ * 평가 모드 전용 계측값 — 파이프라인(모델 호출/재시도 로직)은 그대로 두고,
+ * 호출마다 "성공/실패/재시도" 여부만 옆에서 집계한다. 데모 모드는 넘기지 않는다.
+ */
+interface StageCallStats {
+  totalCalls: number;
+  validCalls: number;
+  retries: number;
+  finalFailures: number;
+}
+
+function newStageCallStats(): StageCallStats {
+  return { totalCalls: 0, validCalls: 0, retries: 0, finalFailures: 0 };
+}
+
+interface StageCallStatsBundle {
+  stage1: StageCallStats;
+  stage2: StageCallStats;
+  stage25: StageCallStats;
+  finalSelector: StageCallStats;
+  stage3: StageCallStats;
+}
+
+/** 모든 단계가 공유하는 "JSON Schema로 유도 + Zod로 검증 + 실패 시 재시도" 루프. */
 async function callWithRetry<S extends z.ZodTypeAny>(
+  model: string,
   stageLabel: string,
   systemPrompt: string,
   jsonSchema: object,
   userContent: string,
   zodSchema: S,
-): Promise<{ data: z.infer<S>; response: OllamaChatResponse }> {
+  callStats?: StageCallStats,
+): Promise<{ data: z.infer<S>; response: OllamaChatResponse; schemaFailures: number }> {
   let lastRawContent = "";
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    const response = await callOllama(systemPrompt, jsonSchema, userContent);
+    if (callStats) {
+      callStats.totalCalls++;
+      if (attempt > 1) callStats.retries++;
+    }
+    const response = await callOllama(model, systemPrompt, jsonSchema, userContent);
     lastRawContent = response.message.content;
 
     let json: unknown;
@@ -130,12 +232,14 @@ async function callWithRetry<S extends z.ZodTypeAny>(
 
     const parsed = zodSchema.safeParse(json);
     if (parsed.success) {
-      return { data: parsed.data, response };
+      if (callStats) callStats.validCalls++;
+      return { data: parsed.data, response, schemaFailures: attempt - 1 };
     }
     console.log(`  [${stageLabel}] (시도 ${attempt} 스키마 검증 실패, 재시도: ${parsed.error.issues[0]?.message})`);
   }
 
-  console.log(`  [${stageLabel}] ${MAX_ATTEMPTS}회 모두 실패한 마지막 원본 응답:\n${lastRawContent}`);
+  if (callStats) callStats.finalFailures++;
+  console.log(`  [${model}/${stageLabel}] ${MAX_ATTEMPTS}회 모두 실패한 마지막 원본 응답:\n${lastRawContent}`);
   throw new Error(`[${stageLabel}] ${MAX_ATTEMPTS}회 모두 실패했다`);
 }
 
@@ -510,8 +614,8 @@ const FINAL_SELECTOR_SYSTEM_PROMPT = `너는 사용자의 행복한 순간에서
 
 // ============================================================
 // 3단계 — Item Enrichment: 2단계(ACTIVITY 제외 KEEP 카테고리) + 2.5단계
-// (COLLECTIBLE로 판정된 ACTIVITY)를 통과한 최종 아이템만 아이콘 생성용으로
-// 구체화한다.
+// (COLLECTIBLE로 판정된 ACTIVITY)를 통과한 최종 아이템만 구체화한다.
+// (Final Selector가 켜져 있으면 그중 Selector가 선택한 후보만 들어온다.)
 // ============================================================
 
 const ENRICH_JSON_SCHEMA = {
@@ -585,65 +689,151 @@ DISTINCTIVE
 7. 모든 아이템에 visual_description과 uniqueness를 반드시 작성한다.
 8. 반드시 지정된 JSON 형식으로만 응답한다.`;
 
-const TEST_MEMOS = [
-  "오늘 친구랑 한강에서 치킨 먹으면서 노을 봤어. 진짜 행복했다.",
-  "비 오는 날 창가에 앉아서 따뜻한 라떼 마시면서 좋아하는 책 읽었어.",
-  "엄마가 끓여준 된장찌개 먹으니까 집 생각나서 마음이 따뜻해졌다.",
-  "퇴근하고 강아지랑 산책하는데 하늘에 별이 엄청 많았다.",
-  "오랜만에 옛날 친구를 만나서 옛날 이야기하면서 엄청 웃었다.",
-];
+interface FinalItem {
+  name: string;
+  evidence: string;
+  category: Category;
+  visual_description: string;
+  uniqueness: (typeof UNIQUENESS_LEVELS)[number];
+}
 
-async function main() {
-  let totalPromptTokens = 0;
-  let totalOutputTokens = 0;
-  let totalDurationMs = 0;
-  const trackUsage = (response: OllamaChatResponse) => {
-    totalPromptTokens += response.prompt_eval_count ?? 0;
-    totalOutputTokens += response.eval_count ?? 0;
-    totalDurationMs += (response.total_duration ?? 0) / 1_000_000;
+/** 단계별 소요시간(ms). 2.5단계/Final Selector를 안 돌린 케이스는 0. */
+interface StageTiming {
+  stage1: number;
+  stage2: number;
+  stage25: number;
+  finalSelector: number;
+  stage3: number;
+  total: number;
+}
+
+/** 2.5단계에 들어간 ACTIVITY 후보별 판정 기록. */
+interface ActivityVerdictRecord {
+  name: string;
+  category: Category;
+  result: "COLLECTIBLE" | "NOT_COLLECTIBLE";
+}
+
+interface PipelineResult {
+  items: FinalItem[];
+  schemaFailures: number;
+  totalPromptTokens: number;
+  totalOutputTokens: number;
+  totalDurationMs: number;
+  // 아래는 단계별 중간 산출물이다 — 데모 모드는 단계별 로그로 찍고, 평가 모드는
+  // 단계별 지표(Candidate Recall/Category Accuracy/Collectibility/Latency)를 계산한다.
+  // 파이프라인이 실제로 만들어내는 값을 그대로 노출할 뿐, 후처리로 보정하지 않는다.
+  candidates: { name: string; evidence: string }[];
+  classified: { name: string; evidence: string; category: Category }[];
+  activityVerdicts: ActivityVerdictRecord[];
+  // Final Selector에 들어간 후보(id 부여)와 선택된 id. Selector가 꺼져 있으면
+  // 입력 전체가 선택된 것으로 기록한다.
+  selectorInput: SelectorCandidate[];
+  selectedIds: number[];
+  timing: StageTiming;
+  failedStage: "1단계" | "2단계" | "2.5단계" | "Final Selector" | "3단계" | null;
+}
+
+interface PipelineOptions {
+  // false면 Final Selector 없이 Selector 입력 후보 전체를 그대로 3단계로 넘긴다
+  // (Selector 도입 전 baseline 재현/비교용). 기본값 true.
+  finalSelector?: boolean;
+  // 넘기면 단계별 호출/재시도/최종 실패 수를 여기에 집계한다 (평가 모드용).
+  callStats?: StageCallStatsBundle;
+}
+
+/**
+ * 1단계(후보추출) → 2단계(분류) → 2.5단계(활동 판정) → Final Selector(최종 선택)
+ * → 3단계(구체화)를 순서대로 실행한다. 어느 단계가 MAX_ATTEMPTS회 모두 실패하면
+ * throw하지 않고 failedStage에 기록한 채 그때까지의 결과를 반환한다.
+ */
+async function extractPipeline(
+  model: string,
+  memo: string,
+  { finalSelector: finalSelectorEnabled = true, callStats }: PipelineOptions = {},
+): Promise<PipelineResult> {
+  const result: PipelineResult = {
+    items: [],
+    schemaFailures: 0,
+    totalPromptTokens: 0,
+    totalOutputTokens: 0,
+    totalDurationMs: 0,
+    candidates: [],
+    classified: [],
+    activityVerdicts: [],
+    selectorInput: [],
+    selectedIds: [],
+    timing: { stage1: 0, stage2: 0, stage25: 0, finalSelector: 0, stage3: 0, total: 0 },
+    failedStage: null,
+  };
+  const track = (response: OllamaChatResponse, schemaFailures: number) => {
+    result.schemaFailures += schemaFailures;
+    result.totalPromptTokens += response.prompt_eval_count ?? 0;
+    result.totalOutputTokens += response.eval_count ?? 0;
+    result.totalDurationMs += (response.total_duration ?? 0) / 1_000_000;
   };
 
-  for (const memo of TEST_MEMOS) {
-    console.log("\n===================================");
-    console.log("메모:", memo);
-
-    const stage1 = await callWithRetry(
-      "1단계 후보추출",
+  const t1 = Date.now();
+  let stage1: Awaited<ReturnType<typeof callWithRetry<typeof CandidateResult>>>;
+  try {
+    stage1 = await callWithRetry(
+      model,
+      "1단계",
       CANDIDATE_SYSTEM_PROMPT,
       CANDIDATE_JSON_SCHEMA,
       memo,
       CandidateResult,
+      callStats?.stage1,
     );
-    trackUsage(stage1.response);
-    console.log(
-      "후보:",
-      stage1.data.candidates.length ? stage1.data.candidates.map((c) => c.name).join(", ") : "(없음)",
-    );
+  } catch {
+    result.timing.stage1 = Date.now() - t1;
+    result.timing.total = result.timing.stage1;
+    result.failedStage = "1단계";
+    return result;
+  }
+  result.timing.stage1 = Date.now() - t1;
+  track(stage1.response, stage1.schemaFailures);
+  result.candidates = stage1.data.candidates;
 
-    if (stage1.data.candidates.length === 0) {
-      continue;
-    }
+  if (stage1.data.candidates.length === 0) {
+    result.timing.total = result.timing.stage1;
+    return result;
+  }
 
-    const stage2 = await callWithRetry(
-      "2단계 분류",
+  const t2 = Date.now();
+  let stage2: Awaited<ReturnType<typeof callWithRetry<typeof ClassifyResult>>>;
+  try {
+    stage2 = await callWithRetry(
+      model,
+      "2단계",
       CLASSIFY_SYSTEM_PROMPT,
       CLASSIFY_JSON_SCHEMA,
       JSON.stringify({ candidates: stage1.data.candidates }),
       ClassifyResult,
+      callStats?.stage2,
     );
-    trackUsage(stage2.response);
-    for (const item of stage2.data.items) {
-      console.log(`  [${KEEP_CATEGORIES.has(item.category) ? "유지" : "제외"}/${item.category}] ${item.name}`);
-    }
+  } catch {
+    result.timing.stage2 = Date.now() - t2;
+    result.timing.total = result.timing.stage1 + result.timing.stage2;
+    result.failedStage = "2단계";
+    return result;
+  }
+  result.timing.stage2 = Date.now() - t2;
+  track(stage2.response, stage2.schemaFailures);
+  result.classified = stage2.data.items;
 
-    const kept = stage2.data.items.filter((item) => KEEP_CATEGORIES.has(item.category));
-    const activityCandidates = kept.filter((item) => item.category === "ACTIVITY");
-    const nonActivityKept = kept.filter((item) => item.category !== "ACTIVITY");
+  const kept = stage2.data.items.filter((item) => KEEP_CATEGORIES.has(item.category));
+  const activityCandidates = kept.filter((item) => item.category === "ACTIVITY");
+  const nonActivityKept = kept.filter((item) => item.category !== "ACTIVITY");
 
-    let collectibleActivities: typeof activityCandidates = [];
-    if (activityCandidates.length > 0) {
-      const stage2_5 = await callWithRetry(
-        "2.5단계 활동판정",
+  let collectibleActivities: typeof activityCandidates = [];
+  if (activityCandidates.length > 0) {
+    const t25 = Date.now();
+    let stage2_5: Awaited<ReturnType<typeof callWithRetry<typeof ActivityFilterResult>>>;
+    try {
+      stage2_5 = await callWithRetry(
+        model,
+        "2.5단계",
         ACTIVITY_FILTER_SYSTEM_PROMPT,
         ACTIVITY_FILTER_JSON_SCHEMA,
         JSON.stringify({
@@ -651,59 +841,716 @@ async function main() {
           activities: activityCandidates.map(({ name, evidence }) => ({ name, evidence })),
         }),
         ActivityFilterResult,
+        callStats?.stage25,
       );
-      trackUsage(stage2_5.response);
-      for (const v of stage2_5.data.activities) {
-        console.log(`  [2.5단계/${v.result}] ${v.name}`);
-      }
-      const collectibleNames = new Set(
-        stage2_5.data.activities.filter((v) => v.result === "COLLECTIBLE").map((v) => v.name),
-      );
-      collectibleActivities = activityCandidates.filter((item) => collectibleNames.has(item.name));
+    } catch {
+      result.timing.stage25 = Date.now() - t25;
+      result.timing.total = result.timing.stage1 + result.timing.stage2 + result.timing.stage25;
+      result.failedStage = "2.5단계";
+      return result;
     }
-
-    const finalKept = [...nonActivityKept, ...collectibleActivities];
-    if (finalKept.length === 0) {
-      console.log("  → 최종 아이템 없음");
-      continue;
-    }
-
-    const selectorInput: SelectorCandidate[] = finalKept.map(({ name, category, evidence }, i) => ({
-      id: i + 1,
-      name,
-      category,
-      evidence,
+    result.timing.stage25 = Date.now() - t25;
+    track(stage2_5.response, stage2_5.schemaFailures);
+    result.activityVerdicts = activityCandidates.map((item) => ({
+      name: item.name,
+      category: item.category,
+      result: stage2_5.data.activities.find((v) => v.name === item.name)?.result ?? "NOT_COLLECTIBLE",
     }));
-    const { jsonSchema, zodSchema } = finalSelectorSchemas(selectorInput.map((c) => c.id));
-    const finalSelector = await callWithRetry(
-      "Final Selector",
-      FINAL_SELECTOR_SYSTEM_PROMPT,
-      jsonSchema,
-      JSON.stringify({ original_text: memo, candidates: selectorInput }),
-      zodSchema,
+    const collectibleNames = new Set(
+      stage2_5.data.activities.filter((v) => v.result === "COLLECTIBLE").map((v) => v.name),
     );
-    trackUsage(finalSelector.response);
-    const selectedIdSet = new Set(finalSelector.data.selected_ids);
-    for (const c of selectorInput) {
-      console.log(`  [Final Selector/${selectedIdSet.has(c.id) ? "선택" : "제거"}] #${c.id} ${c.name}(${c.category})`);
-    }
-    const selected = selectorInput.filter((c) => selectedIdSet.has(c.id));
-    if (selected.length === 0) {
-      console.log("  → 최종 아이템 없음");
-      continue;
-    }
+    collectibleActivities = activityCandidates.filter((item) => collectibleNames.has(item.name));
+  }
 
-    const stage3 = await callWithRetry(
-      "3단계 구체화",
+  const finalKept = [...nonActivityKept, ...collectibleActivities];
+  if (finalKept.length === 0) {
+    result.timing.total = result.timing.stage1 + result.timing.stage2 + result.timing.stage25;
+    return result;
+  }
+
+  result.selectorInput = finalKept.map(({ name, category, evidence }, i) => ({ id: i + 1, name, category, evidence }));
+  let selected = result.selectorInput;
+  if (finalSelectorEnabled) {
+    const { jsonSchema, zodSchema } = finalSelectorSchemas(result.selectorInput.map((c) => c.id));
+    const tfs = Date.now();
+    let finalSelector: Awaited<ReturnType<typeof callWithRetry<typeof zodSchema>>>;
+    try {
+      finalSelector = await callWithRetry(
+        model,
+        "Final Selector",
+        FINAL_SELECTOR_SYSTEM_PROMPT,
+        jsonSchema,
+        JSON.stringify({ original_text: memo, candidates: result.selectorInput }),
+        zodSchema,
+        callStats?.finalSelector,
+      );
+    } catch {
+      result.timing.finalSelector = Date.now() - tfs;
+      result.timing.total =
+        result.timing.stage1 + result.timing.stage2 + result.timing.stage25 + result.timing.finalSelector;
+      result.failedStage = "Final Selector";
+      return result;
+    }
+    result.timing.finalSelector = Date.now() - tfs;
+    track(finalSelector.response, finalSelector.schemaFailures);
+    const selectedIdSet = new Set(finalSelector.data.selected_ids);
+    selected = result.selectorInput.filter((c) => selectedIdSet.has(c.id));
+  }
+  result.selectedIds = selected.map((c) => c.id);
+  if (selected.length === 0) {
+    result.timing.total =
+      result.timing.stage1 + result.timing.stage2 + result.timing.stage25 + result.timing.finalSelector;
+    return result;
+  }
+
+  const t3 = Date.now();
+  let stage3: Awaited<ReturnType<typeof callWithRetry<typeof EnrichResult>>>;
+  try {
+    stage3 = await callWithRetry(
+      model,
+      "3단계",
       ENRICH_SYSTEM_PROMPT,
       ENRICH_JSON_SCHEMA,
       JSON.stringify({ items: selected.map(({ name, evidence, category }) => ({ name, evidence, category })) }),
       EnrichResult,
+      callStats?.stage3,
     );
-    trackUsage(stage3.response);
+  } catch {
+    result.timing.stage3 = Date.now() - t3;
+    result.timing.total =
+      result.timing.stage1 +
+      result.timing.stage2 +
+      result.timing.stage25 +
+      result.timing.finalSelector +
+      result.timing.stage3;
+    result.failedStage = "3단계";
+    return result;
+  }
+  result.timing.stage3 = Date.now() - t3;
+  track(stage3.response, stage3.schemaFailures);
+
+  result.items = stage3.data.items;
+  result.timing.total =
+    result.timing.stage1 +
+    result.timing.stage2 +
+    result.timing.stage25 +
+    result.timing.finalSelector +
+    result.timing.stage3;
+  return result;
+}
+
+// ============================================================
+// 평가 모드 — 정답과 비교해서 채점 + 모델간 비교. 추출은 위의 extractPipeline()을
+// 그대로 쓰고, 여기서는 채점/지표/리포트만 얹는다.
+// ============================================================
+
+/** 이름 부분 포함(양방향) — 모든 단계 평가에서 공통으로 쓰는 이름 매칭 규칙. */
+function namesOverlap(a: string, b: string): boolean {
+  return a.includes(b) || b.includes(a);
+}
+
+/** expected.name 또는 expected.aliases 중 하나라도 겹치면 매치로 본다. */
+function matchesExpectedName(actualName: string, expected: ExpectedItem): boolean {
+  const names = [expected.name, ...(expected.aliases ?? [])];
+  return names.some((n) => namesOverlap(actualName, n));
+}
+
+/** 정답 하나가 실제 추출 결과에 있는지: 카테고리 일치(한글→영어 매핑) + 이름 매칭(위 공통 규칙). */
+function isMatched(expected: ExpectedItem, actual: { name: string; category: string }[]) {
+  const expectedCategory = CATEGORY_KO_TO_EN[expected.category] ?? expected.category;
+  return actual.some((a) => a.category === expectedCategory && matchesExpectedName(a.name, expected));
+}
+
+function avg(nums: number[]): number {
+  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+}
+
+function percentile(nums: number[], p: number): number {
+  if (nums.length === 0) return 0;
+  const sorted = [...nums].sort((a, b) => a - b);
+  const idx = Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length));
+  return sorted[idx];
+}
+
+interface ModelStats {
+  model: string;
+  matchedCount: number;
+  totalExpected: number;
+  edgeCaseTotal: number;
+  edgeCasePassed: number;
+  schemaFailures: number;
+  errorCount: number;
+  totalPromptTokens: number;
+  totalOutputTokens: number;
+  totalDurationMs: number;
+  failures: { memo: string; expected: ExpectedItem[]; actual: string[]; selectorDropped?: string[] }[];
+
+  // --- 아래부터 확장 지표 (기존 지표는 위에서 그대로 유지) ---
+
+  // Precision/Recall/F1 (micro, 최종 아이템 vs expected)
+  tp: number;
+  fp: number;
+  fn: number;
+
+  // 1단계 Candidate Recall
+  candidateRecallHits: number;
+  candidateRecallTotal: number;
+  candidateRecallMisses: { memo: string; name: string; category: string }[];
+
+  // 2단계 Category Accuracy (1단계에서 발견된 expected candidate만 대상)
+  categoryCorrect: number;
+  categoryTotal: number;
+  categoryConfusion: Map<string, number>;
+
+  // 2.5단계 Collectibility
+  collectTp: number;
+  collectTn: number;
+  collectFp: number;
+  collectFn: number;
+
+  // 엣지케이스 실패 상세(최종 출력 아이템 포함)
+  failedEdgeCases: { memo: string; actual: string[] }[];
+
+  // Final Selector — 에러 없이 끝난 케이스 기준. 입력이 0개라 Selector를 안 돌린
+  // 케이스도 "케이스당 평균"의 분모에는 포함한다.
+  selectorEvaluatedCases: number;
+  selectorRanCases: number;
+  selectorInputTotal: number;
+  selectorSelectedTotal: number;
+  // 매칭은 최종 채점과 같은 규칙(category 일치 + 이름 매칭)을 쓴다.
+  selectorExpectedInInput: number;
+  selectorExpectedPreserved: number;
+  selectorNonExpectedInInput: number;
+  selectorNonExpectedRemoved: number;
+  selectorDroppedExpected: { memo: string; expected: string; candidates: string[] }[];
+  // 같은 실행에서 Selector 입력을 그대로 최종 결과로 봤을 때의 TP/FP/FN —
+  // "Selector 미적용" 가정치(3단계는 name/category를 바꾸지 않으므로 baseline에 대응).
+  preSelectorTp: number;
+  preSelectorFp: number;
+  preSelectorFn: number;
+  // 엣지케이스 중 Selector 입력엔 후보가 있었는데 Selector가 전부 제거한 케이스 수
+  edgeCasesClearedBySelector: number;
+
+  // 단계별 schema validation 호출 통계
+  stageCallStats: StageCallStatsBundle;
+
+  // 단계별 소요시간(ms) 분포 — 케이스마다 하나씩 push (2.5단계/Final Selector 미실행 시 0)
+  latencies: {
+    stage1: number[];
+    stage2: number[];
+    stage25: number[];
+    finalSelector: number[];
+    stage3: number[];
+    total: number[];
+  };
+}
+
+/** 최종 채점과 같은 규칙: category 일치(한글→영어 매핑) + 이름 매칭. */
+function matchesExpectedItem(actual: { name: string; category: string }, expected: ExpectedItem): boolean {
+  const expectedCategory = CATEGORY_KO_TO_EN[expected.category] ?? expected.category;
+  return actual.category === expectedCategory && matchesExpectedName(actual.name, expected);
+}
+
+async function runEval(model: string, cases: TestCase[]): Promise<ModelStats> {
+  const stats: ModelStats = {
+    model,
+    matchedCount: 0,
+    totalExpected: 0,
+    edgeCaseTotal: 0,
+    edgeCasePassed: 0,
+    schemaFailures: 0,
+    errorCount: 0,
+    totalPromptTokens: 0,
+    totalOutputTokens: 0,
+    totalDurationMs: 0,
+    failures: [],
+    tp: 0,
+    fp: 0,
+    fn: 0,
+    candidateRecallHits: 0,
+    candidateRecallTotal: 0,
+    candidateRecallMisses: [],
+    categoryCorrect: 0,
+    categoryTotal: 0,
+    categoryConfusion: new Map(),
+    collectTp: 0,
+    collectTn: 0,
+    collectFp: 0,
+    collectFn: 0,
+    failedEdgeCases: [],
+    selectorEvaluatedCases: 0,
+    selectorRanCases: 0,
+    selectorInputTotal: 0,
+    selectorSelectedTotal: 0,
+    selectorExpectedInInput: 0,
+    selectorExpectedPreserved: 0,
+    selectorNonExpectedInInput: 0,
+    selectorNonExpectedRemoved: 0,
+    selectorDroppedExpected: [],
+    preSelectorTp: 0,
+    preSelectorFp: 0,
+    preSelectorFn: 0,
+    edgeCasesClearedBySelector: 0,
+    stageCallStats: {
+      stage1: newStageCallStats(),
+      stage2: newStageCallStats(),
+      stage25: newStageCallStats(),
+      finalSelector: newStageCallStats(),
+      stage3: newStageCallStats(),
+    },
+    latencies: { stage1: [], stage2: [], stage25: [], finalSelector: [], stage3: [], total: [] },
+  };
+
+  for (const [i, testCase] of cases.entries()) {
+    process.stdout.write(`  [${model}] [${i + 1}/${cases.length}] `);
+
+    const result = await extractPipeline(model, testCase.memo, {
+      finalSelector: FINAL_SELECTOR_ENABLED,
+      callStats: stats.stageCallStats,
+    });
+    printCaseTrace(testCase.memo, result);
+
+    // 레이턴시는 실행된(혹은 실패로 중단된) 단계까지 그대로 기록한다 — 실행 안 된
+    // 단계는 extractPipeline이 이미 0으로 초기화해둔다.
+    stats.latencies.stage1.push(result.timing.stage1);
+    stats.latencies.stage2.push(result.timing.stage2);
+    stats.latencies.stage25.push(result.timing.stage25);
+    stats.latencies.finalSelector.push(result.timing.finalSelector);
+    stats.latencies.stage3.push(result.timing.stage3);
+    stats.latencies.total.push(result.timing.total);
+
+    if (result.failedStage) {
+      stats.errorCount++;
+      console.log(`에러: ${result.failedStage} ${MAX_ATTEMPTS}회 모두 실패`);
+      stats.failures.push({ memo: testCase.memo, expected: testCase.expected, actual: ["(에러 발생)"] });
+      // 기존 동작과 동일하게, 에러 케이스는 Final Match Rate/엣지케이스/기타 지표
+      // 분모에서 전부 제외한다(실행이 끝까지 안 됐으니 "같은 실행 결과"가 아님).
+      continue;
+    }
+
+    stats.schemaFailures += result.schemaFailures;
+    stats.totalPromptTokens += result.totalPromptTokens;
+    stats.totalOutputTokens += result.totalOutputTokens;
+    stats.totalDurationMs += result.totalDurationMs;
+
+    const items = result.items;
+
+    // ---- 1단계 Candidate Recall + 2단계 Category Accuracy ----
+    // (1단계에서 못 찾은 expected item은 2단계 평가 대상에서 제외한다.)
+    for (const exp of testCase.expected) {
+      stats.candidateRecallTotal++;
+      const found = result.candidates.some((c) => matchesExpectedName(c.name, exp));
+      if (!found) {
+        stats.candidateRecallMisses.push({ memo: testCase.memo, name: exp.name, category: exp.category });
+        continue;
+      }
+      stats.candidateRecallHits++;
+
+      stats.categoryTotal++;
+      const expectedCategoryEn = CATEGORY_KO_TO_EN[exp.category] ?? exp.category;
+      const classifiedHits = result.classified.filter((c) => matchesExpectedName(c.name, exp));
+      const correctHit = classifiedHits.find((c) => c.category === expectedCategoryEn);
+      if (correctHit) {
+        stats.categoryCorrect++;
+      } else if (classifiedHits.length > 0) {
+        const confusionKey = `${exp.category} → ${CATEGORY_EN_TO_KO[classifiedHits[0].category]}`;
+        stats.categoryConfusion.set(confusionKey, (stats.categoryConfusion.get(confusionKey) ?? 0) + 1);
+      }
+    }
+
+    // ---- 2.5단계 Collectibility (ACTIVITY로 분류되어 2.5단계에 들어간 후보만) ----
+    for (const v of result.activityVerdicts) {
+      const matchesExpectedActivity = testCase.expected.some(
+        (exp) => exp.category === "활동" && matchesExpectedName(v.name, exp),
+      );
+      if (matchesExpectedActivity) {
+        if (v.result === "COLLECTIBLE") stats.collectTp++;
+        else stats.collectFn++;
+      } else if (v.result === "NOT_COLLECTIBLE") {
+        stats.collectTn++;
+      } else {
+        stats.collectFp++;
+      }
+    }
+
+    // ---- Final Selector (Selector 입력 vs 선택 결과) ----
+    const selectedIdSet = new Set(result.selectedIds);
+    const selectedCandidates = result.selectorInput.filter((c) => selectedIdSet.has(c.id));
+    stats.selectorEvaluatedCases++;
+    if (result.selectorInput.length > 0) stats.selectorRanCases++;
+    stats.selectorInputTotal += result.selectorInput.length;
+    stats.selectorSelectedTotal += selectedCandidates.length;
+    const selectorDropped: string[] = [];
+    for (const exp of testCase.expected) {
+      const inInput = result.selectorInput.filter((c) => matchesExpectedItem(c, exp));
+      if (inInput.length === 0) {
+        stats.preSelectorFn++;
+        continue;
+      }
+      stats.preSelectorTp++;
+      stats.selectorExpectedInInput++;
+      if (selectedCandidates.some((c) => matchesExpectedItem(c, exp))) {
+        stats.selectorExpectedPreserved++;
+      } else {
+        const expStr = `${exp.name}(${exp.category})`;
+        selectorDropped.push(expStr);
+        stats.selectorDroppedExpected.push({
+          memo: testCase.memo,
+          expected: expStr,
+          candidates: inInput.map((c) => `#${c.id} ${c.name}(${c.category})`),
+        });
+      }
+    }
+    for (const c of result.selectorInput) {
+      if (testCase.expected.some((exp) => matchesExpectedItem(c, exp))) continue;
+      stats.preSelectorFp++;
+      stats.selectorNonExpectedInInput++;
+      if (!selectedIdSet.has(c.id)) stats.selectorNonExpectedRemoved++;
+    }
+
+    // ---- 엣지케이스 (기존 로직 그대로) + Precision/Recall용 FP ----
+    if (testCase.expected.length === 0) {
+      stats.edgeCaseTotal++;
+      const pass = items.length === 0;
+      if (pass) stats.edgeCasePassed++;
+      if (result.selectorInput.length > 0 && selectedCandidates.length === 0) stats.edgeCasesClearedBySelector++;
+      console.log(pass ? "    평가 결과: 엣지케이스 통과" : `    평가 결과: 엣지케이스 실패 (${items.length}개)`);
+      stats.fp += items.length; // expected가 없으니 나온 아이템은 전부 FP
+      if (!pass) {
+        const actualStrs = items.map((it) => `${it.name}(${it.category})`);
+        stats.failedEdgeCases.push({ memo: testCase.memo, actual: actualStrs });
+        stats.failures.push({ memo: testCase.memo, expected: [], actual: actualStrs });
+      }
+      continue;
+    }
+
+    // ---- 기존 Final Match Rate (그대로) + TP/FN/FP ----
+    stats.totalExpected += testCase.expected.length;
+    let caseMatched = 0;
+    for (const exp of testCase.expected) {
+      if (isMatched(exp, items)) {
+        stats.matchedCount++;
+        caseMatched++;
+        stats.tp++;
+      } else {
+        stats.fn++;
+      }
+    }
+    for (const it of items) {
+      const matchesSomeExpected = testCase.expected.some(
+        (exp) =>
+          it.category === (CATEGORY_KO_TO_EN[exp.category] ?? exp.category) && matchesExpectedName(it.name, exp),
+      );
+      if (!matchesSomeExpected) stats.fp++;
+    }
+
+    const pass = caseMatched === testCase.expected.length;
+    const verdict = pass ? "통과" : caseMatched > 0 ? "부분" : "실패";
+    console.log(`    평가 결과: ${verdict} (${caseMatched}/${testCase.expected.length})`);
+    if (!pass) {
+      stats.failures.push({
+        memo: testCase.memo,
+        expected: testCase.expected,
+        actual: items.map((it) => `${it.name}(${it.category})`),
+        selectorDropped,
+      });
+    }
+  }
+
+  return stats;
+}
+
+/** 케이스 하나의 단계별 원본 출력을 전부 찍는다(통과/실패 무관, 평가 코드 전용 로깅). */
+function printCaseTrace(memo: string, result: PipelineResult) {
+  console.log(`\n  메모: "${memo}"`);
+  console.log(`    1단계 candidates: ${JSON.stringify(result.candidates)}`);
+  console.log(`    2단계 classified: ${JSON.stringify(result.classified)}`);
+  if (result.activityVerdicts.length > 0) {
+    console.log(`    2.5단계 activityVerdicts: ${JSON.stringify(result.activityVerdicts)}`);
+  }
+  if (result.selectorInput.length > 0) {
+    console.log(`    Final Selector 입력: ${JSON.stringify(result.selectorInput)}`);
+    if (result.failedStage !== "Final Selector") {
+      const selectedIdSet = new Set(result.selectedIds);
+      const brief = ({ id, name, category }: SelectorCandidate) => ({ id, name, category });
+      const selectedBrief = result.selectorInput.filter((c) => selectedIdSet.has(c.id)).map(brief);
+      const removedBrief = result.selectorInput.filter((c) => !selectedIdSet.has(c.id)).map(brief);
+      console.log(`    Final Selector 선택: ${JSON.stringify(selectedBrief)}`);
+      console.log(`    Final Selector 제거: ${JSON.stringify(removedBrief)}`);
+    }
+  }
+  console.log(`    3단계 최종 items: ${JSON.stringify(result.items)}`);
+  if (result.failedStage) {
+    console.log(`    (주의: ${result.failedStage}에서 schema validation 최종 실패, 이후 단계 미실행)`);
+  }
+}
+
+function printModelReport(stats: ModelStats) {
+  console.log(`\n--- ${stats.model} 실패/부분 실패 케이스 ---`);
+  for (const f of stats.failures) {
+    console.log(`- "${f.memo}"`);
+    console.log(`    정답: ${f.expected.map((e) => `${e.name}(${e.category})`).join(", ") || "(없음)"}`);
+    console.log(`    실제: ${f.actual.join(", ") || "(없음)"}`);
+    if (f.selectorDropped && f.selectorDropped.length > 0) {
+      console.log(`    Selector가 제거한 정답: ${f.selectorDropped.join(", ")}`);
+    }
+  }
+}
+
+function printComparisonTable(allStats: ModelStats[]) {
+  console.log("\n===================================");
+  console.log("모델 비교 요약");
+  console.log("===================================");
+  for (const s of allStats) {
+    const matchRate = s.totalExpected ? ((s.matchedCount / s.totalExpected) * 100).toFixed(1) : "0";
+    const edgeRate = s.edgeCaseTotal ? ((s.edgeCasePassed / s.edgeCaseTotal) * 100).toFixed(1) : "-";
+    const avgDurationS = s.totalDurationMs / 1000 / (s.matchedCount + s.errorCount + s.edgeCaseTotal || 1);
+    console.log(`\n[${s.model}]`);
+    console.log(`  아이템 매치율: ${s.matchedCount}/${s.totalExpected} (${matchRate}%)`);
+    console.log(`  엣지케이스 통과율: ${s.edgeCasePassed}/${s.edgeCaseTotal} (${edgeRate}%)`);
+    console.log(`  스키마 재시도: ${s.schemaFailures}회, 에러: ${s.errorCount}건`);
+    console.log(
+      `  총 소요시간: ${(s.totalDurationMs / 1000).toFixed(1)}s (케이스당 평균 ${avgDurationS.toFixed(1)}s), ` +
+        `총 토큰: prompt=${s.totalPromptTokens}, output=${s.totalOutputTokens}`,
+    );
+  }
+}
+
+/**
+ * 기존 Final Match Rate/엣지케이스 통과율 외에 추가로 수집한 확장 지표를 출력한다.
+ * Precision/Recall/F1, 단계별 Candidate Recall/Category Accuracy/Collectibility,
+ * schema validation 통계, 단계별 레이턴시 분포.
+ */
+function printExtendedMetrics(stats: ModelStats) {
+  console.log(`\n=== ${stats.model} 확장 평가 지표 ===`);
+
+  const precision = stats.tp + stats.fp > 0 ? stats.tp / (stats.tp + stats.fp) : 0;
+  const recall = stats.tp + stats.fn > 0 ? stats.tp / (stats.tp + stats.fn) : 0;
+  const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
+  console.log(`\n[Precision / Recall / F1] (micro-average, 전체 케이스 TP/FP/FN 합산)`);
+  console.log(`  TP=${stats.tp}  FP=${stats.fp}  FN=${stats.fn}`);
+  console.log(
+    `  Precision=${(precision * 100).toFixed(1)}%  Recall=${(recall * 100).toFixed(1)}%  F1=${(f1 * 100).toFixed(1)}%`,
+  );
+
+  const candidateRecallPct = stats.candidateRecallTotal
+    ? (stats.candidateRecallHits / stats.candidateRecallTotal) * 100
+    : 0;
+  console.log(`\n[1단계 Candidate Recall]`);
+  console.log(
+    `  ${stats.candidateRecallHits}/${stats.candidateRecallTotal} (${candidateRecallPct.toFixed(1)}%), ` +
+      `누락 ${stats.candidateRecallMisses.length}건`,
+  );
+  for (const m of stats.candidateRecallMisses) {
+    console.log(`    - "${m.memo}" → 정답 "${m.name}(${m.category})" 후보에 없음`);
+  }
+
+  const categoryAccuracyPct = stats.categoryTotal ? (stats.categoryCorrect / stats.categoryTotal) * 100 : 0;
+  console.log(`\n[2단계 Category Accuracy] (1단계에서 발견된 expected candidate만 대상)`);
+  console.log(`  ${stats.categoryCorrect}/${stats.categoryTotal} (${categoryAccuracyPct.toFixed(1)}%)`);
+  if (stats.categoryConfusion.size > 0) {
+    console.log("  category confusion:");
+    const sorted = [...stats.categoryConfusion.entries()].sort((a, b) => b[1] - a[1]);
+    for (const [pair, count] of sorted) {
+      console.log(`    - ${pair}: ${count}`);
+    }
+  }
+
+  const collectTotal = stats.collectTp + stats.collectTn + stats.collectFp + stats.collectFn;
+  const collectAccuracyPct = collectTotal ? ((stats.collectTp + stats.collectTn) / collectTotal) * 100 : 0;
+  console.log(`\n[2.5단계 Collectibility] (ACTIVITY로 분류되어 2.5단계에 들어간 후보만 대상)`);
+  console.log(
+    `  TP=${stats.collectTp}  TN=${stats.collectTn}  FP=${stats.collectFp}  FN=${stats.collectFn}  ` +
+      `accuracy=${collectAccuracyPct.toFixed(1)}%`,
+  );
+
+  console.log(`\n[엣지케이스 실패 상세] ${stats.failedEdgeCases.length}건`);
+  for (const f of stats.failedEdgeCases) {
+    console.log(`  - "${f.memo}" → ${f.actual.join(", ") || "(없음)"}`);
+  }
+
+  const pct = (num: number, den: number) => (den ? `${((num / den) * 100).toFixed(1)}%` : "-");
+  console.log(`\n[Final Selector] ${FINAL_SELECTOR_ENABLED ? "" : "(FINAL_SELECTOR=off — 입력 전체를 그대로 통과시킴)"}`);
+  console.log(
+    `  Avg Selector Input Items / Case: ${(stats.selectorInputTotal / (stats.selectorEvaluatedCases || 1)).toFixed(2)} ` +
+      `(${stats.selectorInputTotal}개 / ${stats.selectorEvaluatedCases}케이스, Selector 실행 ${stats.selectorRanCases}케이스) ` +
+      `— Selector 미적용 시 최종 아이템 수에 해당`,
+  );
+  console.log(
+    `  Avg Selected Items / Case:       ${(stats.selectorSelectedTotal / (stats.selectorEvaluatedCases || 1)).toFixed(2)} ` +
+      `(${stats.selectorSelectedTotal}개)`,
+  );
+  console.log(
+    `  Selector Input / Selected / Removed Count: ${stats.selectorInputTotal} / ${stats.selectorSelectedTotal} / ` +
+      `${stats.selectorInputTotal - stats.selectorSelectedTotal}`,
+  );
+  console.log(
+    `  Selector Keep Rate:              ${stats.selectorSelectedTotal}/${stats.selectorInputTotal} ` +
+      `(${pct(stats.selectorSelectedTotal, stats.selectorInputTotal)})`,
+  );
+  console.log(
+    `  Expected Item Preservation Rate: ${stats.selectorExpectedPreserved}/${stats.selectorExpectedInInput} ` +
+      `(${pct(stats.selectorExpectedPreserved, stats.selectorExpectedInInput)})`,
+  );
+  console.log(
+    `  Non-expected Removal Rate:       ${stats.selectorNonExpectedRemoved}/${stats.selectorNonExpectedInInput} ` +
+      `(${pct(stats.selectorNonExpectedRemoved, stats.selectorNonExpectedInInput)})`,
+  );
+  console.log(
+    `  엣지케이스 중 Selector가 후보를 전부 제거한 케이스: ${stats.edgeCasesClearedBySelector}/${stats.edgeCaseTotal}`,
+  );
+  const { preSelectorTp: preTp, preSelectorFp: preFp, preSelectorFn: preFn } = stats;
+  const prePrecision = preTp + preFp > 0 ? preTp / (preTp + preFp) : 0;
+  const preRecall = preTp + preFn > 0 ? preTp / (preTp + preFn) : 0;
+  const preF1 = prePrecision + preRecall ? (2 * prePrecision * preRecall) / (prePrecision + preRecall) : 0;
+  console.log(
+    `  Selector 미적용 가정(같은 실행의 Selector 입력 기준): TP=${stats.preSelectorTp}  FP=${stats.preSelectorFp}  ` +
+      `FN=${stats.preSelectorFn}  Precision=${(prePrecision * 100).toFixed(1)}%  Recall=${(preRecall * 100).toFixed(1)}%  ` +
+      `F1=${(preF1 * 100).toFixed(1)}%`,
+  );
+  console.log(
+    `  Selector 적용 최종:                                  Precision=${(precision * 100).toFixed(1)}%  ` +
+      `Recall=${(recall * 100).toFixed(1)}%  F1=${(f1 * 100).toFixed(1)}%`,
+  );
+  console.log(
+    `  기록된 baseline:                                     Precision=${BASELINE_PRF.precision}%  ` +
+      `Recall=${BASELINE_PRF.recall}%  F1=${BASELINE_PRF.f1}%`,
+  );
+  console.log(`  Selector가 제거한 정답 ${stats.selectorDroppedExpected.length}건:`);
+  for (const d of stats.selectorDroppedExpected) {
+    console.log(`    - "${d.memo}" → 정답 "${d.expected}" (제거된 후보: ${d.candidates.join(", ")})`);
+  }
+
+  const { stage1, stage2, stage25, finalSelector, stage3 } = stats.stageCallStats;
+  const validRate = (s: StageCallStats) => (s.totalCalls ? (s.validCalls / s.totalCalls) * 100 : 0);
+  console.log(`\n[Schema Validation]`);
+  console.log(`  stage1 schema valid rate:   ${stage1.validCalls}/${stage1.totalCalls} (${validRate(stage1).toFixed(1)}%)`);
+  console.log(`  stage2 schema valid rate:   ${stage2.validCalls}/${stage2.totalCalls} (${validRate(stage2).toFixed(1)}%)`);
+  console.log(`  stage2.5 schema valid rate: ${stage25.validCalls}/${stage25.totalCalls} (${validRate(stage25).toFixed(1)}%)`);
+  console.log(
+    `  finalSelector schema valid rate: ${finalSelector.validCalls}/${finalSelector.totalCalls} ` +
+      `(${validRate(finalSelector).toFixed(1)}%)  retry count: ${finalSelector.retries}  ` +
+      `final failure count: ${finalSelector.finalFailures}`,
+  );
+  console.log(`  stage3 schema valid rate:   ${stage3.validCalls}/${stage3.totalCalls} (${validRate(stage3).toFixed(1)}%)`);
+  const totalCalls =
+    stage1.totalCalls + stage2.totalCalls + stage25.totalCalls + finalSelector.totalCalls + stage3.totalCalls;
+  const totalValid =
+    stage1.validCalls + stage2.validCalls + stage25.validCalls + finalSelector.validCalls + stage3.validCalls;
+  const totalRetries = stage1.retries + stage2.retries + stage25.retries + finalSelector.retries + stage3.retries;
+  const totalFinalFailures =
+    stage1.finalFailures +
+    stage2.finalFailures +
+    stage25.finalFailures +
+    finalSelector.finalFailures +
+    stage3.finalFailures;
+  console.log(
+    `  전체 호출 수: ${totalCalls}  schema validation 실패 수: ${totalCalls - totalValid}  ` +
+      `retry 수: ${totalRetries}  최종 실패 수: ${totalFinalFailures}`,
+  );
+
+  const summarize = (nums: number[]) => ({
+    avg: avg(nums),
+    p50: percentile(nums, 50),
+    p95: percentile(nums, 95),
+    max: nums.length ? Math.max(...nums) : 0,
+  });
+  const l1 = summarize(stats.latencies.stage1);
+  const l2 = summarize(stats.latencies.stage2);
+  const l25 = summarize(stats.latencies.stage25);
+  const lfs = summarize(stats.latencies.finalSelector);
+  const l3 = summarize(stats.latencies.stage3);
+  const lTotal = summarize(stats.latencies.total);
+  console.log(`\n[Latency (ms)]`);
+  console.log(`  Stage1   avg=${l1.avg.toFixed(0)}  p50=${l1.p50}  p95=${l1.p95}  max=${l1.max}`);
+  console.log(`  Stage2   avg=${l2.avg.toFixed(0)}  p50=${l2.p50}  p95=${l2.p95}  max=${l2.max}`);
+  console.log(`  Stage2.5 avg=${l25.avg.toFixed(0)}  p50=${l25.p50}  p95=${l25.p95}  max=${l25.max}`);
+  console.log(`  FinalSelector avg=${lfs.avg.toFixed(0)}  p50=${lfs.p50}  p95=${lfs.p95}  max=${lfs.max}`);
+  console.log(`  Stage3   avg=${l3.avg.toFixed(0)}  p50=${l3.p50}  p95=${l3.p95}  max=${l3.max}`);
+  console.log(`  Total    avg=${lTotal.avg.toFixed(0)}  p50=${lTotal.p50}  p95=${lTotal.p95}  max=${lTotal.max}`);
+}
+
+async function runEvalMode() {
+  const models = process.argv[3] ? process.argv[3].split(",") : DEFAULT_MODELS;
+  const limit = process.argv[4] ? Number(process.argv[4]) : DEFAULT_LIMIT;
+  const cases = DATASET.slice(0, limit);
+
+  console.log(
+    `모델 ${models.length}개 x 케이스 ${cases.length}개 비교 시작 (데이터셋: ${DATASET.length}개): ${models.join(", ")}`,
+  );
+  console.log(`Final Selector: ${FINAL_SELECTOR_ENABLED ? "on" : "off (baseline)"}`);
+
+  const allStats: ModelStats[] = [];
+  for (const model of models) {
+    console.log(`\n### ${model} 시작 ###`);
+    const stats = await runEval(model, cases);
+    allStats.push(stats);
+    printModelReport(stats);
+    printExtendedMetrics(stats);
+    await unloadModel(model);
+  }
+
+  printComparisonTable(allStats);
+}
+
+// ============================================================
+// 데모 모드 — 예시 행복 메모 몇 개를 파이프라인에 넣고 단계별 결과를 찍는다.
+// ============================================================
+
+const DEMO_MODEL = process.env.OLLAMA_MODEL ?? DEFAULT_MODEL;
+
+const DEMO_MEMOS = [
+  "오늘 친구랑 한강에서 치킨 먹으면서 노을 봤어. 진짜 행복했다.",
+  "비 오는 날 창가에 앉아서 따뜻한 라떼 마시면서 좋아하는 책 읽었어.",
+  "엄마가 끓여준 된장찌개 먹으니까 집 생각나서 마음이 따뜻해졌다.",
+  "퇴근하고 강아지랑 산책하는데 하늘에 별이 엄청 많았다.",
+  "오랜만에 옛날 친구를 만나서 옛날 이야기하면서 엄청 웃었다.",
+];
+
+async function runDemoMode() {
+  let totalPromptTokens = 0;
+  let totalOutputTokens = 0;
+  let totalDurationMs = 0;
+
+  for (const memo of DEMO_MEMOS) {
+    console.log("\n===================================");
+    console.log("메모:", memo);
+
+    const result = await extractPipeline(DEMO_MODEL, memo);
+    totalPromptTokens += result.totalPromptTokens;
+    totalOutputTokens += result.totalOutputTokens;
+    totalDurationMs += result.totalDurationMs;
+
+    if (result.failedStage === "1단계") {
+      console.log(`  → 에러: 1단계 ${MAX_ATTEMPTS}회 모두 실패`);
+      continue;
+    }
+    console.log("후보:", result.candidates.length ? result.candidates.map((c) => c.name).join(", ") : "(없음)");
+
+    for (const item of result.classified) {
+      console.log(`  [${KEEP_CATEGORIES.has(item.category) ? "유지" : "제외"}/${item.category}] ${item.name}`);
+    }
+    for (const v of result.activityVerdicts) {
+      console.log(`  [2.5단계/${v.result}] ${v.name}`);
+    }
+    const selectedIdSet = new Set(result.selectedIds);
+    if (result.failedStage !== "Final Selector") {
+      for (const c of result.selectorInput) {
+        console.log(`  [Final Selector/${selectedIdSet.has(c.id) ? "선택" : "제거"}] #${c.id} ${c.name}(${c.category})`);
+      }
+    }
+
+    if (result.failedStage) {
+      console.log(`  → 에러: ${result.failedStage} ${MAX_ATTEMPTS}회 모두 실패`);
+      continue;
+    }
+    if (result.items.length === 0) {
+      console.log("  → 최종 아이템 없음");
+      continue;
+    }
 
     console.log("최종 아이템:");
-    for (const item of stage3.data.items) {
+    for (const item of result.items) {
       console.log(
         `  - [${item.category}/${item.uniqueness}] ${item.name}` +
           `\n      근거: "${item.evidence}"` +
@@ -714,12 +1561,13 @@ async function main() {
 
   console.log("\n===================================");
   console.log(
-    `모델: ${MODEL} | 총 토큰: prompt=${totalPromptTokens}, output=${totalOutputTokens} | ` +
+    `모델: ${DEMO_MODEL} | 총 토큰: prompt=${totalPromptTokens}, output=${totalOutputTokens} | ` +
       `총 소요시간: ${(totalDurationMs / 1000).toFixed(1)}s`,
   );
 }
 
-main().catch((err) => {
+const mode = process.argv[2] === "eval" ? runEvalMode : runDemoMode;
+mode().catch((err) => {
   console.error(err);
   process.exit(1);
 });

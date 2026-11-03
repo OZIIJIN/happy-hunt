@@ -1,9 +1,14 @@
 # 아이템 추출 파이프라인 (POC, v0.5.2 기준)
 
-`poc/extract-items.ts`의 현재 흐름을 정리한다. 평가 스크립트 `poc/run-eval.ts`도 같은 파이프라인을 그대로 복제해서 돈다.
+`extract-items.ts`의 `extractPipeline()` 흐름을 정리한다.
+- 파이프라인과 두 실행 모드가 모두 이 파일 하나에 있다.
+  - 데모 모드(기본): `npm run poc:items`
+  - 평가 모드: `extract-items.ts eval [모델] [케이스 수]` — 정답 채점과 실험 지표
+- 예전 `run-eval.ts`는 이 파일에 합쳤다.
+
 모델은 로컬 Ollama다.
-- `extract-items.ts` 기본값은 `gemma3:4b`이고, `OLLAMA_MODEL`로 바꿀 수 있다.
-- 평가 실험은 `gemma3:4b-it-q8_0`으로 돌렸다.
+- 기본값은 `gemma3:4b-it-q8_0`(`DEFAULT_MODEL`)이다.
+- 데모 모드는 `OLLAMA_MODEL`로, 평가 모드는 인자로 바꿀 수 있다.
 
 모든 LLM 단계는 같은 `callWithRetry` 루프를 쓴다.
 
