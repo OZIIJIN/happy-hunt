@@ -147,7 +147,9 @@ const CONFIG = {
   // v0.6.1-s5 = 파스텔 단색 면 + 얇은 선으로 만든 작은 손그림 심볼(flat pastel doodle) 세트.
   // v0.6.1-s6 = "귀여운 캐릭터"가 아니라 "귀여운 기호": 2~4개 기본 도형, 자연스러운 비율, 얼굴 최소화.
   // v0.6.1-s7 = 1~3개 도형의 작은 스티커형 낙서 심볼, category별 얼굴 규칙, 단색 면 강제.
-  promptVersion: "icon-v0.6.1-s7",
+  // v0.6.1-s7-en = s7 Style Spec 그대로, 입력 item만 영어 번역본(items-sample5.en.json)으로 교체.
+  //   Style Spec 변화 없이 "한국어 name/evidence/visual_description → 영어"의 효과만 본다.
+  promptVersion: "icon-v0.6.1-s7-en",
 
   outputSize: 512,
   previewSize: 64,

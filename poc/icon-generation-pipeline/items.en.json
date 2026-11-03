@@ -1,0 +1,702 @@
+[
+  {
+    "name": "Latte",
+    "evidence": "a warm latte",
+    "category": "FOOD",
+    "visual_description": "A white milk base topped with a light brown coffee crema. There is a small stain on the rim of the cup.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Doenjang-jjigae (soybean paste stew)",
+    "evidence": "doenjang-jjigae",
+    "category": "FOOD",
+    "visual_description": "An earthenware pot (ttukbaegi) with milky broth containing tofu, kalguksu noodles, and radish.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Strawberry cake",
+    "evidence": "strawberry cake",
+    "category": "FOOD",
+    "visual_description": "A soft whipped-cream cake topped with red strawberries. The surface has a subtle golden tone.",
+    "uniqueness": "DISTINCTIVE"
+  },
+  {
+    "name": "Triangle kimbap",
+    "evidence": "triangle kimbap, rice wrapper, seaweed wrapper, tuna mayo",
+    "category": "FOOD",
+    "visual_description": "Triangular rice and seaweed with tuna mayonnaise in the middle.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Tuna mayo",
+    "evidence": "tuna mayonnaise",
+    "category": "FOOD",
+    "visual_description": "Round-shaped tuna mayonnaise.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Kimchi pancake (kimchi-jeon)",
+    "evidence": "kimchi-jeon",
+    "category": "FOOD",
+    "visual_description": "A fritter of golden batter mixed with kimchi. The coating is crispy and the kimchi looks glossy.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Makgeolli (rice wine)",
+    "evidence": "makgeolli",
+    "category": "FOOD",
+    "visual_description": "Translucent, pale yellow makgeolli in a cup, with foam forming around the cup.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Bungeoppang (fish-shaped bread)",
+    "evidence": "the bungeoppang I bought",
+    "category": "FOOD",
+    "visual_description": "A fish-shaped snack of golden bread filled with sweet red bean paste. The red bean filling is bursting out slightly.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "First snow",
+    "evidence": "the day of the first snow",
+    "category": "NATURE",
+    "visual_description": "White snowflakes drifting down. A snow-covered landscape.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Fish cake (eomuk)",
+    "evidence": "fish cake broth",
+    "category": "FOOD",
+    "visual_description": "Fish cakes in warm fish cake broth. Picking up a fish cake with chopsticks.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Black pork (heukdwaeji)",
+    "evidence": "grilled black pork",
+    "category": "FOOD",
+    "visual_description": "A glossy piece of black pork with a brown surface grilled over charcoal.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Chocolate latte",
+    "evidence": "a cup of chocolate latte",
+    "category": "FOOD",
+    "visual_description": "A chocolate drink in a warm cup. Chocolate syrup drizzled over light brown milk, with a light dusting of cocoa powder.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Samgyeopsal (pork belly)",
+    "evidence": "the samgyeopsal my dad grilled",
+    "category": "FOOD",
+    "visual_description": "A glossy piece of pork belly being grilled over charcoal.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Lettuce",
+    "evidence": "lettuce wrap",
+    "category": "FOOD",
+    "visual_description": "A fresh green lettuce leaf wrap.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Black sesame latte",
+    "evidence": "black sesame latte",
+    "category": "FOOD",
+    "visual_description": "A deep black latte sprinkled with black sesame powder, with the powder piled up in soft clumps.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Dumplings (mandu)",
+    "evidence": "steaming and eating dumplings",
+    "category": "FOOD",
+    "visual_description": "Golden dumplings steaming in a steamer basket. The broth is rich and the filling is plump.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Malatang",
+    "evidence": "the malatang I ate",
+    "category": "FOOD",
+    "visual_description": "A soup with red broth and various toppings. Noodles, meat, and vegetables are mixed in.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Watermelon",
+    "evidence": "a slice of watermelon",
+    "category": "FOOD",
+    "visual_description": "A round watermelon slice showing red flesh and yellow seeds.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Broth",
+    "evidence": "clear and glossy broth",
+    "category": "OBJECT",
+    "visual_description": "Round, slightly domed clear broth with a thin sheen on the surface.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Roast chicken",
+    "evidence": "roasted whole chicken",
+    "category": "FOOD",
+    "visual_description": "A whole chicken coated in golden batter. Parts of the drumsticks and wings are roasted golden brown.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Rolled omelet (gyeran-mari)",
+    "evidence": "rolled omelet",
+    "category": "FOOD",
+    "visual_description": "A soft yellow rolled omelet with thinly sliced vegetables mixed in.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Bought bungeoppang",
+    "evidence": "three bungeoppang I bought",
+    "category": "FOOD",
+    "visual_description": "Three small fish-shaped pastries with red bean filling; the red color of the beans shows through the crust.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Playground",
+    "evidence": "the neighborhood playground I visited after a long time",
+    "category": "PLACE",
+    "visual_description": "A playground with a red swing and slide on green grass. Children are playing.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Swing",
+    "evidence": "sitting on the swing",
+    "category": "OBJECT",
+    "visual_description": "A red swing with a visible iron frame.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Bookstore",
+    "evidence": "at a small bookstore",
+    "category": "PLACE",
+    "visual_description": "A small bookstore full of old wooden bookshelves and books.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "City night view",
+    "evidence": "I saw the city night view",
+    "category": "PLACE",
+    "visual_description": "Sparkling lights of tall buildings spread across a dark sky. A glowing cityscape.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Alley",
+    "evidence": "a café in an old alley",
+    "category": "PLACE",
+    "visual_description": "A narrow, winding alley. Old signboards hang on the walls and small cafés line both sides.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Wooden table",
+    "evidence": "an old wooden table",
+    "category": "OBJECT",
+    "visual_description": "A table made of old wood. The surface has many scratches and dents, and the wood is dark. A coffee cup sits on the table.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Coffee",
+    "evidence": "I drank coffee",
+    "category": "FOOD",
+    "visual_description": "A warm cup of coffee. The coffee is dark brown and gently ripples in the cup.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Sea",
+    "evidence": "where the sea is visible",
+    "category": "PLACE",
+    "visual_description": "A wide sea with blue waves breaking.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Bench",
+    "evidence": "sitting on a bench",
+    "category": "OBJECT",
+    "visual_description": "A worn wooden bench.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Library",
+    "evidence": "the library I often went to in college",
+    "category": "PLACE",
+    "visual_description": "A space with a high ceiling filled with bookshelves. Desks and chairs are placed and lights shine brightly.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Reading room",
+    "evidence": "the library reading room I often went to in college",
+    "category": "PLACE",
+    "visual_description": "A quiet space with individual desks and chairs. Books and notes are on the desks.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Rooftop bar",
+    "evidence": "a newly opened rooftop bar",
+    "category": "PLACE",
+    "visual_description": "A rooftop bar overlooking the city night view. Bar tables and chairs under red lights.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Sunset",
+    "evidence": "with the sunset in the background",
+    "category": "NATURE",
+    "visual_description": "A sunset dyeing the sky red. Clouds tinted red and orange.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Garden balsam (bongsunga)",
+    "evidence": "garden balsam",
+    "category": "NATURE",
+    "visual_description": "A small garden balsam flower with red petals. The petals are soft and layered.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Summit",
+    "evidence": "the hiking summit",
+    "category": "PLACE",
+    "visual_description": "A solid rock standing at the top of a high cliff.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Clouds",
+    "evidence": "a sea of clouds",
+    "category": "NATURE",
+    "visual_description": "Fluffy white clouds floating in the sky like cotton.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Mural",
+    "evidence": "the old bathhouse mural",
+    "category": "OBJECT",
+    "visual_description": "A traditional painting in faded colors showing people and floral patterns. It is on a wall.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Neighborhood bakery",
+    "evidence": "in front of a small neighborhood bakery",
+    "category": "PLACE",
+    "visual_description": "The exterior of a small cozy bakery, with a bread display by the window and a red signboard.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Bread",
+    "evidence": "savory bread",
+    "category": "FOOD",
+    "visual_description": "A round yellow bread with crumbs on its surface.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Star",
+    "evidence": "the star",
+    "category": "NATURE",
+    "visual_description": "A small, glowing blue dot.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "School",
+    "evidence": "in front of the school",
+    "category": "PLACE",
+    "visual_description": "A simple rectangular building with the school door slightly open.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Snack bar (bunsikjip)",
+    "evidence": "a snack bar",
+    "category": "PLACE",
+    "visual_description": "A small building with a simple signboard. Frying oil dripping.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Hot spring",
+    "evidence": "the hot spring I visited for the first time",
+    "category": "PLACE",
+    "visual_description": "A wide bath covered in blue tiles, several wooden stools around it, and a white cover over the bath.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Snowy landscape",
+    "evidence": "the snowy view outside the window",
+    "category": "NATURE",
+    "visual_description": "Mountains covered in white snow, snow-covered trees, and a blue sky in the distance.",
+    "uniqueness": "DISTINCTIVE"
+  },
+  {
+    "name": "Carousel",
+    "evidence": "in front of the amusement park carousel",
+    "category": "OBJECT",
+    "visual_description": "A red and blue carousel. Seats hang from a round tower topped with shining decorations and gears.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Puppy",
+    "evidence": "with my puppy",
+    "category": "ANIMAL",
+    "visual_description": "A cute puppy face icon. Fluffy fur and bright eyes.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Cherry blossom",
+    "evidence": "the blooming cherry blossoms",
+    "category": "NATURE",
+    "visual_description": "A single cherry blossom with white petals fluttering.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Lake",
+    "evidence": "walking by the lake",
+    "category": "PLACE",
+    "visual_description": "Sunlight reflecting on a calm lake surface, with green grass growing along the shore.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Night breeze",
+    "evidence": "a cool night breeze",
+    "category": "OBJECT",
+    "visual_description": "Flowing wind, with thin dust drifting under a dark sky.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Snowy path",
+    "evidence": "I walked a snowy path no one had stepped on for the first time",
+    "category": "NATURE",
+    "visual_description": "A path covered in white snow, with faint snow textures.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Autumn",
+    "evidence": "autumn foliage",
+    "category": "NATURE",
+    "visual_description": "Red and yellow autumn leaves fluttering.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Autumn leaves",
+    "evidence": "autumn foliage",
+    "category": "NATURE",
+    "visual_description": "A tree with autumn leaves fluttering.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Beach",
+    "evidence": "at the beach",
+    "category": "PLACE",
+    "visual_description": "A blue sea, white sandy beach, and waves breaking.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Shooting star",
+    "evidence": "a single shooting star",
+    "category": "NATURE",
+    "visual_description": "A star shape with a long tail streaking across the sky with blue light.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Soil",
+    "evidence": "the smell of soil",
+    "category": "NATURE",
+    "visual_description": "A brown clump of soil with a little dust on it.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Sky",
+    "evidence": "the sky at sunset",
+    "category": "NATURE",
+    "visual_description": "Clouds tinted red and orange.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Window",
+    "evidence": "on the window on a winter morning",
+    "category": "OBJECT",
+    "visual_description": "A clear glass window, a window frame, and faint light outside the window.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Shape",
+    "evidence": "castle",
+    "category": "OBJECT",
+    "visual_description": "A round clump of soil with an earthy texture.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Cherry blossom petals",
+    "evidence": "fluttering cherry blossom petals",
+    "category": "OBJECT",
+    "visual_description": "White cherry blossom petals drifting lightly, with clearly visible veins.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Mountain peak",
+    "evidence": "at the mountain peak",
+    "category": "PLACE",
+    "visual_description": "The top of a high rocky mountain, with blue sky and clouds.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Water",
+    "evidence": "the water I drank",
+    "category": "OBJECT",
+    "visual_description": "A clear, clean liquid in a cup.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Full moon",
+    "evidence": "the full moon",
+    "category": "NATURE",
+    "visual_description": "A perfectly round moon, bright yellow.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Film camera",
+    "evidence": "the film camera I used to use",
+    "category": "OBJECT",
+    "visual_description": "A vintage black-and-white film camera. The lens is a bit worn, with small scratches on the metal frame.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Photo",
+    "evidence": "I took photos after a long time",
+    "category": "ACTIVITY",
+    "visual_description": "A faded black-and-white photo with softly spread light.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Diary",
+    "evidence": "tidying up an old diary",
+    "category": "OBJECT",
+    "visual_description": "An old book with a yellow cover. Old paper, some handwritten ink partially faded, tied with an old string.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Drawing",
+    "evidence": "I found a drawing from my childhood",
+    "category": "OBJECT",
+    "visual_description": "A simple landscape drawn with colored pencils: sky, trees, and a house. The colors have faded a little.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Wristwatch",
+    "evidence": "the wristwatch",
+    "category": "OBJECT",
+    "visual_description": "A watch with a gold band and a black Arabic-numeral dial. A thin, shiny metal case.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Yellow umbrella",
+    "evidence": "using the new yellow umbrella I bought",
+    "category": "OBJECT",
+    "visual_description": "A round yellow umbrella with slightly rounded edges.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Radio",
+    "evidence": "an old radio",
+    "category": "OBJECT",
+    "visual_description": "A black-and-white radio with a rusty, worn wooden case. The speaker is slightly tilted and the turntable is stopped.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Lipstick",
+    "evidence": "the lipstick I bought with my first paycheck",
+    "category": "OBJECT",
+    "visual_description": "A red lipstick with a gold cap.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Handwritten letter",
+    "evidence": "the handwritten letter",
+    "category": "OBJECT",
+    "visual_description": "A letter written in light blue ink on yellow paper. The envelope has a handwritten name and address.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Teddy bear",
+    "evidence": "an old teddy bear",
+    "category": "OBJECT",
+    "visual_description": "A warm-feeling old teddy bear. A little stuffing is coming out and it has one eye.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Fountain pen",
+    "evidence": "the new fountain pen I bought",
+    "category": "OBJECT",
+    "visual_description": "A fountain pen with a black feather-shaped nib. Covered in a metal case, with a small logo engraved on the cap.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Sneakers",
+    "evidence": "sneakers I wore for a long time",
+    "category": "OBJECT",
+    "visual_description": "Worn white sneakers, laces untied and slightly dirty.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Porcelain doll",
+    "evidence": "a small porcelain doll I bought",
+    "category": "OBJECT",
+    "visual_description": "A small porcelain doll in a white dress on a light blue base, with a small flower ornament on its head.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Lantern",
+    "evidence": "the lantern I bought",
+    "category": "OBJECT",
+    "visual_description": "A round lantern made of wood. The lid has several small holes.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Master key",
+    "evidence": "I found the old master key my dad used while tidying up.",
+    "category": "OBJECT",
+    "visual_description": "A rusty metal master key with several gears and iron pins, and small scratches on the handle.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "LP record",
+    "evidence": "an old LP record",
+    "category": "OBJECT",
+    "visual_description": "A yellow and black LP record with slight scratches on the surface.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Turntable",
+    "evidence": "putting it on the turntable",
+    "category": "OBJECT",
+    "visual_description": "A black turntable with an LP record on it.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Knit sweater",
+    "evidence": "the new knit sweater I bought",
+    "category": "OBJECT",
+    "visual_description": "A soft dark gray knit sweater with a cable-knit pattern around the neckline.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Stray cat",
+    "evidence": "a stray cat",
+    "category": "ANIMAL",
+    "visual_description": "A crouching cat with tawny fur. The fur is a little messy.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Tail",
+    "evidence": "the tail",
+    "category": "OBJECT",
+    "visual_description": "A dog's tail with white fur, sticking up and slightly curled.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Gift",
+    "evidence": "a surprise gift",
+    "category": "OBJECT",
+    "visual_description": "A wrapped box decorated with a ribbon.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Rescue dog",
+    "evidence": "the rescue dog I met for the first time",
+    "category": "ANIMAL",
+    "visual_description": "A small, fluffy brown puppy with big eyes and slightly wet ears.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Parrot",
+    "evidence": "the parrot",
+    "category": "ANIMAL",
+    "visual_description": "A small bird with blue feathers, with round eyes and a pointed beak.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Photo album",
+    "evidence": "the old photo album",
+    "category": "OBJECT",
+    "visual_description": "An old photo album closed in an old wooden frame, with worn paper and slightly peeling gold decoration.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Travel destination",
+    "evidence": "at the travel destination",
+    "category": "PLACE",
+    "visual_description": "A landscape of mountains and sea under a blue sky, with a light mist.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Refrigerator",
+    "evidence": "stuck it on the refrigerator",
+    "category": "OBJECT",
+    "visual_description": "A sticker stuck on a white refrigerator. The sticker is made of simple shapes.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Cat",
+    "evidence": "the cat",
+    "category": "ANIMAL",
+    "visual_description": "A cute cat with white fur.",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Bicycle",
+    "evidence": "riding a bicycle after a long time",
+    "category": "OBJECT",
+    "visual_description": "A bicycle with a red frame, sturdy tires, and a helmet.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Han River",
+    "evidence": "running along the Han River",
+    "category": "PLACE",
+    "visual_description": "Blue river water, trees lining the riverside, and buildings in the distance.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Board game",
+    "evidence": "the board game",
+    "category": "OBJECT",
+    "visual_description": "A colorfully painted wooden board with cards laid out. The cards are decorated with various pictures and letters.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Climbing",
+    "evidence": "climbing I tried for the first time",
+    "category": "ACTIVITY",
+    "visual_description": "A slippery rock wall, a sweating person's hand, and a rope.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Karaoke (noraebang)",
+    "evidence": "at a karaoke room after a long time",
+    "category": "PLACE",
+    "visual_description": "A room under bright lights with several microphones and speakers. Various song lists are displayed on the wall.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Finished work",
+    "evidence": "looking at the finished work",
+    "category": "OBJECT",
+    "visual_description": "A finished painting with delicate detail and composition.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Swimming pool",
+    "evidence": "a swimming pool covered in blue tiles, with chairs and sunbeds around it.",
+    "category": "PLACE",
+    "visual_description": "A blue-tiled swimming pool with chairs and sunbeds around it.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Freestyle swimming",
+    "evidence": "swimming freestyle in the pool.",
+    "category": "ACTIVITY",
+    "visual_description": "A person stroking their arms in the water.",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Pottery class",
+    "evidence": "pottery class",
+    "category": "ACTIVITY",
+    "visual_description": "Holding pottery shaped by hand from clay. The clay is slightly wet and the pottery is white.",
+    "uniqueness": "SPECIFIC"
+  }
+]
