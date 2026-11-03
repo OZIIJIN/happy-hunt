@@ -137,6 +137,7 @@ const CONFIG = {
    *   - s4: 통통한 실루엣 + 채워진 면 + 두꺼운 둥근 외곽선의 cute rounded filled 스타일
    *   - s5: 파스텔 단색 면 + 얇은 선의 작은 손그림 심볼(flat pastel doodle) 스타일
    *   - s6: "귀여운 캐릭터"가 아니라 "귀여운 기호" — 2~4개 기본 도형, 자연스러운 비율, 얼굴 최소화
+   *   - s7: 1~3개 도형의 작은 스티커형 낙서 심볼 — category별 얼굴 규칙(비생물은 plain object, 동물은 머리 + 점눈)
    */
   // v0.6.0 = 최초 Text-to-Image baseline.
   // v0.6.1-s1 = muted palette 규칙만 추가.
@@ -145,7 +146,8 @@ const CONFIG = {
   // v0.6.1-s4 = 통통한 실루엣 + 채워진 면 + 두꺼운 둥근 외곽선의 cute rounded filled 스타일.
   // v0.6.1-s5 = 파스텔 단색 면 + 얇은 선으로 만든 작은 손그림 심볼(flat pastel doodle) 세트.
   // v0.6.1-s6 = "귀여운 캐릭터"가 아니라 "귀여운 기호": 2~4개 기본 도형, 자연스러운 비율, 얼굴 최소화.
-  promptVersion: "icon-v0.6.1-s6",
+  // v0.6.1-s7 = 1~3개 도형의 작은 스티커형 낙서 심볼, category별 얼굴 규칙, 단색 면 강제.
+  promptVersion: "icon-v0.6.1-s7",
 
   outputSize: 512,
   previewSize: 64,
@@ -253,45 +255,43 @@ const CATEGORY_HINT: Record<string, string> = {
 };
 
 // 모든 아이콘에 동일하게 붙는 Style Spec.
-// v0.6.1-s6: s5(flat pastel doodle)는 팔레트는 가장 잘 통일됐지만 케이크/노을에 얼굴이
-// 남고 강아지가 여전히 전신 "캐릭터"였다. 목표를 "귀여운 캐릭터"가 아니라 "귀여운 기호"로
-// 명확히 한다 — 2~4개 기본 도형, 자연스러운 비율, 얼굴은 꼭 필요할 때만 최소로.
-// cute / chibi / mascot 계열 과장은 금지 문구로 막는다.
+// v0.6.1-s7: s6("귀여운 기호")은 비생물 얼굴이 크게 줄었지만 강아지가 여전히 전신
+// 캐릭터였고, 딸기 하이라이트/노을 그라데이션이 남았다. s7은
+//   - 도형 수를 1~3개로 더 줄이고 "가장 본질적인 특징만" 남기도록 하고,
+//   - 얼굴 규칙을 category별로 명시하고(음식/사물/자연은 plain object, 동물은 머리 + 점눈),
+//   - "면마다 단색 하나"를 반복해 그라데이션/하이라이트를 막고,
+//   - 외곽선 색을 dark brown으로 고정한다.
+//
+//   ("without facial features" 같은 부정 표현은 오히려 얼굴을 떠올리게 할 수 있어 쓰지 않는다)
 //
 // Content Prompt, item, model, seed, generation parameter, post-processing은
-// s2~s5와 동일하게 유지한다. icon_subject / 영어 대표 실루엣 변환은 아직 추가하지 않는다.
+// s2~s6과 동일하게 유지한다. icon_subject / 영어 대표 실루엣 변환은 아직 추가하지 않는다.
 const FIXED_STYLE_SPEC = [
-  "small simple hand-drawn doodle icon",
-  "compact recognizable silhouette",
-  "simplified into 2 to 4 basic shapes",
-  "balanced natural proportions",
-  "slightly imperfect hand-drawn geometry",
-  "minimal internal details",
+  "tiny sticker-style doodle icon",
+  "one single object only",
+  "one chubby simple rounded shape",
+  "built from 1 to 3 simple shapes",
+  "only the most essential features of the subject",
+  "very few internal details",
 
-  "thin consistent dark outline",
-  "rounded line caps",
-  "flat pastel color fills",
-  "use only 2 or 3 soft colors",
+  "thin dark brown outline of even width",
+  "slightly wobbly hand-drawn line",
+  "rounded line caps and rounded corners",
 
-  "minimal facial features only when necessary",
-  "no oversized head",
-  "no chibi proportions",
-  "no mascot-like expression",
-  "no exaggerated cuteness",
+  "each area filled with one solid flat pastel color",
+  "completely flat coloring",
+  "every filled area uses one uniform color",
+  "2 to 3 soft pastel colors in total",
 
-  "no shading",
-  "no gradients",
-  "no highlights",
-  "no shadows",
-  "no 3D depth",
+  "food, object and nature icons are drawn as simple plain objects",
+  "animal icons are drawn as a simple head with two tiny dot eyes",
 
-  "single isolated subject",
-  "simple compact composition",
+  "small compact subject centered in the image",
+  "generous white margin around the subject",
   "plain white background",
 
-  "no text",
-  "no logo",
-  "clear at 64x64 pixels",
+  "simple tiny UI symbol",
+  "clear and recognizable at 64x64 pixels",
 ].join(", ");
 
 /**
