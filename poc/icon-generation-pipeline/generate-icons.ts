@@ -136,6 +136,7 @@ const CONFIG = {
    *   - s3: 색/채움/음영을 제거하고 pure monoline 스타일을 검증
    *   - s4: 통통한 실루엣 + 채워진 면 + 두꺼운 둥근 외곽선의 cute rounded filled 스타일
    *   - s5: 파스텔 단색 면 + 얇은 선의 작은 손그림 심볼(flat pastel doodle) 스타일
+   *   - s6: "귀여운 캐릭터"가 아니라 "귀여운 기호" — 2~4개 기본 도형, 자연스러운 비율, 얼굴 최소화
    */
   // v0.6.0 = 최초 Text-to-Image baseline.
   // v0.6.1-s1 = muted palette 규칙만 추가.
@@ -143,7 +144,8 @@ const CONFIG = {
   // v0.6.1-s3 = 색/채움/음영을 제거하고 pure monoline 스타일을 검증.
   // v0.6.1-s4 = 통통한 실루엣 + 채워진 면 + 두꺼운 둥근 외곽선의 cute rounded filled 스타일.
   // v0.6.1-s5 = 파스텔 단색 면 + 얇은 선으로 만든 작은 손그림 심볼(flat pastel doodle) 세트.
-  promptVersion: "icon-v0.6.1-s5",
+  // v0.6.1-s6 = "귀여운 캐릭터"가 아니라 "귀여운 기호": 2~4개 기본 도형, 자연스러운 비율, 얼굴 최소화.
+  promptVersion: "icon-v0.6.1-s6",
 
   outputSize: 512,
   previewSize: 64,
@@ -251,60 +253,45 @@ const CATEGORY_HINT: Record<string, string> = {
 };
 
 // 모든 아이콘에 동일하게 붙는 Style Spec.
-// v0.6.1-s5: s4(cute rounded filled)는 귀여움은 늘었지만 여전히 "완성된 캐릭터/게임
-// 스티커"처럼 보였다 — 크림 굴곡, 광택, 얼굴, 여러 색면까지 너무 많이 그렸다.
-// collectible game icon / chubby / adorable proportions / subtle shading 같은 표현이
-// 모델을 완성도 높은 모바일 게임 asset 쪽으로 보낸다고 보고 뺐다.
-// s5 목표: "귀여운 게임 일러스트"가 아니라 "파스텔 색면과 얇은 선으로 만든 작은 손그림
-// 심볼 세트" — 형태를 2~4개의 단순 도형으로, 음영/광택/그라데이션/입체감 없이.
+// v0.6.1-s6: s5(flat pastel doodle)는 팔레트는 가장 잘 통일됐지만 케이크/노을에 얼굴이
+// 남고 강아지가 여전히 전신 "캐릭터"였다. 목표를 "귀여운 캐릭터"가 아니라 "귀여운 기호"로
+// 명확히 한다 — 2~4개 기본 도형, 자연스러운 비율, 얼굴은 꼭 필요할 때만 최소로.
+// cute / chibi / mascot 계열 과장은 금지 문구로 막는다.
 //
 // Content Prompt, item, model, seed, generation parameter, post-processing은
-// s2~s4와 동일하게 유지한다. icon_subject / 영어 대표 실루엣 변환은 아직 추가하지 않는다.
+// s2~s5와 동일하게 유지한다. icon_subject / 영어 대표 실루엣 변환은 아직 추가하지 않는다.
 const FIXED_STYLE_SPEC = [
-  "small cute hand-drawn doodle icon",
-  "simple flat pastel icon",
-  "consistent icon set style",
-
-  // 형태
-  "very simple rounded shapes",
-  "simplify the subject into a few clear basic shapes",
+  "small simple hand-drawn doodle icon",
+  "compact recognizable silhouette",
+  "simplified into 2 to 4 basic shapes",
+  "balanced natural proportions",
+  "slightly imperfect hand-drawn geometry",
   "minimal internal details",
-  "simple recognizable silhouette",
-  "cute but not character-like unless necessary",
 
-  // 선
   "thin consistent dark outline",
-  "soft rounded line caps",
-  "soft rounded corners",
-
-  // 색
+  "rounded line caps",
   "flat pastel color fills",
   "use only 2 or 3 soft colors",
-  "soft warm pastel palette",
 
-  // 렌더링
-  "completely flat illustration",
+  "minimal facial features only when necessary",
+  "no oversized head",
+  "no chibi proportions",
+  "no mascot-like expression",
+  "no exaggerated cuteness",
+
   "no shading",
   "no gradients",
   "no highlights",
   "no shadows",
   "no 3D depth",
-  "no realistic texture",
 
-  // 구성
   "single isolated subject",
   "simple compact composition",
   "plain white background",
 
-  // 금지
   "no text",
   "no logo",
-  "no complex details",
-  "no glossy game asset style",
-  "no sticker rendering",
-
-  "designed as a tiny UI icon",
-  "clear and recognizable at 64x64 pixels",
+  "clear at 64x64 pixels",
 ].join(", ");
 
 /**
