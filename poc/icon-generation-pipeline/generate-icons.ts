@@ -149,7 +149,9 @@ const CONFIG = {
   // v0.6.1-s7 = 1~3개 도형의 작은 스티커형 낙서 심볼, category별 얼굴 규칙, 단색 면 강제.
   // v0.6.1-s7-en = s7 Style Spec 그대로, 입력 item만 영어 번역본(items-sample5.en.json)으로 교체.
   //   Style Spec 변화 없이 "한국어 name/evidence/visual_description → 영어"의 효과만 본다.
-  promptVersion: "icon-v0.6.1-s7-en",
+  // v0.6.1-s7-en-name = s7-en에서 Content Prompt를 name만 넘기도록 축소
+  //   (category 힌트 / evidence / visual_description 제외).
+  promptVersion: "icon-v0.6.1-s7-en-name",
 
   outputSize: 512,
   previewSize: 64,
@@ -240,22 +242,6 @@ interface FinalItem {
   uniqueness: Uniqueness;
 }
 
-/**
- * category는 모델이 "무엇을 그리는지" 가늠하게 하는
- * 힌트로만 쓴다.
- *
- * ACTIVITY도 대표 오브젝트로 바꾸지 않고 활동 자체를 그리게 둔다.
- * 매핑 필요성은 결과를 보고 판단한다.
- */
-const CATEGORY_HINT: Record<string, string> = {
-  FOOD: "a food item",
-  PLACE: "a place",
-  OBJECT: "an object",
-  NATURE: "a nature element",
-  ANIMAL: "an animal",
-  ACTIVITY: "an activity",
-};
-
 // 모든 아이콘에 동일하게 붙는 Style Spec.
 // v0.6.1-s7: s6("귀여운 기호")은 비생물 얼굴이 크게 줄었지만 강아지가 여전히 전신
 // 캐릭터였고, 딸기 하이라이트/노을 그라데이션이 남았다. s7은
@@ -301,24 +287,11 @@ const FIXED_STYLE_SPEC = [
  * +
  * Fixed Style Spec(어떻게 그릴지).
  *
- * 우선순위:
- *
- * 1. name
- * 2. evidence
- * 3. category
- * 4. visual_description
- *
- * visual_description은 Stage 3 텍스트 모델이 만든 것이므로
- * 원문에 없는 특징이 섞일 수 있다.
- *
- * 따라서 아이템 정체성을 바꾸지 않는 범위의
- * 참고 정보로만 넘긴다.
- *
- * name/evidence는 번역하지 않고 원문(한국어) 그대로 넘긴다.
- * 번역 단계 없이도 모델이 이해하는지가 POC 관찰 항목이다.
- *
- * v0.6.1의 모든 revision에서 이 부분은 v0.6.0과 동일하게 유지한다.
- * Style Spec 변경 효과만 비교하기 위해서다.
+ * v0.6.1-s7-en-name: Content Prompt에 name만 넘긴다.
+ * v0.6.0 ~ s7-en까지는 name + category 힌트 + evidence + visual_description을 넘겼는데,
+ * visual_description(Stage 3가 생성)이 원문에 없는 특징을 끌어오고 evidence의
+ * 문맥 문장도 그림에 섞일 수 있어서, "아이템 이름 하나만 주면 어떻게 그리는가"를
+ * 따로 본다. category / evidence / visual_description은 metadata에만 남는다.
  */
 function buildIconPrompt(
   item: FinalItem,
@@ -326,14 +299,8 @@ function buildIconPrompt(
   contentPrompt: string;
   prompt: string;
 } {
-  const hint =
-    CATEGORY_HINT[item.category] ?? "an item";
-
-  const contentPrompt = [
-    `Subject: "${item.name}" (${hint}).`,
-    `Context from the user's memo: "${item.evidence}".`,
-    `Appearance reference, only where it does not change what the subject is: "${item.visual_description}".`,
-  ].join("\n");
+  const contentPrompt =
+    `Subject: "${item.name}".`;
 
   return {
     contentPrompt,
