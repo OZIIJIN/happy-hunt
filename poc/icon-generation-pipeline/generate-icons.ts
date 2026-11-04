@@ -25,13 +25,14 @@
  *
  * 흐름:
  *   items.json → buildIconPrompt (Content Prompt + Fixed Style Spec)
- *   → generateImage (FLUX.2 [klein] 4B, 로컬 Ollama) → raw 1024px PNG
+ *   → generateImage (FLUX.2 [klein] 4B, 로컬 mflux) → raw 1024px PNG
  *   → postProcessImage (정사각형 확인 → 512px asset + 64px preview)
  *   → saveMetadata (item / prompt / 모델 / seed / steps / guidance / 해상도 / latency)
  *
- * 로컬 실행 방법: Ollama(0.14+)의 실험적 이미지 생성 기능을 쓴다 — 아이템 추출 POC가
- * 이미 쓰는 같은 로컬 서버라 Python/torch 환경을 따로 만들 필요가 없다. 내부적으로
- * MLX(Apple Silicon)로 돌고, 현재 macOS에서만 지원된다.
+ * 로컬 실행 방법: mflux(MLX 기반 FLUX 실행기, Apple Silicon 전용)의 CLI를 호출한다.
+ *   v0.6.1까지는 Ollama 0.20.4의 실험적 이미지 생성 API를 썼지만, Ollama가 0.4x에서
+ *   imagegen을 제거했고(ollama#14306) 0.20.4에서도 참조 이미지 입력이 무시돼서
+ *   mflux로 바꿨다. 아이템 추출 POC는 계속 Ollama(텍스트)를 쓴다.
  * 후처리는 macOS 기본 내장 `sips`로 한다 — 이미지 라이브러리 의존성을 추가하지 않는다.
  *
  * 이번 baseline에서 의도적으로 하지 않는 것: canonical key/cache, reference image,
@@ -39,19 +40,16 @@
  * 자동 재시도. 모두 baseline 결과를 본 뒤 판단한다.
  * TODO(v0.6.x): 배경 제거(투명 RGBA). 지금은 Style Spec에서 단색 배경만 유도한다.
  *
- * 사전 준비: `ollama pull x/flux2-klein:4b-fp8`
+ * 사전 준비 (한 번만): mflux는 sentencepiece가 Python 3.14 wheel이 없어서 3.13으로 설치한다.
  *
- * 주의: Homebrew로 설치한 Ollama는 이미지 생성에 필요한 libmlxc.dylib를 실행 파일 옆에서
- * 찾지 못해 "libmlxc.dylib not found"로 실패한다(라이브러리 자체는 mlx-c 의존성으로
- * /opt/homebrew/lib에 있다). Ollama가 OLLAMA_LIBRARY_PATH를 먼저 보므로, 그 경로를 준
- * 서버를 별도 포트로 띄워서 쓴다 (공식 Ollama.app은 dylib를 번들하므로 필요 없다):
+ *   /opt/homebrew/bin/python3.13 -m venv poc/icon-generation-pipeline/.venv
+ *   poc/icon-generation-pipeline/.venv/bin/pip install mflux
  *
- *   OLLAMA_HOST=127.0.0.1:11435 OLLAMA_LIBRARY_PATH=/opt/homebrew/lib ollama serve
+ * 첫 실행 때 FLUX.2 klein 4B 가중치를 Hugging Face에서 받는다 (Ollama 모델 파일과는 별개).
  *
  * 실행 (출력을 로그 파일로 남기는 것까지가 한 번의 실험이다 — 아이템 추출 eval과 같은 방식):
  *
- *   OLLAMA_HOST=http://127.0.0.1:11435 OLLAMA_SERVER_LOG=<위 서버의 stdout/stderr 파일> \
- *     node --experimental-strip-types poc/icon-generation-pipeline/generate-icons.ts [items.json 경로] \
+ *   node --experimental-strip-types poc/icon-generation-pipeline/generate-icons.ts [items.json 경로] \
  *     > poc/icon-generation-pipeline/generation-run-<버전>.log 2>&1
  *
  * 이미 생성된 결과에 자동 지표만 다시 계산
@@ -79,7 +77,7 @@
  * 결과 이미지를 보고 사람이 평가한다.
  */
 
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -93,23 +91,27 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateSync } from "node:zlib";
 
-const OLLAMA_HOST =
-  process.env.OLLAMA_HOST ?? "http://localhost:11434";
-
 const POC_DIR =
   dirname(fileURLToPath(import.meta.url));
+
+// mflux CLI (POC 폴더의 .venv에 설치). MFLUX_BIN으로 다른 경로를 줄 수 있다.
+const MFLUX_BIN =
+  process.env.MFLUX_BIN ??
+  join(POC_DIR, ".venv", "bin", "mflux-generate-flux2");
 
 /**
  * 실험 재현/비교에 필요한 생성 조건은 전부 여기서만 관리한다.
  * metadata에도 그대로 남긴다.
  */
 const CONFIG = {
-  // FLUX.2 [klein] 4B (Apache 2.0).
-  // Ollama 태그 중 4b(=fp4, 5.7GB)보다 원본에 가까운
-  // fp8(9.5GB)을 baseline으로 쓴다.
-  model: "x/flux2-klein:4b-fp8",
+  runtime: "mflux 0.24.0",
 
-  quantization: "fp8",
+  // FLUX.2 [klein] 4B (Apache 2.0) — mflux 내장 모델 이름.
+  model: "flux2-klein-4b",
+
+  // mflux -q 8 (MLX 8bit). v0.6.1까지의 Ollama fp8과는 다른 양자화라
+  // 같은 seed여도 이미지가 같지 않다 — 런타임이 바뀐 시점부터 baseline을 다시 잰다.
+  quantization: 8,
 
   seed: 42,
 
@@ -119,9 +121,9 @@ const CONFIG = {
   // klein은 4-step distilled 모델이라 권장값 4 steps.
   steps: 4,
 
-  // Ollama API는 guidance를 노출하지 않는다.
-  // 내부에서 klein 권장값 1.0으로 고정된다.
-  // 직접 바꿀 수는 없고 비교용으로 기록한다.
+  // klein 권장값 1.0 (distilled라 CFG가 필요 없다).
+  // mflux는 --guidance를 안 주면 기본값 3.5를 쓰므로 반드시 명시해서 넘긴다.
+  // (v0.6.1까지 Ollama는 이 값을 API로 받지 않고 내부에서 1.0으로 고정했다.)
   guidance: 1.0,
 
   /**
@@ -149,7 +151,9 @@ const CONFIG = {
   // v0.6.1-s7 = 1~3개 도형의 작은 스티커형 낙서 심볼, category별 얼굴 규칙, 단색 면 강제.
   // v0.6.1-s7-en = s7 Style Spec 그대로, 입력 item만 영어 번역본(items-sample5.en.json)으로 교체.
   //   Style Spec 변화 없이 "한국어 name/evidence/visual_description → 영어"의 효과만 본다.
-  promptVersion: "icon-v0.6.1-s7",
+  // v0.6.1-s7-mflux = s7 Style Spec / 한국어 입력 그대로, 이미지 생성 런타임만 Ollama → mflux로 교체
+  //   (Ollama 0.4x에서 imagegen 제거). Style Spec 단계는 그대로라 v0.6.1 안의 s7 변형으로 둔다.
+  promptVersion: "icon-v0.6.1-s7-mflux",
 
   outputSize: 512,
   previewSize: 64,
@@ -214,15 +218,6 @@ const CATEGORY_ORDER = [
   "ACTIVITY",
 ];
 
-/**
- * Peak memory는 Ollama API로 받을 수 없고
- * 서버 로그의 MLX runner 줄("peak 10.8 GB")에만 찍힌다.
- *
- * 서버 로그 파일 경로를 주면
- * 아이템마다 새로 쌓인 부분에서 최댓값을 읽는다.
- */
-const OLLAMA_SERVER_LOG =
-  process.env.OLLAMA_SERVER_LOG;
 
 type Uniqueness =
   | "GENERIC"
@@ -343,75 +338,96 @@ function buildIconPrompt(
 }
 
 interface GenerateResult {
-  pngBase64: string;
   latencyMs: number;
-  loadDurationMs: number;
+  peakMemoryGb: number | null;
 }
 
 /**
- * FLUX.2 [klein] 4B 호출.
+ * FLUX.2 [klein] 4B 호출 — mflux CLI로 rawPath에 PNG를 바로 저장한다.
  *
- * Ollama /api/generate는
- * 이미지 생성 모델이면 base64 PNG를 반환한다.
+ * mflux는 호출마다 새 프로세스로 모델을 올리므로 latency에 모델 로드 시간이 포함된다
+ * (Ollama처럼 서버가 모델을 메모리에 들고 있지 않다).
+ * Peak memory는 /usr/bin/time -l의 "peak memory footprint"(없으면 maximum resident set
+ * size)로 잰다 — MLX가 쓰는 Apple Silicon unified memory까지 포함한 프로세스 최대치다.
  */
-async function generateImage(
+function generateImage(
   prompt: string,
+  rawPath: string,
   config: typeof CONFIG,
-): Promise<GenerateResult> {
+): GenerateResult {
   const start = Date.now();
 
-  const res = await fetch(
-    `${OLLAMA_HOST}/api/generate`,
+  const result = spawnSync(
+    "/usr/bin/time",
+    [
+      "-l",
+      MFLUX_BIN,
+      "--model",
+      config.model,
+      "--quantize",
+      String(config.quantization),
+      "--prompt",
+      prompt,
+      "--seed",
+      String(config.seed),
+      "--width",
+      String(config.width),
+      "--height",
+      String(config.height),
+      "--steps",
+      String(config.steps),
+      "--guidance",
+      String(config.guidance),
+      "--output",
+      rawPath,
+    ],
     {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-
-      body: JSON.stringify({
-        model: config.model,
-        prompt,
-        stream: false,
-
-        width: config.width,
-        height: config.height,
-        steps: config.steps,
-
-        // seed는 options로만 받는다.
-        // 0이면 Ollama가 랜덤 seed를 사용하므로
-        // 반드시 고정값을 넘긴다.
-        options: {
-          seed: config.seed,
-        },
-      }),
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
     },
   );
 
-  if (!res.ok) {
-    throw new Error(
-      `Ollama 이미지 생성 실패 (${res.status}): ${await res.text()}`,
-    );
-  }
+  const latencyMs =
+    Date.now() - start;
 
-  const body =
-    (await res.json()) as {
-      image?: string;
-      load_duration?: number;
-    };
+  if (
+    result.status !== 0 ||
+    !existsSync(rawPath)
+  ) {
+    const tail =
+      `${result.stderr ?? ""}${result.stdout ?? ""}`
+      .trim()
+      .split("\n")
+      .slice(-5)
+      .join(" | ");
 
-  if (!body.image) {
     throw new Error(
-      "Ollama 응답에 image가 없다 (이미지 생성 모델이 아니거나 생성 실패)",
+      `mflux 이미지 생성 실패 (exit ${result.status}): ${tail || result.error?.message}`,
     );
   }
 
   return {
-    pngBase64: body.image,
-    latencyMs: Date.now() - start,
-
-    loadDurationMs:
-      (body.load_duration ?? 0) / 1_000_000,
+    latencyMs,
+    peakMemoryGb:
+      peakMemoryGbFromTime(
+        result.stderr ?? "",
+      ),
   };
+}
+
+/** /usr/bin/time -l 출력에서 peak memory(GB)를 읽는다. 못 읽으면 null. */
+function peakMemoryGbFromTime(
+  stderr: string,
+): number | null {
+  const bytes =
+    /(\d+)\s+peak memory footprint/.exec(stderr)?.[1] ??
+    /(\d+)\s+maximum resident set size/.exec(stderr)?.[1];
+
+  return bytes
+    ? Math.round(
+      (Number(bytes) / 1024 ** 3) * 10,
+    ) / 10
+    : null;
 }
 
 function imageSize(
@@ -554,48 +570,6 @@ function postProcessImage(
   };
 }
 
-function serverLogSize(): number {
-  return (
-    OLLAMA_SERVER_LOG &&
-    existsSync(OLLAMA_SERVER_LOG)
-  )
-    ? statSync(OLLAMA_SERVER_LOG).size
-    : 0;
-}
-
-/**
- * 서버 로그에서 fromByte 이후에 찍힌
- * "peak N GB" 중 최댓값.
- *
- * 로그 경로가 없으면 null.
- */
-function peakMemoryGbSince(
-  fromByte: number,
-): number | null {
-  if (
-    !OLLAMA_SERVER_LOG ||
-    !existsSync(OLLAMA_SERVER_LOG)
-  ) {
-    return null;
-  }
-
-  const appended =
-    readFileSync(OLLAMA_SERVER_LOG)
-    .subarray(fromByte)
-    .toString("utf8");
-
-  const peaks = [
-    ...appended.matchAll(
-      /peak ([\d.]+) GB/g,
-    ),
-  ].map(
-    (m) => Number(m[1]),
-  );
-
-  return peaks.length
-    ? Math.max(...peaks)
-    : null;
-}
 
 function avg(
   nums: number[],
@@ -1145,7 +1119,7 @@ interface IconRecord {
   category: string;
 
   latency_ms: number;
-  load_duration_ms: number;
+  load_duration_ms: number | null;
 
   peak_memory_gb?:
     | number
@@ -1266,27 +1240,15 @@ async function generateAll(
     );
 
     try {
-      const logOffset =
-        serverLogSize();
-
       const generated =
-        await generateImage(
+        generateImage(
           prompt,
+          rawPath,
           CONFIG,
         );
 
       const peakMemoryGb =
-        peakMemoryGbSince(
-          logOffset,
-        );
-
-      writeFileSync(
-        rawPath,
-        Buffer.from(
-          generated.pngBase64,
-          "base64",
-        ),
-      );
+        generated.peakMemoryGb;
 
       const processed =
         postProcessImage(
@@ -1312,10 +1274,9 @@ async function generateAll(
         latency_ms:
         generated.latencyMs,
 
+        // mflux는 호출마다 모델 로드가 latency에 포함돼 따로 잴 수 없다.
         load_duration_ms:
-          Math.round(
-            generated.loadDurationMs,
-          ),
+        null,
 
         peak_memory_gb:
         peakMemoryGb,
@@ -1354,6 +1315,9 @@ async function generateAll(
 
           uniqueness:
           item.uniqueness,
+
+          runtime:
+          CONFIG.runtime,
 
           model:
           CONFIG.model,
@@ -1444,7 +1408,6 @@ async function generateAll(
       console.log(
         `  → ${assetPath.slice(POC_DIR.length + 1)} ` +
         `(${generated.latencyMs}ms, ` +
-        `모델 로드 ${record.load_duration_ms}ms, ` +
         `peak ${peakMemoryGb ?? "?"}GB) ` +
         `sat=${imageMetrics.mean_saturation} ` +
         `highSat=${imageMetrics.high_saturation_pixel_ratio} ` +
@@ -1536,7 +1499,7 @@ function analyzeExisting(
         category: string;
 
         latency_ms: number;
-        load_duration_ms: number;
+        load_duration_ms: number | null;
 
         peak_memory_gb?:
           | number
@@ -1937,7 +1900,7 @@ function printReport(
   );
 
   console.log(
-    `  model=${CONFIG.model} (${CONFIG.quantization})  ` +
+    `  runtime=${CONFIG.runtime}  model=${CONFIG.model} (q${CONFIG.quantization})  ` +
     `seed=${CONFIG.seed}  ` +
     `${CONFIG.width}x${CONFIG.height}  ` +
     `steps=${CONFIG.steps}  ` +
@@ -2120,13 +2083,16 @@ function printReport(
   console.log(
     cold
       ? `  Cold Start (첫 아이템 ${cold.item_name}): ` +
-      `latency ${cold.latency_ms}ms, ` +
-      `모델 로드 ${cold.load_duration_ms}ms` +
+      `latency ${cold.latency_ms}ms` +
       (
-        cold.load_duration_ms <
-        1000
-          ? " — 모델이 이미 올라가 있던 상태라 콜드 스타트가 아닐 수 있음"
-          : ""
+        cold.load_duration_ms === null
+          ? " — mflux는 매 호출마다 모델을 로드하므로 모든 아이템 latency에 로드 시간이 포함된다"
+          : `, 모델 로드 ${cold.load_duration_ms}ms` +
+          (
+            cold.load_duration_ms < 1000
+              ? " — 모델이 이미 올라가 있던 상태라 콜드 스타트가 아닐 수 있음"
+              : ""
+          )
       )
       : "  Cold Start: -",
   );
@@ -2137,7 +2103,7 @@ function printReport(
     null
   ) {
     console.log(
-      `  Peak Memory 측정 안 됨 — OLLAMA_SERVER_LOG에 Ollama 서버 로그 경로를 주면 기록한다`,
+      `  Peak Memory 측정 안 됨 — /usr/bin/time -l 출력에서 peak memory를 읽지 못했다`,
     );
   }
 
