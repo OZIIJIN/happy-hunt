@@ -173,7 +173,8 @@ const CONFIG = {
   // v0.6.2 = 참조 이미지(설계 문서 Phase 2 "Reference Image") 단계.
   //   v0.6.2-ref4 = v0.6.1-s7-mflux를 기준으로 참조 이미지 4장(references/)만 추가.
   //   Style Spec(s7) / Content Prompt / 입력 / seed / 런타임은 그대로 — 참조 이미지 효과만 본다.
-  promptVersion: "icon-v0.6.2",
+  // v0.6.2-r1 = v0.6.2(참조 4장)에 참조 이미지 역할 지시(REFERENCE_ROLE_INSTRUCTION)만 추가.
+  promptVersion: "icon-v0.6.2-r1",
 
   outputSize: 512,
   previewSize: 64,
@@ -312,6 +313,22 @@ const FIXED_STYLE_SPEC = [
 ].join(", ");
 
 /**
+ * v0.6.2-r1: 참조 이미지의 "역할"을 알려주는 지시. 참조 이미지가 있을 때만 붙는다.
+ *
+ * v0.6.2(참조 4장)에서는 프롬프트에 참조 이야기가 없어서, 모델이 참조를 스타일 견본이 아니라
+ * 편집/합성 재료로 읽은 것으로 보였다(강아지 → 참조의 곰 얼굴). FLUX.2 다중 참조는
+ * "image 1의 X를 바꿔라" 같은 편집 지시로 학습됐기 때문이다.
+ * 그래서 "참조는 그림체만 가져오고 대상은 베끼지 말라"는 역할만 명시한다.
+ * 선 굵기/색 같은 구체적 스타일 묘사는 일부러 넣지 않는다 — 그건 Style Spec과의 충돌을
+ * 다루는 별도 실험이고, 이번 변수는 "역할 지시 유무" 하나다.
+ */
+const REFERENCE_ROLE_INSTRUCTION = [
+  "Reference images: use the reference images only as style references for the drawing style.",
+  "Do not copy, combine, or include the objects shown in the reference images.",
+  "Draw only the subject described above, in the same drawing style as the reference images.",
+].join(" ");
+
+/**
  * Content Prompt(무엇을 그릴지)
  * +
  * Fixed Style Spec(어떻게 그릴지).
@@ -350,10 +367,16 @@ function buildIconPrompt(
     `Appearance reference, only where it does not change what the subject is: "${item.visual_description}".`,
   ].join("\n");
 
+  // 참조 이미지가 있을 때만 Content와 Style 사이에 역할 지시를 넣는다 (없으면 v0.6.1과 같은 프롬프트).
+  const referenceRole =
+    CONFIG.referenceImages.length
+      ? `\n\n${REFERENCE_ROLE_INSTRUCTION}`
+      : "";
+
   return {
     contentPrompt,
     prompt:
-      `${contentPrompt}\n\nStyle: ${FIXED_STYLE_SPEC}.`,
+      `${contentPrompt}${referenceRole}\n\nStyle: ${FIXED_STYLE_SPEC}.`,
   };
 }
 
