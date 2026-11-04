@@ -94,10 +94,15 @@ import { inflateSync } from "node:zlib";
 const POC_DIR =
   dirname(fileURLToPath(import.meta.url));
 
-// mflux CLI (POC 폴더의 .venv에 설치). MFLUX_BIN으로 다른 경로를 줄 수 있다.
+// mflux CLI (POC 폴더의 .venv에 설치). MFLUX_BIN / MFLUX_EDIT_BIN으로 다른 경로를 줄 수 있다.
+// 참조 이미지가 없으면 텍스트→이미지(flux2), 있으면 참조 이미지 조건부 생성(flux2-edit)을 쓴다.
 const MFLUX_BIN =
   process.env.MFLUX_BIN ??
   join(POC_DIR, ".venv", "bin", "mflux-generate-flux2");
+
+const MFLUX_EDIT_BIN =
+  process.env.MFLUX_EDIT_BIN ??
+  join(POC_DIR, ".venv", "bin", "mflux-generate-flux2-edit");
 
 /**
  * 실험 재현/비교에 필요한 생성 조건은 전부 여기서만 관리한다.
@@ -126,6 +131,18 @@ const CONFIG = {
   // (v0.6.1까지 Ollama는 이 값을 API로 받지 않고 내부에서 1.0으로 고정했다.)
   guidance: 1.0,
 
+  // 스타일 기준 아이콘 (POC_DIR 기준 상대 경로). 비어 있으면 참조 없이 텍스트로만 생성한다.
+  // 참조 이미지는 노이즈 없이 VAE latent 토큰으로 시퀀스에 붙어서, 생성 토큰이 attention으로
+  // 계속 보면서 그린다 (img2img처럼 참조를 덧칠하는 게 아니다). BFL 문서 기준 klein은 4장까지.
+  // v0.6.2-ref4: 사용자가 준비한 기준 아이콘 5장 중 권장 한도(4장)에 맞춰
+  // 추상 기호인 하트(01-heart)를 빼고 음식/자연/사물/동물 category를 하나씩 덮는 4장을 쓴다.
+  referenceImages: [
+    "references/02-bread-512.png",
+    "references/03-plant-512.png",
+    "references/04-cup-512.png",
+    "references/05-bear-512.png",
+  ] as string[],
+
   /**
    * v0.6.0
    * → 최초 Text-to-Image baseline.
@@ -153,7 +170,10 @@ const CONFIG = {
   //   Style Spec 변화 없이 "한국어 name/evidence/visual_description → 영어"의 효과만 본다.
   // v0.6.1-s7-mflux = s7 Style Spec / 한국어 입력 그대로, 이미지 생성 런타임만 Ollama → mflux로 교체
   //   (Ollama 0.4x에서 imagegen 제거). Style Spec 단계는 그대로라 v0.6.1 안의 s7 변형으로 둔다.
-  promptVersion: "icon-v0.6.1-s7-mflux",
+  // v0.6.2 = 참조 이미지(설계 문서 Phase 2 "Reference Image") 단계.
+  //   v0.6.2-ref4 = v0.6.1-s7-mflux를 기준으로 참조 이미지 4장(references/)만 추가.
+  //   Style Spec(s7) / Content Prompt / 입력 / seed / 런타임은 그대로 — 참조 이미지 효과만 본다.
+  promptVersion: "icon-v0.6.2",
 
   outputSize: 512,
   previewSize: 64,
@@ -357,11 +377,31 @@ function generateImage(
 ): GenerateResult {
   const start = Date.now();
 
+  const referencePaths =
+    config.referenceImages.map(
+      (p) => join(POC_DIR, p),
+    );
+
+  for (const p of referencePaths) {
+    if (!existsSync(p)) {
+      throw new Error(`참조 이미지가 없다: ${p}`);
+    }
+  }
+
   const result = spawnSync(
     "/usr/bin/time",
     [
       "-l",
-      MFLUX_BIN,
+      referencePaths.length
+        ? MFLUX_EDIT_BIN
+        : MFLUX_BIN,
+
+      ...(
+        referencePaths.length
+          ? ["--image-paths", ...referencePaths]
+          : []
+      ),
+
       "--model",
       config.model,
       "--quantize",
@@ -1350,6 +1390,9 @@ async function generateAll(
 
           guidance:
           CONFIG.guidance,
+
+          reference_images:
+          CONFIG.referenceImages,
 
           raw_width:
           processed.rawWidth,
