@@ -1,0 +1,53 @@
+{
+  "item_name": "노을",
+  "category": "NATURE",
+  "evidence": "노을 봤어",
+  "visual_description": "붉게 물든 하늘, 어스름한 빛깔",
+  "uniqueness": "SPECIFIC",
+  "runtime": "mflux 0.24.0",
+  "model": "flux2-klein-4b",
+  "quantization": 8,
+  "prompt_version": "icon-v0.6.2-r1",
+  "content_prompt": "Subject: \"노을\" (a nature element).\nContext from the user's memo: \"노을 봤어\".\nAppearance reference, only where it does not change what the subject is: \"붉게 물든 하늘, 어스름한 빛깔\".",
+  "style_spec": "tiny sticker-style doodle icon, one single object only, one chubby simple rounded shape, built from 1 to 3 simple shapes, only the most essential features of the subject, very few internal details, thin dark brown outline of even width, slightly wobbly hand-drawn line, rounded line caps and rounded corners, each area filled with one solid flat pastel color, completely flat coloring, every filled area uses one uniform color, 2 to 3 soft pastel colors in total, food, object and nature icons are drawn as simple plain objects, animal icons are drawn as a simple head with two tiny dot eyes, small compact subject centered in the image, generous white margin around the subject, plain white background, simple tiny UI symbol, clear and recognizable at 64x64 pixels",
+  "prompt": "Subject: \"노을\" (a nature element).\nContext from the user's memo: \"노을 봤어\".\nAppearance reference, only where it does not change what the subject is: \"붉게 물든 하늘, 어스름한 빛깔\".\n\nReference images: use the reference images only as style references for the drawing style. Do not copy, combine, or include the objects shown in the reference images. Draw only the subject described above, in the same drawing style as the reference images.\n\nStyle: tiny sticker-style doodle icon, one single object only, one chubby simple rounded shape, built from 1 to 3 simple shapes, only the most essential features of the subject, very few internal details, thin dark brown outline of even width, slightly wobbly hand-drawn line, rounded line caps and rounded corners, each area filled with one solid flat pastel color, completely flat coloring, every filled area uses one uniform color, 2 to 3 soft pastel colors in total, food, object and nature icons are drawn as simple plain objects, animal icons are drawn as a simple head with two tiny dot eyes, small compact subject centered in the image, generous white margin around the subject, plain white background, simple tiny UI symbol, clear and recognizable at 64x64 pixels.",
+  "seed": 42,
+  "width": 1024,
+  "height": 1024,
+  "steps": 4,
+  "guidance": 1,
+  "reference_images": [
+    "references/02-bread-512.png",
+    "references/03-plant-512.png",
+    "references/04-cup-512.png",
+    "references/05-bear-512.png"
+  ],
+  "raw_width": 1024,
+  "raw_height": 1024,
+  "cropped_to_square": false,
+  "output_size": 512,
+  "preview_size": 64,
+  "output_format": "png",
+  "raw_path": "generated-icons/icon-v0.6.2-r1/04-노을.raw.png",
+  "asset_path": "generated-icons/icon-v0.6.2-r1/04-노을.png",
+  "preview_path": "generated-icons/icon-v0.6.2-r1/04-노을.64.png",
+  "latency_ms": 113392,
+  "load_duration_ms": null,
+  "peak_memory_gb": 17.1,
+  "file_kb": {
+    "raw": 298.8,
+    "asset": 95.3,
+    "preview": 9.8
+  },
+  "image_metrics": {
+    "mean_saturation": 0.198,
+    "saturation_p90": 0.429,
+    "high_saturation_pixel_ratio": 0,
+    "top3_color_coverage": 0.948,
+    "foreground_color_count": 3,
+    "foreground_area_ratio": 0.092,
+    "center_offset": 0.015,
+    "background_purity": 1
+  },
+  "created_at": "2026-11-04T13:15:35.152Z"
+}
