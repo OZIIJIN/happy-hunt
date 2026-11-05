@@ -185,7 +185,8 @@ const CONFIG = {
   // v0.6.2-r1 = v0.6.2(참조 4장)에 참조 이미지 역할 지시(REFERENCE_ROLE_INSTRUCTION)만 추가.
   // v0.6.1-s9 = 참조 이미지(references/)의 그림체를 글로 옮긴 Style Spec. 참조 없이 텍스트만으로
   //   얼마나 가까워지는지 본다 (런타임 mflux, 비교 기준은 v0.6.1-s7-mflux).
-  promptVersion: "icon-v0.6.1-s9",
+  // v0.6.1-s10 = s9에서 팔레트 줄만 "실제 대상에 맞는 밝고 부드러운 자연색"으로 교체.
+  promptVersion: "icon-v0.6.1-s10",
 
   outputSize: 512,
   previewSize: 64,
@@ -284,8 +285,13 @@ const CATEGORY_HINT: Record<string, string> = {
 };
 
 // 모든 아이콘에 동일하게 붙는 Style Spec.
+// v0.6.1-s10: s9에서 팔레트 줄만 바꿨다. s9의 "muted earthy palette: 5색 목록"은 두 가지로 틀렸다 —
+//   (1) 참조 면 색은 명도 0.82~0.94로 밝은데 earthy/muted가 어둡고 탁한 색(명도 0.56~0.75)을 끌어왔고,
+//   (2) 고정 5색 목록을 대상과 상관없이 배정해 케이크 크림이 세이지 그린이 됐다.
+//   s10은 "실제 대상에 맞는 밝고 부드러운 자연색"으로 바꾸고, 예시 색은 톤 참고로만 둔다.
+//
 // v0.6.1-s9: v0.6.2(참조 4장)에서 결과가 참조가 아니라 s7 텍스트를 따라갔다
-// (s7의 thin dark brown / pastel / chubby / sticker가 참조의 두꺼운 검은 선 / 흙빛 저채도 /
+// (s7의 thin dark brown / pastel / chubby / sticker가 참조의 두꺼운 검은 선 / 밝고 부드러운 자연색 /
 // 납작한 낙서와 정면으로 충돌). s9는 참조 이미지(references/)의 그림체를 그대로 글로 옮기고,
 // 참조와 충돌하던 표현은 전부 뺀다.
 //
@@ -297,7 +303,8 @@ const FIXED_STYLE_SPEC = [
   "thick black outline of even width",
   "slightly wobbly hand-drawn line",
   "each area filled with one flat muted color",
-  "muted earthy palette: beige, tan, sage green, dusty teal, butter yellow",
+  "soft light natural colors that match the real object",
+  "bright and gently muted, like butter yellow, caramel, light mint and peach beige",
   "no shading, no gradients, no highlights, no shadows",
   "very few internal lines",
   "food, objects and nature drawn as plain objects",
