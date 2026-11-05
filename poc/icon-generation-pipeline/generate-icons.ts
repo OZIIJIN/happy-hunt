@@ -94,6 +94,18 @@ import { inflateSync } from "node:zlib";
 const POC_DIR =
   dirname(fileURLToPath(import.meta.url));
 
+// v0.6.2-ref4/r1에서 쓴 참조 이미지 4장. 사용자가 준비한 기준 아이콘 5장 중 권장 한도(4장)에
+// 맞춰 추상 기호인 하트(01-heart)를 빼고 음식/자연/사물/동물 category를 하나씩 덮는다.
+const REFERENCE_SET_4 = [
+  "references/02-bread-512.png",
+  "references/03-plant-512.png",
+  "references/04-cup-512.png",
+  "references/05-bear-512.png",
+];
+
+// 참조 이미지 사용 여부. v0.6.1(Style Spec 단계)은 false, v0.6.2(참조 이미지 단계)는 true.
+const USE_REFERENCE_IMAGES = false;
+
 // mflux CLI (POC 폴더의 .venv에 설치). MFLUX_BIN / MFLUX_EDIT_BIN으로 다른 경로를 줄 수 있다.
 // 참조 이미지가 없으면 텍스트→이미지(flux2), 있으면 참조 이미지 조건부 생성(flux2-edit)을 쓴다.
 const MFLUX_BIN =
@@ -134,14 +146,11 @@ const CONFIG = {
   // 스타일 기준 아이콘 (POC_DIR 기준 상대 경로). 비어 있으면 참조 없이 텍스트로만 생성한다.
   // 참조 이미지는 노이즈 없이 VAE latent 토큰으로 시퀀스에 붙어서, 생성 토큰이 attention으로
   // 계속 보면서 그린다 (img2img처럼 참조를 덧칠하는 게 아니다). BFL 문서 기준 klein은 4장까지.
-  // v0.6.2-ref4: 사용자가 준비한 기준 아이콘 5장 중 권장 한도(4장)에 맞춰
-  // 추상 기호인 하트(01-heart)를 빼고 음식/자연/사물/동물 category를 하나씩 덮는 4장을 쓴다.
-  referenceImages: [
-    "references/02-bread-512.png",
-    "references/03-plant-512.png",
-    "references/04-cup-512.png",
-    "references/05-bear-512.png",
-  ] as string[],
+  // v0.6.1-s9: 참조 없이 Style Spec(텍스트)만으로 참조 그림체를 따라가는지 본다.
+  // v0.6.2 계열(참조 4장)로 돌릴 때는 USE_REFERENCE_IMAGES를 true로 바꾼다.
+  referenceImages: USE_REFERENCE_IMAGES
+    ? REFERENCE_SET_4
+    : ([] as string[]),
 
   /**
    * v0.6.0
@@ -174,7 +183,9 @@ const CONFIG = {
   //   v0.6.2-ref4 = v0.6.1-s7-mflux를 기준으로 참조 이미지 4장(references/)만 추가.
   //   Style Spec(s7) / Content Prompt / 입력 / seed / 런타임은 그대로 — 참조 이미지 효과만 본다.
   // v0.6.2-r1 = v0.6.2(참조 4장)에 참조 이미지 역할 지시(REFERENCE_ROLE_INSTRUCTION)만 추가.
-  promptVersion: "icon-v0.6.2-r1",
+  // v0.6.1-s9 = 참조 이미지(references/)의 그림체를 글로 옮긴 Style Spec. 참조 없이 텍스트만으로
+  //   얼마나 가까워지는지 본다 (런타임 mflux, 비교 기준은 v0.6.1-s7-mflux).
+  promptVersion: "icon-v0.6.1-s9",
 
   outputSize: 512,
   previewSize: 64,
@@ -273,42 +284,26 @@ const CATEGORY_HINT: Record<string, string> = {
 };
 
 // 모든 아이콘에 동일하게 붙는 Style Spec.
-// v0.6.1-s7: s6("귀여운 기호")은 비생물 얼굴이 크게 줄었지만 강아지가 여전히 전신
-// 캐릭터였고, 딸기 하이라이트/노을 그라데이션이 남았다. s7은
-//   - 도형 수를 1~3개로 더 줄이고 "가장 본질적인 특징만" 남기도록 하고,
-//   - 얼굴 규칙을 category별로 명시하고(음식/사물/자연은 plain object, 동물은 머리 + 점눈),
-//   - "면마다 단색 하나"를 반복해 그라데이션/하이라이트를 막고,
-//   - 외곽선 색을 dark brown으로 고정한다.
-//
-//   ("without facial features" 같은 부정 표현은 오히려 얼굴을 떠올리게 할 수 있어 쓰지 않는다)
+// v0.6.1-s9: v0.6.2(참조 4장)에서 결과가 참조가 아니라 s7 텍스트를 따라갔다
+// (s7의 thin dark brown / pastel / chubby / sticker가 참조의 두꺼운 검은 선 / 흙빛 저채도 /
+// 납작한 낙서와 정면으로 충돌). s9는 참조 이미지(references/)의 그림체를 그대로 글로 옮기고,
+// 참조와 충돌하던 표현은 전부 뺀다.
 //
 // Content Prompt, item, model, seed, generation parameter, post-processing은
-// s2~s6과 동일하게 유지한다. icon_subject / 영어 대표 실루엣 변환은 아직 추가하지 않는다.
+// s7-mflux와 동일하게 유지한다. icon_subject / 영어 대표 실루엣 변환은 아직 추가하지 않는다.
 const FIXED_STYLE_SPEC = [
-  "tiny sticker-style doodle icon",
-  "one single object only",
-  "one chubby simple rounded shape",
-  "built from 1 to 3 simple shapes",
-  "only the most essential features of the subject",
-  "very few internal details",
-
-  "thin dark brown outline of even width",
+  "simple hand-drawn doodle icon",
+  "single object, drawn with 1 to 3 simple shapes",
+  "thick black outline of even width",
   "slightly wobbly hand-drawn line",
-  "rounded line caps and rounded corners",
-
-  "each area filled with one solid flat pastel color",
-  "completely flat coloring",
-  "every filled area uses one uniform color",
-  "2 to 3 soft pastel colors in total",
-
-  "food, object and nature icons are drawn as simple plain objects",
-  "animal icons are drawn as a simple head with two tiny dot eyes",
-
-  "small compact subject centered in the image",
-  "generous white margin around the subject",
+  "each area filled with one flat muted color",
+  "muted earthy palette: beige, tan, sage green, dusty teal, butter yellow",
+  "no shading, no gradients, no highlights, no shadows",
+  "very few internal lines",
+  "food, objects and nature drawn as plain objects",
+  "animals drawn as a simple round head with two tiny dot eyes",
+  "small subject centered with white margin",
   "plain white background",
-
-  "simple tiny UI symbol",
   "clear and recognizable at 64x64 pixels",
 ].join(", ");
 
