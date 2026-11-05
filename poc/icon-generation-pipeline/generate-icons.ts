@@ -186,7 +186,8 @@ const CONFIG = {
   // v0.6.1-s9 = 참조 이미지(references/)의 그림체를 글로 옮긴 Style Spec. 참조 없이 텍스트만으로
   //   얼마나 가까워지는지 본다 (런타임 mflux, 비교 기준은 v0.6.1-s7-mflux).
   // v0.6.1-s10 = s9에서 팔레트 줄만 "실제 대상에 맞는 밝고 부드러운 자연색"으로 교체.
-  promptVersion: "icon-v0.6.1-s10",
+  // v0.6.1-s11 = s10에서 팔레트 예시 색 이름만 제거하고 톤 묘사("bright, light and gently muted")만 남김.
+  promptVersion: "icon-v0.6.1-s11",
 
   outputSize: 512,
   previewSize: 64,
@@ -285,6 +286,10 @@ const CATEGORY_HINT: Record<string, string> = {
 };
 
 // 모든 아이콘에 동일하게 붙는 Style Spec.
+// v0.6.1-s11: s10에서 예시 색 이름("like butter yellow, caramel, light mint and peach beige")만 뺐다.
+//   s10은 색 톤이 참조 범위(명도 0.82~0.94)에 들어왔지만, 케이크 크림과 수영 물이 예시의
+//   "light mint"로 칠해졌다. 예시 색이 대상 색을 덮어쓰는지 확인하려고 톤 묘사만 남긴다.
+//
 // v0.6.1-s10: s9에서 팔레트 줄만 바꿨다. s9의 "muted earthy palette: 5색 목록"은 두 가지로 틀렸다 —
 //   (1) 참조 면 색은 명도 0.82~0.94로 밝은데 earthy/muted가 어둡고 탁한 색(명도 0.56~0.75)을 끌어왔고,
 //   (2) 고정 5색 목록을 대상과 상관없이 배정해 케이크 크림이 세이지 그린이 됐다.
@@ -304,7 +309,7 @@ const FIXED_STYLE_SPEC = [
   "slightly wobbly hand-drawn line",
   "each area filled with one flat muted color",
   "soft light natural colors that match the real object",
-  "bright and gently muted, like butter yellow, caramel, light mint and peach beige",
+  "bright, light and gently muted tones",
   "no shading, no gradients, no highlights, no shadows",
   "very few internal lines",
   "food, objects and nature drawn as plain objects",
