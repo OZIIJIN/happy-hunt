@@ -187,7 +187,9 @@ const CONFIG = {
   //   얼마나 가까워지는지 본다 (런타임 mflux, 비교 기준은 v0.6.1-s7-mflux).
   // v0.6.1-s10 = s9에서 팔레트 줄만 "실제 대상에 맞는 밝고 부드러운 자연색"으로 교체.
   // v0.6.1-s11 = s10에서 팔레트 예시 색 이름만 제거하고 톤 묘사("bright, light and gently muted")만 남김.
-  promptVersion: "icon-v0.6.1-s11",
+  // v0.6.1-s11-en = s11 Style Spec 그대로, 입력 item만 영어 번역본(items-sample5.en.json)으로 교체.
+  //   s9~s11은 한국어 name/evidence/visual_description으로 돌렸다 — "무엇을 그릴지"의 언어 효과만 본다.
+  promptVersion: "icon-v0.6.1-s11-en",
 
   outputSize: 512,
   previewSize: 64,
