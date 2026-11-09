@@ -190,7 +190,9 @@ const CONFIG = {
   // v0.6.1-s11-en = s11 Style Spec 그대로, 입력 item만 영어 번역본(items-sample5.en.json)으로 교체.
   //   s9~s11은 한국어 name/evidence/visual_description으로 돌렸다 — "무엇을 그릴지"의 언어 효과만 본다.
   // v0.6.1-s12 = s11-en에서 Content Prompt를 name + category 힌트만 남김 (evidence / visual_description 제외).
-  promptVersion: "icon-v0.6.1-s12",
+  // v0.6.3 = icon_subject 단계. v0.6.1-s12에서 Content Prompt의 name을 icon_subject(도감 아이콘으로 그릴
+  //   대표 형태, 수동 작성)로 교체. Style Spec(s11) / category 힌트 / 입력 / seed / 런타임은 그대로.
+  promptVersion: "icon-v0.6.3",
 
   outputSize: 512,
   previewSize: 64,
@@ -270,6 +272,9 @@ interface FinalItem {
   category: string;
   visual_description: string;
   uniqueness: Uniqueness;
+  // v0.6.3: 아이콘으로 그릴 대표 형태(영어 짧은 구). 아이템 추출 결과가 아니라 아이콘
+  // 파이프라인의 입력이다 — 지금은 items-sample5.en.json에 수동으로 적는다.
+  icon_subject?: string;
 }
 
 /**
@@ -371,12 +376,20 @@ function buildIconPrompt(
   const hint =
     CATEGORY_HINT[item.category] ?? "an item";
 
-  // v0.6.1-s12: name + category 힌트만 넘긴다. evidence(메모 문장)와 visual_description(Stage 3가
-  // 쓴 외형 묘사)은 "무엇을 그릴지"보다 "어떻게 생겼는지"를 구체적으로 지시해서 Style Spec과
-  // 충돌했다(open book, 딸기 6개, fluffy 윤곽, red sky 그라데이션). 두 필드는 metadata에만 남는다.
-  // (s8 name-only와 달리 category 힌트는 남기고, Style Spec도 s7이 아니라 s11이다.)
+  // v0.6.3: name 자리에 icon_subject를 넘긴다 (category 힌트는 s12와 같게 유지).
+  //   s12(name + category 힌트)는 형태 정보가 없어 4/5가 점눈 덩어리로 무너졌고,
+  //   s11-en(evidence / visual_description)은 메모 속 외형 디테일이 Style Spec을 덮었다.
+  //   도감에서는 같은 아이템에 여러 행복 기록이 쌓이므로, 아이콘은 특정 메모가 아니라
+  //   아이템 자체의 대표 형태여야 한다 — 그래서 메모에서 온 필드는 빼고 대표 형태만 준다.
+  //   name은 넣지 않는다 (Sunset → 붉은 하늘처럼 이름이 끌고 오는 장면을 막기 위해).
+  if (!item.icon_subject) {
+    throw new Error(
+      `icon_subject가 없습니다: ${item.name}`,
+    );
+  }
+
   const contentPrompt =
-    `Subject: "${item.name}" (${hint}).`;
+    `Subject: ${item.icon_subject} (${hint}).`;
 
   // 참조 이미지가 있을 때만 Content와 Style 사이에 역할 지시를 넣는다 (없으면 v0.6.1과 같은 프롬프트).
   const referenceRole =
@@ -1386,6 +1399,9 @@ async function generateAll(
 
           visual_description:
           item.visual_description,
+
+          icon_subject:
+          item.icon_subject ?? null,
 
           uniqueness:
           item.uniqueness,
