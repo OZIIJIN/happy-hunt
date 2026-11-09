@@ -85,6 +85,7 @@ import {
   readFileSync,
   renameSync,
   statSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
@@ -192,7 +193,8 @@ const CONFIG = {
   // v0.6.1-s12 = s11-en에서 Content Prompt를 name + category 힌트만 남김 (evidence / visual_description 제외).
   // v0.6.3 = icon_subject 단계. v0.6.1-s12에서 Content Prompt의 name을 icon_subject(도감 아이콘으로 그릴
   //   대표 형태, 수동 작성)로 교체. Style Spec(s11) / category 힌트 / 입력 / seed / 런타임은 그대로.
-  promptVersion: "icon-v0.6.3",
+  // v0.6.3-s1 = v0.6.3에서 Style Spec만 수정: muted 표현을 "bright pastel" + "one solid flat color"로 교체 + 동물 점눈 규칙 제거.
+  promptVersion: "icon-v0.6.3-s1",
 
   outputSize: 512,
   previewSize: 64,
@@ -294,6 +296,18 @@ const CATEGORY_HINT: Record<string, string> = {
 };
 
 // 모든 아이콘에 동일하게 붙는 Style Spec.
+// v0.6.3-s1: v0.6.3(s11 Style Spec)에서 두 가지를 고쳤다.
+//   (1) 색: icon_subject에는 visual_description의 "Red", "blue pool" 같은 색 단서가 없어서 두 번 들어간
+//       "muted"가 회색 쪽으로 끌고 갔다(책/튜브/해, Mean Saturation 0.118). muted를 빼고 기획의
+//       "부드러운 파스텔"을 "bright, clear pastel tones"로 넣는다 (pastel만 쓰면 s1~s7처럼 너무 옅어질 수 있어
+//       bright, clear를 같이 붙인다).
+//   (2) 점눈: "animals drawn as a simple round head with two tiny dot eyes"가 둥근 형태(노을의 해)로 번졌다.
+//       동물 형태는 이제 icon_subject("a puppy's face with two floppy ears")가 정하므로 규칙을 지운다.
+//       "no faces on objects" 같은 부정 표현은 오히려 얼굴을 유도할 수 있어 넣지 않는다.
+//   (3) 책 표지 색 섞임: 처음 버전("one flat color" + "bright, clear pastel tones")에서 책 표지가
+//       하늘/민트/라벤더 무지갯빛 그라데이션이 됐다. 색 단서가 없는 넓은 면에 "clear"(투명/홀로그램 느낌)와
+//       "pastel"(여러 파스텔 색)이 겹친 것으로 보고, "clear"를 빼고 면 채움을 "one solid flat color"로 고정한다.
+//
 // v0.6.1-s11: s10에서 예시 색 이름("like butter yellow, caramel, light mint and peach beige")만 뺐다.
 //   s10은 색 톤이 참조 범위(명도 0.82~0.94)에 들어왔지만, 케이크 크림과 수영 물이 예시의
 //   "light mint"로 칠해졌다. 예시 색이 대상 색을 덮어쓰는지 확인하려고 톤 묘사만 남긴다.
@@ -315,13 +329,12 @@ const FIXED_STYLE_SPEC = [
   "single object, drawn with 1 to 3 simple shapes",
   "thick black outline of even width",
   "slightly wobbly hand-drawn line",
-  "each area filled with one flat muted color",
+  "each area filled with one solid flat color",
   "soft light natural colors that match the real object",
-  "bright, light and gently muted tones",
+  "bright pastel tones",
   "no shading, no gradients, no highlights, no shadows",
   "very few internal lines",
   "food, objects and nature drawn as plain objects",
-  "animals drawn as a simple round head with two tiny dot eyes",
   "small subject centered with white margin",
   "plain white background",
   "clear and recognizable at 64x64 pixels",
@@ -434,6 +447,10 @@ function generateImage(
       throw new Error(`참조 이미지가 없다: ${p}`);
     }
   }
+
+  // mflux는 --output 파일이 이미 있으면 덮어쓰지 않고 <name>_1.png로 저장한다.
+  // 같은 버전을 다시 돌릴 때 예전 raw를 읽지 않도록 먼저 지운다.
+  rmSync(rawPath, { force: true });
 
   const result = spawnSync(
     "/usr/bin/time",
