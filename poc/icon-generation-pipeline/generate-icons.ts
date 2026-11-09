@@ -198,7 +198,10 @@ const CONFIG = {
   //   (책 무지갯빛 / 튜브 분홍 / 연한 해 — 고유색 정보가 없어 pastel이 색을 정한 문제).
   // v0.6.3-s3 = v0.6.3-s2에서 노을 icon_subject의 색만 orange → red-orange (s2에서 과일 오렌지 단면으로 읽힘).
   //   노을 1개만 실행. 나머지 4개는 s2와 입력이 같다.
-  promptVersion: "icon-v0.6.3-s3",
+  // v0.6.3-s4 = icon_subject 색 규칙 변경: 고유색이 없는 대상(책, 튜브)에만 주색을 넣고, 고유색이 있는
+  //   대상(딸기 케이크, 강아지, 노을)은 색을 뺀다. s2(전부 색 추가)에서 노을이 과일 오렌지로 읽히고,
+  //   s3(red-orange)도 s1(색 없음)보다 진하고 그라데이션이 생겼다.
+  promptVersion: "icon-v0.6.3-s4",
 
   outputSize: 512,
   previewSize: 64,
@@ -278,6 +281,8 @@ interface FinalItem {
   category: string;
   visual_description: string;
   uniqueness: Uniqueness;
+  // v0.6.3-s4 색 규칙: 고유색 없는 대상(책, 튜브, 선물 상자 등)만 흔한 색 하나를 명사 바로 앞에
+  // 넣는다("a red book"). 고유색이 있는 대상(해, 딸기, 강아지)은 색을 쓰지 않는다. 색은 메모에서 가져오지 않는다.
   // v0.6.3: 아이콘으로 그릴 대표 형태(영어 짧은 구). 아이템 추출 결과가 아니라 아이콘
   // 파이프라인의 입력이다 — 지금은 items-sample5.en.json에 수동으로 적는다.
   icon_subject?: string;
