@@ -196,7 +196,9 @@ const CONFIG = {
   // v0.6.3-s1 = v0.6.3에서 Style Spec만 수정: muted 표현을 "bright pastel" + "one solid flat color"로 교체 + 동물 점눈 규칙 제거.
   // v0.6.3-s2 = v0.6.3-s1 Style Spec 그대로, items-sample5.en.json의 icon_subject에 주색 1개만 추가
   //   (책 무지갯빛 / 튜브 분홍 / 연한 해 — 고유색 정보가 없어 pastel이 색을 정한 문제).
-  promptVersion: "icon-v0.6.3-s2",
+  // v0.6.3-s3 = v0.6.3-s2에서 노을 icon_subject의 색만 orange → red-orange (s2에서 과일 오렌지 단면으로 읽힘).
+  //   노을 1개만 실행. 나머지 4개는 s2와 입력이 같다.
+  promptVersion: "icon-v0.6.3-s3",
 
   outputSize: 512,
   previewSize: 64,
