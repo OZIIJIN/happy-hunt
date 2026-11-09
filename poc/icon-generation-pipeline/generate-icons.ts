@@ -194,7 +194,9 @@ const CONFIG = {
   // v0.6.3 = icon_subject 단계. v0.6.1-s12에서 Content Prompt의 name을 icon_subject(도감 아이콘으로 그릴
   //   대표 형태, 수동 작성)로 교체. Style Spec(s11) / category 힌트 / 입력 / seed / 런타임은 그대로.
   // v0.6.3-s1 = v0.6.3에서 Style Spec만 수정: muted 표현을 "bright pastel" + "one solid flat color"로 교체 + 동물 점눈 규칙 제거.
-  promptVersion: "icon-v0.6.3-s1",
+  // v0.6.3-s2 = v0.6.3-s1 Style Spec 그대로, items-sample5.en.json의 icon_subject에 주색 1개만 추가
+  //   (책 무지갯빛 / 튜브 분홍 / 연한 해 — 고유색 정보가 없어 pastel이 색을 정한 문제).
+  promptVersion: "icon-v0.6.3-s2",
 
   outputSize: 512,
   previewSize: 64,
