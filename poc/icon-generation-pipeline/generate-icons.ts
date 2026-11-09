@@ -189,7 +189,8 @@ const CONFIG = {
   // v0.6.1-s11 = s10에서 팔레트 예시 색 이름만 제거하고 톤 묘사("bright, light and gently muted")만 남김.
   // v0.6.1-s11-en = s11 Style Spec 그대로, 입력 item만 영어 번역본(items-sample5.en.json)으로 교체.
   //   s9~s11은 한국어 name/evidence/visual_description으로 돌렸다 — "무엇을 그릴지"의 언어 효과만 본다.
-  promptVersion: "icon-v0.6.1-s11-en",
+  // v0.6.1-s12 = s11-en에서 Content Prompt를 name + category 힌트만 남김 (evidence / visual_description 제외).
+  promptVersion: "icon-v0.6.1-s12",
 
   outputSize: 512,
   previewSize: 64,
@@ -370,11 +371,12 @@ function buildIconPrompt(
   const hint =
     CATEGORY_HINT[item.category] ?? "an item";
 
-  const contentPrompt = [
-    `Subject: "${item.name}" (${hint}).`,
-    `Context from the user's memo: "${item.evidence}".`,
-    `Appearance reference, only where it does not change what the subject is: "${item.visual_description}".`,
-  ].join("\n");
+  // v0.6.1-s12: name + category 힌트만 넘긴다. evidence(메모 문장)와 visual_description(Stage 3가
+  // 쓴 외형 묘사)은 "무엇을 그릴지"보다 "어떻게 생겼는지"를 구체적으로 지시해서 Style Spec과
+  // 충돌했다(open book, 딸기 6개, fluffy 윤곽, red sky 그라데이션). 두 필드는 metadata에만 남는다.
+  // (s8 name-only와 달리 category 힌트는 남기고, Style Spec도 s7이 아니라 s11이다.)
+  const contentPrompt =
+    `Subject: "${item.name}" (${hint}).`;
 
   // 참조 이미지가 있을 때만 Content와 Style 사이에 역할 지시를 넣는다 (없으면 v0.6.1과 같은 프롬프트).
   const referenceRole =
