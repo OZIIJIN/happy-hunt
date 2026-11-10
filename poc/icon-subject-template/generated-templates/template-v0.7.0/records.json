@@ -1,0 +1,104 @@
+{
+  "config": {
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "maxAttempts": 2,
+    "promptVersion": "template-v0.7.0"
+  },
+  "system_prompt": "You write the drawing subject for a small collectible icon in a \"happiness collection\" app.\nYou get one item (a Korean name and a category). The icon shows the item itself, once, for every memory about it.\n\nReturn:\n- name_en: a short English name for the item.\n- has_inherent_color: true if the thing has a typical natural color everyone agrees on\n  (a banana, grass, a cat, the moon, rice, snow). false if real ones come in any color\n  (an umbrella, a mug, a gift box, a bag, a T-shirt, a pencil).\n- default_color: if has_inherent_color is false, pick one common color for it from this list:\n  red, yellow, green, blue, purple, pink, brown, white, black. If has_inherent_color is true, write \"none\".\n- icon_subject_template: a short English phrase (at most 16 words) describing the one object to draw.\n\nRules for icon_subject_template:\n1. Describe ONE representative object, not a scene or a story.\n2. Give the shape clearly: what it is, which part or view (e.g. \"a slice of\", \"seen from the front\", \"a face with\").\n3. Do not describe details like texture, shading, number of small parts, or mood.\n4. If the item is an activity, a place, or something without a clear shape, draw one simple object that stands for it\n   (e.g. yoga -> a rolled yoga mat; a library -> a small stack of books; rain -> a single rain cloud with drops).\n5. If has_inherent_color is false, write the placeholder {color} exactly once, right before the main noun\n   (e.g. \"a {color} umbrella, closed, standing upright\"). Write no other color words.\n6. If has_inherent_color is true, do not write {color} and do not write any color words.\n7. Never use words that are both a color and a thing: orange, peach, lime, cherry, lemon, rose, chocolate.",
+  "input": "/Users/seoyejin/Documents/happy-hunt/poc/icon-generation-pipeline/items-sample5.json",
+  "records": [
+    {
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "template": null,
+      "icon_subject": null,
+      "attempts": 2,
+      "errors": [
+        "고유색 없음인데 {color}가 0개다",
+        "고유색 없음인데 {color}가 0개다"
+      ],
+      "raw_outputs": [
+        "{\n  \"name_en\": \"Strawberry Cake\",\n  \"has_inherent_color\": false,\n  \"default_color\": \"pink\",\n  \"icon_subject_template\": \"A slice of strawberry cake, layered with frosting.\"\n}",
+        "{\n  \"name_en\": \"Strawberry Cake\",\n  \"has_inherent_color\": false,\n  \"default_color\": \"pink\",\n  \"icon_subject_template\": \"A slice of strawberry cake, layered with frosting.\"\n}"
+      ],
+      "latency_ms": 6309,
+      "prompt_tokens": 998,
+      "output_tokens": 114
+    },
+    {
+      "name": "책",
+      "category": "OBJECT",
+      "template": null,
+      "icon_subject": null,
+      "attempts": 2,
+      "errors": [
+        "고유색 없음인데 {color}가 0개다",
+        "고유색 없음인데 {color}가 0개다"
+      ],
+      "raw_outputs": [
+        "{\n  \"name_en\": \"Book\",\n  \"has_inherent_color\": false,\n  \"default_color\": \"brown\",\n  \"icon_subject_template\": \"A stack of books, open, seen from the side.\"\n}",
+        "{\n  \"name_en\": \"Book\",\n  \"has_inherent_color\": false,\n  \"default_color\": \"brown\",\n  \"icon_subject_template\": \"A stack of books, open, seen from the side.\"\n}"
+      ],
+      "latency_ms": 6516,
+      "prompt_tokens": 992,
+      "output_tokens": 116
+    },
+    {
+      "name": "강아지",
+      "category": "ANIMAL",
+      "template": {
+        "name_en": "Dog",
+        "has_inherent_color": true,
+        "default_color": "none",
+        "icon_subject_template": "A fluffy dog, sitting upright."
+      },
+      "icon_subject": "A fluffy dog, sitting upright.",
+      "attempts": 1,
+      "errors": [],
+      "raw_outputs": [
+        "{\n  \"name_en\": \"Dog\",\n  \"has_inherent_color\": true,\n  \"default_color\": \"none\",\n  \"icon_subject_template\": \"A fluffy dog, sitting upright.\"\n}"
+      ],
+      "latency_ms": 3392,
+      "prompt_tokens": 499,
+      "output_tokens": 53
+    },
+    {
+      "name": "노을",
+      "category": "NATURE",
+      "template": {
+        "name_en": "Sunset",
+        "has_inherent_color": true,
+        "default_color": "none",
+        "icon_subject_template": "A vibrant sunset, seen from below."
+      },
+      "icon_subject": "A vibrant sunset, seen from below.",
+      "attempts": 1,
+      "errors": [],
+      "raw_outputs": [
+        "{\n  \"name_en\": \"Sunset\",\n  \"has_inherent_color\": true,\n  \"default_color\": \"none\",\n  \"icon_subject_template\": \"A vibrant sunset, seen from below.\"\n}"
+      ],
+      "latency_ms": 3405,
+      "prompt_tokens": 497,
+      "output_tokens": 54
+    },
+    {
+      "name": "수영",
+      "category": "ACTIVITY",
+      "template": null,
+      "icon_subject": null,
+      "attempts": 2,
+      "errors": [
+        "고유색 없음인데 {color}가 0개다",
+        "고유색 없음인데 {color}가 0개다"
+      ],
+      "raw_outputs": [
+        "{\n  \"name_en\": \"Swimming\",\n  \"has_inherent_color\": false,\n  \"default_color\": \"blue\",\n  \"icon_subject_template\": \"A blue swimming pool, reflecting the sky.\"\n}",
+        "{\n  \"name_en\": \"Swimming\",\n  \"has_inherent_color\": false,\n  \"default_color\": \"blue\",\n  \"icon_subject_template\": \"A blue swimming pool, reflecting the sky.\"\n}"
+      ],
+      "latency_ms": 6139,
+      "prompt_tokens": 994,
+      "output_tokens": 110
+    }
+  ]
+}
