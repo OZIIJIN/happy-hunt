@@ -1,0 +1,96 @@
+{
+  "config": {
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "promptVersion": "template-v0.7.0-s1"
+  },
+  "system_prompt": "\nYou define the visual subject for a small collectible icon in a happiness collection app.\n\nInput:\n- Korean item name\n- category\n\nYour job is to decide what ONE small icon should visually represent the item.\n\nReturn:\n- name_en: a short English name for the item.\n- default_color:\n  - choose one color from this list only when the item can have color variants:\n    red, yellow, green, blue, purple, pink, brown, white, black\n  - otherwise return null.\n- subject_prefix: the short phrase that comes before the main subject.\n- subject_core: the main recognizable object and its essential shape.\n\nRules:\n\n1. Represent the item as ONE compact, recognizable icon subject.\n\n2. Keep only shape-defining information needed to recognize the item.\n\n3. subject_prefix and subject_core must not contain color words.\n\n4. Do not describe mood, lighting, texture, scenery, background, or decorative details.\n\n5. FOOD and OBJECT:\n   represent the item itself in its simplest recognizable form.\n\n6. ANIMAL:\n   represent the animal with one simple recognizable form, such as its face or head when appropriate.\n\n7. ACTIVITY:\n   represent the activity with one small object or piece of equipment associated with the activity.\n   The result should be an isolated object, not a person performing the activity or a full location.\n\n8. PLACE:\n   represent the place with one compact representative object or simple landmark symbol.\n\n9. NATURE:\n   represent it as one compact natural symbol.\n\n10. Set default_color only when different colors should be treated as variants of the same collectible item.\n    Otherwise return null.\n\n11. Keep subject_prefix and subject_core short and concrete.\n",
+  "input": "/Users/seoyejin/Documents/happy-hunt/poc/icon-generation-pipeline/items-sample5.json",
+  "records": [
+    {
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "plan": {
+        "name_en": "Strawberry Cake",
+        "default_color": null,
+        "subject_prefix": "Cake",
+        "subject_core": "Slice"
+      },
+      "icon_subject_template": "Cake Slice",
+      "icon_subject": "Cake Slice",
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Strawberry Cake\",\n  \"default_color\": null,\n  \"subject_prefix\": \"Cake\",\n  \"subject_core\": \"Slice\"\n}",
+      "latency_ms": 9408,
+      "prompt_tokens": 407,
+      "output_tokens": 44
+    },
+    {
+      "name": "책",
+      "category": "OBJECT",
+      "plan": {
+        "name_en": "Book",
+        "default_color": null,
+        "subject_prefix": "Open",
+        "subject_core": "Book"
+      },
+      "icon_subject_template": "Open Book",
+      "icon_subject": "Open Book",
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Book\",\n  \"default_color\": null,\n  \"subject_prefix\": \"Open\",\n  \"subject_core\": \"Book\"\n}",
+      "latency_ms": 2805,
+      "prompt_tokens": 404,
+      "output_tokens": 43
+    },
+    {
+      "name": "강아지",
+      "category": "ANIMAL",
+      "plan": {
+        "name_en": "Dog",
+        "default_color": null,
+        "subject_prefix": "Pet",
+        "subject_core": "Head"
+      },
+      "icon_subject_template": "Pet Head",
+      "icon_subject": "Pet Head",
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Dog\",\n  \"default_color\": null,\n  \"subject_prefix\": \"Pet\",\n  \"subject_core\": \"Head\"\n}",
+      "latency_ms": 2755,
+      "prompt_tokens": 407,
+      "output_tokens": 43
+    },
+    {
+      "name": "노을",
+      "category": "NATURE",
+      "plan": {
+        "name_en": "Sunset",
+        "default_color": "yellow",
+        "subject_prefix": "Sky",
+        "subject_core": "Circle"
+      },
+      "icon_subject_template": "Sky {color} Circle",
+      "icon_subject": "Sky yellow Circle",
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sunset\",\n  \"default_color\": \"yellow\",\n  \"subject_prefix\": \"Sky\",\n  \"subject_core\": \"Circle\"\n}",
+      "latency_ms": 2902,
+      "prompt_tokens": 405,
+      "output_tokens": 44
+    },
+    {
+      "name": "수영",
+      "category": "ACTIVITY",
+      "plan": {
+        "name_en": "Swimming",
+        "default_color": null,
+        "subject_prefix": "Swim",
+        "subject_core": "Paddle"
+      },
+      "icon_subject_template": "Swim Paddle",
+      "icon_subject": "Swim Paddle",
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Swimming\",\n  \"default_color\": null,\n  \"subject_prefix\": \"Swim\",\n  \"subject_core\": \"Paddle\"\n}",
+      "latency_ms": 2747,
+      "prompt_tokens": 405,
+      "output_tokens": 43
+    }
+  ]
+}

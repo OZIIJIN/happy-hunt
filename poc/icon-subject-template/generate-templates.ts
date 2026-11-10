@@ -10,10 +10,13 @@
  *     추출 규칙과도 충돌한다 (수영 → 튜브처럼 대표 오브젝트를 정하는 건 지어내는 일이다).
  *   - 그래서 입력은 name + category만 쓴다. evidence / visual_description / 메모는 넣지 않는다.
  *
- * 템플릿:
- *   고유색이 없는 대상(책, 튜브)은 {color} 자리를 하나 둔다 → 변형마다 색만 바꿔 넣는다.
- *   고유색이 있는 대상(해, 딸기, 강아지)은 {color} 자리를 두지 않는다 → 변형이 생기지 않는다.
- *   규칙은 v0.6.3-s4에서 손으로 확인한 것이다.
+ * 역할 분담 (v0.7.0-s1): LLM은 의미 판단, 코드는 형식 보장.
+ *   - Gemma: name_en / default_color(색 변형이 있는 아이템만, 없으면 null) / subject_prefix / subject_core
+ *   - 코드: default_color가 있으면 `prefix {color} core`, 없으면 `prefix core`로 템플릿을 만들고,
+ *     기본색을 채워 icon_subject를 만든다.
+ *   - 색 변형 여부는 템플릿에 {color}가 있는지로 알 수 있으므로 별도 상태 필드를 두지 않는다.
+ *   (v0.7.0에서 Gemma에게 {color} 문법까지 맡겼더니 5개 중 3개가 {color}를 빠뜨렸다 —
+ *    generated-templates/template-v0.7.0/v0.7.0 수정 방향.md 참고.)
  *
  * 출력 item에는 입력 필드를 그대로 두고 icon_subject(기본색을 채운 문장)를 붙인다 —
  * generate-icons.ts 입력으로 바로 넣을 수 있다.
@@ -33,14 +36,12 @@ const OLLAMA_HOST = process.env.OLLAMA_HOST ?? "http://localhost:11434";
 const CONFIG = {
   model: "gemma3:4b-it-q8_0",
   temperature: 0,
-  maxAttempts: 2,
   // POC 전체 버저닝을 따른다: v0.5.x 아이템 추출, v0.6.x 아이콘 생성, v0.7.x icon_subject 템플릿.
   // v0.7.0 = 첫 버전. icon-v0.6.3-s4의 icon_subject 규칙을 시스템 프롬프트로 옮김.
-  promptVersion: "template-v0.7.0",
+  // v0.7.0-s1 = Gemma 책임 축소: {color} 삽입은 코드가, Gemma는 prefix/core + default_color만.
+  //   has_inherent_color 제거, 구체 아이템 few-shot 제거(category 규칙만), 재시도 없음.
+  promptVersion: "template-v0.7.0-s1",
 };
-
-// 프롬프트 예시에는 샘플 5개(딸기 케이크, 책, 강아지, 노을, 수영)의 대상을 쓰지 않는다 —
-// 예시가 정답을 알려주면 템플릿 생성 능력을 볼 수 없다.
 
 // 기본색과 변형 색은 이 목록에서만 고른다 (AGENTS.md: 색은 고정 목록으로 정규화).
 // orange는 과일로 읽혀서(v0.6.3-s2 노을) 넣지 않는다.
@@ -62,50 +63,72 @@ interface InputItem {
   [key: string]: unknown;
 }
 
-interface Template {
+interface SubjectPlan {
   name_en: string;
-  has_inherent_color: boolean;
-  default_color: string;
-  icon_subject_template: string;
+  default_color: string | null;
+  subject_prefix: string;
+  subject_core: string;
 }
 
-const SYSTEM_PROMPT = `You write the drawing subject for a small collectible icon in a "happiness collection" app.
-You get one item (a Korean name and a category). The icon shows the item itself, once, for every memory about it.
+const SYSTEM_PROMPT = `
+You define the visual subject for a small collectible icon in a happiness collection app.
+
+Input:
+- Korean item name
+- category
+
+Your job is to decide what ONE small icon should visually represent the item.
 
 Return:
 - name_en: a short English name for the item.
-- has_inherent_color: true if the thing has a typical natural color everyone agrees on
-  (a banana, grass, a cat, the moon, rice, snow). false if real ones come in any color
-  (an umbrella, a mug, a gift box, a bag, a T-shirt, a pencil).
-- default_color: if has_inherent_color is false, pick one common color for it from this list:
-  ${PALETTE.join(", ")}. If has_inherent_color is true, write "none".
-- icon_subject_template: a short English phrase (at most 16 words) describing the one object to draw.
+- default_color:
+  - choose one color from this list only when the item can have color variants:
+    ${PALETTE.join(", ")}
+  - otherwise return null.
+- subject_prefix: the short phrase that comes before the main subject.
+- subject_core: the main recognizable object and its essential shape.
 
-Rules for icon_subject_template:
-1. Describe ONE representative object, not a scene or a story.
-2. Give the shape clearly: what it is, which part or view (e.g. "a slice of", "seen from the front", "a face with").
-3. Do not describe details like texture, shading, number of small parts, or mood.
-4. If the item is an activity, a place, or something without a clear shape, draw one simple object that stands for it
-   (e.g. yoga -> a rolled yoga mat; a library -> a small stack of books; rain -> a single rain cloud with drops).
-5. If has_inherent_color is false, write the placeholder {color} exactly once, right before the main noun
-   (e.g. "a {color} umbrella, closed, standing upright"). Write no other color words.
-6. If has_inherent_color is true, do not write {color} and do not write any color words.
-7. Never use words that are both a color and a thing: orange, peach, lime, cherry, lemon, rose, chocolate.`;
+Rules:
 
-const TEMPLATE_SCHEMA = {
+1. Represent the item as ONE compact, recognizable icon subject.
+
+2. Keep only shape-defining information needed to recognize the item.
+
+3. subject_prefix and subject_core must not contain color words.
+
+4. Do not describe mood, lighting, texture, scenery, background, or decorative details.
+
+5. FOOD and OBJECT:
+   represent the item itself in its simplest recognizable form.
+
+6. ANIMAL:
+   represent the animal with one simple recognizable form, such as its face or head when appropriate.
+
+7. ACTIVITY:
+   represent the activity with one small object or piece of equipment associated with the activity.
+   The result should be an isolated object, not a person performing the activity or a full location.
+
+8. PLACE:
+   represent the place with one compact representative object or simple landmark symbol.
+
+9. NATURE:
+   represent it as one compact natural symbol.
+
+10. Set default_color only when different colors should be treated as variants of the same collectible item.
+    Otherwise return null.
+
+11. Keep subject_prefix and subject_core short and concrete.
+`;
+
+const PLAN_SCHEMA = {
   type: "object",
   properties: {
     name_en: { type: "string" },
-    has_inherent_color: { type: "boolean" },
-    default_color: { type: "string", enum: [...PALETTE, "none"] },
-    icon_subject_template: { type: "string" },
+    default_color: { type: ["string", "null"], enum: [...PALETTE, null] },
+    subject_prefix: { type: "string" },
+    subject_core: { type: "string" },
   },
-  required: [
-    "name_en",
-    "has_inherent_color",
-    "default_color",
-    "icon_subject_template",
-  ],
+  required: ["name_en", "default_color", "subject_prefix", "subject_core"],
 };
 
 interface OllamaChatResponse {
@@ -122,7 +145,7 @@ async function callOllama(userContent: string): Promise<OllamaChatResponse> {
       model: CONFIG.model,
       stream: false,
       options: { temperature: CONFIG.temperature },
-      format: TEMPLATE_SCHEMA,
+      format: PLAN_SCHEMA,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userContent },
@@ -137,91 +160,63 @@ async function callOllama(userContent: string): Promise<OllamaChatResponse> {
   return res.json() as Promise<OllamaChatResponse>;
 }
 
-/**
- * JSON 스키마로는 못 거는 규칙만 검사한다. 어기면 재시도 사유가 된다.
- * - 고유색 없음 ⇔ {color}가 정확히 한 번 + default_color가 팔레트 색
- * - 고유색 있음 ⇔ {color} 없음 + default_color "none"
- */
-function validate(t: Template): string | null {
-  const placeholders =
-    t.icon_subject_template.split("{color}").length - 1;
-  const words = t.icon_subject_template.split(/\s+/).length;
+// 형식 보장은 코드가 한다: 공백 정리 후 default_color가 있을 때만 {color} 자리를 넣는다.
+function buildTemplate(plan: SubjectPlan): string {
+  const parts = plan.default_color
+    ? [plan.subject_prefix, "{color}", plan.subject_core]
+    : [plan.subject_prefix, plan.subject_core];
 
-  if (t.has_inherent_color) {
-    if (placeholders !== 0) return "고유색 있음인데 {color}가 있다";
-    if (t.default_color !== "none") return "고유색 있음인데 default_color가 none이 아니다";
-  } else {
-    if (placeholders !== 1) return `고유색 없음인데 {color}가 ${placeholders}개다`;
-    if (t.default_color === "none") return "고유색 없음인데 default_color가 none이다";
-  }
-
-  if (words > 16) return `템플릿이 ${words}단어로 길다`;
-
-  return null;
-}
-
-function fillColor(t: Template, color: string): string {
-  return t.icon_subject_template.replace("{color}", color);
+  return parts
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .join(" ")
+    .replace(/\s+/g, " ");
 }
 
 interface TemplateRecord {
   name: string;
   category: string;
-  template: Template | null;
+  plan: SubjectPlan | null;
+  icon_subject_template: string | null;
   icon_subject: string | null;
-  attempts: number;
-  errors: string[];
-  raw_outputs: string[];
+  error: string | null;
+  raw_output: string;
   latency_ms: number;
   prompt_tokens: number;
   output_tokens: number;
 }
 
-async function buildTemplate(item: InputItem): Promise<TemplateRecord> {
+async function planSubject(item: InputItem): Promise<TemplateRecord> {
+  const userContent = `Korean item name: ${item.name}\nCategory: ${item.category}`;
+  const start = Date.now();
+  const res = await callOllama(userContent);
+
   const record: TemplateRecord = {
     name: item.name,
     category: item.category,
-    template: null,
+    plan: null,
+    icon_subject_template: null,
     icon_subject: null,
-    attempts: 0,
-    errors: [],
-    raw_outputs: [],
-    latency_ms: 0,
-    prompt_tokens: 0,
-    output_tokens: 0,
+    error: null,
+    raw_output: res.message.content,
+    latency_ms: Date.now() - start,
+    prompt_tokens: res.prompt_eval_count ?? 0,
+    output_tokens: res.eval_count ?? 0,
   };
 
-  const userContent = `Item name (Korean): ${item.name}\nCategory: ${item.category}`;
-  const start = Date.now();
-
-  while (record.attempts < CONFIG.maxAttempts) {
-    record.attempts += 1;
-
-    const res = await callOllama(userContent);
-    record.prompt_tokens += res.prompt_eval_count ?? 0;
-    record.output_tokens += res.eval_count ?? 0;
-    record.raw_outputs.push(res.message.content);
-
-    let t: Template;
-    try {
-      t = JSON.parse(res.message.content) as Template;
-    } catch {
-      record.errors.push("JSON 파싱 실패");
-      continue;
-    }
-
-    const error = validate(t);
-    if (error) {
-      record.errors.push(error);
-      continue;
-    }
-
-    record.template = t;
-    record.icon_subject = fillColor(t, t.default_color);
-    break;
+  try {
+    record.plan = JSON.parse(res.message.content) as SubjectPlan;
+  } catch {
+    record.error = "JSON 파싱 실패";
+    return record;
   }
 
-  record.latency_ms = Date.now() - start;
+  record.icon_subject_template = buildTemplate(record.plan);
+  record.icon_subject = record.icon_subject_template.replace(
+    "{color}",
+    record.plan.default_color ?? "",
+  );
+
   return record;
 }
 
@@ -241,17 +236,17 @@ async function run() {
 
   const records: TemplateRecord[] = [];
   for (const item of items) {
-    const r = await buildTemplate(item);
+    const r = await planSubject(item);
     records.push(r);
 
-    const t = r.template;
+    const p = r.plan;
     console.log(
-      t
-        ? `${r.name} (${r.category}) → ${t.name_en} | 고유색 ${t.has_inherent_color ? "있음" : `없음, 기본 ${t.default_color}`}\n` +
-            `  template: ${t.icon_subject_template}\n` +
-            `  icon_subject: ${r.icon_subject}` +
-            (r.errors.length ? `\n  재시도 사유: ${r.errors.join(" / ")}` : "")
-        : `${r.name} (${r.category}) → ❌ 실패: ${r.errors.join(" / ")}`,
+      p
+        ? `${r.name} (${r.category}) → ${p.name_en} | default_color ${p.default_color ?? "null"}\n` +
+            `  prefix: "${p.subject_prefix}" / core: "${p.subject_core}"\n` +
+            `  template: ${r.icon_subject_template}\n` +
+            `  icon_subject: ${r.icon_subject}`
+        : `${r.name} (${r.category}) → ❌ ${r.error}`,
     );
   }
 
@@ -260,11 +255,10 @@ async function run() {
     const r = records[i];
     return {
       ...item,
-      ...(r.template ? { name_en: r.template.name_en } : {}),
+      name_en: r.plan?.name_en ?? null,
+      default_color: r.plan?.default_color ?? null,
+      icon_subject_template: r.icon_subject_template,
       icon_subject: r.icon_subject,
-      icon_subject_template: r.template?.icon_subject_template ?? null,
-      has_inherent_color: r.template?.has_inherent_color ?? null,
-      default_color: r.template?.default_color ?? null,
     };
   });
 
@@ -278,14 +272,13 @@ async function run() {
     ) + "\n",
   );
 
-  const ok = records.filter((r) => r.template).length;
-  const retried = records.filter((r) => r.attempts > 1).length;
+  const ok = records.filter((r) => r.plan).length;
   const latencies = records.map((r) => r.latency_ms).sort((a, b) => a - b);
   const sum = (k: "prompt_tokens" | "output_tokens") =>
     records.reduce((s, r) => s + r[k], 0);
 
   console.log(
-    `\n성공 ${ok}/${records.length}, 재시도 ${retried}, ` +
+    `\n성공 ${ok}/${records.length}, ` +
       `latency p50 ${latencies[Math.floor(latencies.length / 2)]}ms / max ${latencies.at(-1)}ms, ` +
       `토큰 prompt ${sum("prompt_tokens")} / output ${sum("output_tokens")}`,
   );
