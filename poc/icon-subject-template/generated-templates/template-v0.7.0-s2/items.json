@@ -1,0 +1,52 @@
+[
+  {
+    "name": "딸기 케이크",
+    "evidence": "딸기가 올라간 케이크를 먹었다",
+    "category": "FOOD",
+    "visual_description": "생크림 케이크 위에 붉은 딸기가 올라가 있다",
+    "uniqueness": "SPECIFIC",
+    "name_en": "Strawberry Cake Slice",
+    "icon_subject_template": "Pink cake with strawberries",
+    "icon_subject": "Pink cake with strawberries"
+  },
+  {
+    "name": "책",
+    "evidence": "좋아하는 책 읽었어",
+    "category": "OBJECT",
+    "visual_description": "펼쳐진 하드커버 책, 종이 페이지가 살짝 넘겨져 있다",
+    "uniqueness": "GENERIC",
+    "name_en": "Book",
+    "icon_subject_template": "Open book pages",
+    "icon_subject": "Open book pages"
+  },
+  {
+    "name": "강아지",
+    "evidence": "강아지랑",
+    "category": "ANIMAL",
+    "visual_description": "귀여운 강아지 얼굴 아이콘. 털이 복슬복슬하고, 밝은 눈을 하고 있다.",
+    "uniqueness": "SPECIFIC",
+    "name_en": "Dog Head",
+    "icon_subject_template": "Happy dog's face",
+    "icon_subject": "Happy dog's face"
+  },
+  {
+    "name": "노을",
+    "evidence": "노을 봤어",
+    "category": "NATURE",
+    "visual_description": "붉게 물든 하늘, 어스름한 빛깔",
+    "uniqueness": "SPECIFIC",
+    "name_en": "Sunset Sky",
+    "icon_subject_template": "Orange and purple clouds",
+    "icon_subject": "Orange and purple clouds"
+  },
+  {
+    "name": "수영",
+    "evidence": "수영을 마치고",
+    "category": "ACTIVITY",
+    "visual_description": "푸른 수영장 물결 위로 팔을 뻗어 헤엄치는 모습",
+    "uniqueness": "GENERIC",
+    "name_en": "Swimming",
+    "icon_subject_template": "Floating surfboard",
+    "icon_subject": "Floating surfboard"
+  }
+]

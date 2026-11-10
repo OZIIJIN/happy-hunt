@@ -1,0 +1,86 @@
+{
+  "config": {
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "promptVersion": "template-v0.7.0-s2"
+  },
+  "system_prompt": "\nYou define the visual subject for a small collectible icon in a happiness collection app.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the item.\n- icon_subject_base: one short English phrase describing the single representative subject to draw.\n\n\nRules:\n\n1. Describe ONE compact and recognizable icon subject.\n\n2. Keep the item's identity and the minimum shape information needed to recognize it.\n\n3. Write a short visual phrase, not a title or label.\n   The phrase should usually contain several words describing the object's form or view.\n\n4. Do not describe mood, lighting, texture, scenery, background, or decorative details.\n\n5. FOOD and OBJECT:\n   represent the item itself in its simplest recognizable form.\n\n6. ANIMAL:\n   represent the animal in one simple recognizable form.\n   Prefer the face or head when that is enough to identify the animal.\n\n7. ACTIVITY:\n   represent the activity with one small representative object or piece of equipment.\n   Do not describe a person performing the activity or a full location.\n\n8. PLACE:\n   represent the place with one compact representative object or simple landmark symbol.\n\n9. NATURE:\n   represent it as one compact recognizable natural symbol.\n\n10. Keep icon_subject_base short, concrete, and visually drawable.\n",
+  "input": "/Users/seoyejin/Documents/happy-hunt/poc/icon-generation-pipeline/items-sample5.json",
+  "records": [
+    {
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "plan": {
+        "name_en": "Strawberry Cake Slice",
+        "icon_subject_base": "Pink cake with strawberries"
+      },
+      "icon_subject_template": "Pink cake with strawberries",
+      "icon_subject": "Pink cake with strawberries",
+      "error": null,
+      "raw_output": "{\n\"name_en\": \"Strawberry Cake Slice\",\n\"icon_subject_base\": \"Pink cake with strawberries\"\n}",
+      "latency_ms": 2139,
+      "prompt_tokens": 320,
+      "output_tokens": 29
+    },
+    {
+      "name": "책",
+      "category": "OBJECT",
+      "plan": {
+        "name_en": "Book",
+        "icon_subject_base": "Open book pages"
+      },
+      "icon_subject_template": "Open book pages",
+      "icon_subject": "Open book pages",
+      "error": null,
+      "raw_output": "{\n\"name_en\": \"Book\",\n\"icon_subject_base\": \"Open book pages\"\n}",
+      "latency_ms": 1849,
+      "prompt_tokens": 317,
+      "output_tokens": 26
+    },
+    {
+      "name": "강아지",
+      "category": "ANIMAL",
+      "plan": {
+        "name_en": "Dog Head",
+        "icon_subject_base": "Happy dog's face"
+      },
+      "icon_subject_template": "Happy dog's face",
+      "icon_subject": "Happy dog's face",
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Dog Head\",\n  \"icon_subject_base\": \"Happy dog's face\"\n}",
+      "latency_ms": 2106,
+      "prompt_tokens": 320,
+      "output_tokens": 31
+    },
+    {
+      "name": "노을",
+      "category": "NATURE",
+      "plan": {
+        "name_en": "Sunset Sky",
+        "icon_subject_base": "Orange and purple clouds"
+      },
+      "icon_subject_template": "Orange and purple clouds",
+      "icon_subject": "Orange and purple clouds",
+      "error": null,
+      "raw_output": "{\n\"name_en\": \"Sunset Sky\",\n\"icon_subject_base\": \"Orange and purple clouds\"\n}",
+      "latency_ms": 2142,
+      "prompt_tokens": 318,
+      "output_tokens": 28
+    },
+    {
+      "name": "수영",
+      "category": "ACTIVITY",
+      "plan": {
+        "name_en": "Swimming",
+        "icon_subject_base": "Floating surfboard"
+      },
+      "icon_subject_template": "Floating surfboard",
+      "icon_subject": "Floating surfboard",
+      "error": null,
+      "raw_output": "{\n\"name_en\": \"Swimming\",\n\"icon_subject_base\": \"Floating surfboard\"\n}",
+      "latency_ms": 1874,
+      "prompt_tokens": 318,
+      "output_tokens": 25
+    }
+  ]
+}

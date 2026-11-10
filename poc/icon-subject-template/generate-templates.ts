@@ -40,7 +40,10 @@ const CONFIG = {
   // v0.7.0 = 첫 버전. icon-v0.6.3-s4의 icon_subject 규칙을 시스템 프롬프트로 옮김.
   // v0.7.0-s1 = Gemma 책임 축소: {color} 삽입은 코드가, Gemma는 prefix/core + default_color만.
   //   has_inherent_color 제거, 구체 아이템 few-shot 제거(category 규칙만), 재시도 없음.
-  promptVersion: "template-v0.7.0-s1",
+  // v0.7.0-s2 = 단계 분리의 Stage 1만: Gemma는 "무엇을 그릴지"(icon_subject_base 한 문장)만 정한다.
+  //   prefix/core 분리와 default_color를 뺀다 (s1에서 2단어 라벨로 압축되고 색 판단도 틀림).
+  //   Stage 2(색 변형 판단)와 Stage 3(코드 조립)은 다음 revision에서 붙인다.
+  promptVersion: "template-v0.7.0-s2",
 };
 
 // 기본색과 변형 색은 이 목록에서만 고른다 (AGENTS.md: 색은 고정 목록으로 정규화).
@@ -65,9 +68,7 @@ interface InputItem {
 
 interface SubjectPlan {
   name_en: string;
-  default_color: string | null;
-  subject_prefix: string;
-  subject_core: string;
+  icon_subject_base: string;
 }
 
 const SYSTEM_PROMPT = `
@@ -77,24 +78,19 @@ Input:
 - Korean item name
 - category
 
-Your job is to decide what ONE small icon should visually represent the item.
-
 Return:
 - name_en: a short English name for the item.
-- default_color:
-  - choose one color from this list only when the item can have color variants:
-    ${PALETTE.join(", ")}
-  - otherwise return null.
-- subject_prefix: the short phrase that comes before the main subject.
-- subject_core: the main recognizable object and its essential shape.
+- icon_subject_base: one short English phrase describing the single representative subject to draw.
+
 
 Rules:
 
-1. Represent the item as ONE compact, recognizable icon subject.
+1. Describe ONE compact and recognizable icon subject.
 
-2. Keep only shape-defining information needed to recognize the item.
+2. Keep the item's identity and the minimum shape information needed to recognize it.
 
-3. subject_prefix and subject_core must not contain color words.
+3. Write a short visual phrase, not a title or label.
+   The phrase should usually contain several words describing the object's form or view.
 
 4. Do not describe mood, lighting, texture, scenery, background, or decorative details.
 
@@ -102,33 +98,29 @@ Rules:
    represent the item itself in its simplest recognizable form.
 
 6. ANIMAL:
-   represent the animal with one simple recognizable form, such as its face or head when appropriate.
+   represent the animal in one simple recognizable form.
+   Prefer the face or head when that is enough to identify the animal.
 
 7. ACTIVITY:
-   represent the activity with one small object or piece of equipment associated with the activity.
-   The result should be an isolated object, not a person performing the activity or a full location.
+   represent the activity with one small representative object or piece of equipment.
+   Do not describe a person performing the activity or a full location.
 
 8. PLACE:
    represent the place with one compact representative object or simple landmark symbol.
 
 9. NATURE:
-   represent it as one compact natural symbol.
+   represent it as one compact recognizable natural symbol.
 
-10. Set default_color only when different colors should be treated as variants of the same collectible item.
-    Otherwise return null.
-
-11. Keep subject_prefix and subject_core short and concrete.
+10. Keep icon_subject_base short, concrete, and visually drawable.
 `;
 
-const PLAN_SCHEMA = {
+const TEMPLATE_SCHEMA = {
   type: "object",
   properties: {
     name_en: { type: "string" },
-    default_color: { type: ["string", "null"], enum: [...PALETTE, null] },
-    subject_prefix: { type: "string" },
-    subject_core: { type: "string" },
+    icon_subject_base: { type: "string" },
   },
-  required: ["name_en", "default_color", "subject_prefix", "subject_core"],
+  required: ["name_en", "icon_subject_base"],
 };
 
 interface OllamaChatResponse {
@@ -145,7 +137,7 @@ async function callOllama(userContent: string): Promise<OllamaChatResponse> {
       model: CONFIG.model,
       stream: false,
       options: { temperature: CONFIG.temperature },
-      format: PLAN_SCHEMA,
+      format: TEMPLATE_SCHEMA,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userContent },
@@ -160,17 +152,9 @@ async function callOllama(userContent: string): Promise<OllamaChatResponse> {
   return res.json() as Promise<OllamaChatResponse>;
 }
 
-// 형식 보장은 코드가 한다: 공백 정리 후 default_color가 있을 때만 {color} 자리를 넣는다.
+// Stage 3(코드 조립) 자리. s2는 Stage 1만 돌리므로 아직 {color}를 넣지 않고 base를 그대로 쓴다.
 function buildTemplate(plan: SubjectPlan): string {
-  const parts = plan.default_color
-    ? [plan.subject_prefix, "{color}", plan.subject_core]
-    : [plan.subject_prefix, plan.subject_core];
-
-  return parts
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .join(" ")
-    .replace(/\s+/g, " ");
+  return plan.icon_subject_base.trim().replace(/\s+/g, " ");
 }
 
 interface TemplateRecord {
@@ -212,10 +196,7 @@ async function planSubject(item: InputItem): Promise<TemplateRecord> {
   }
 
   record.icon_subject_template = buildTemplate(record.plan);
-  record.icon_subject = record.icon_subject_template.replace(
-    "{color}",
-    record.plan.default_color ?? "",
-  );
+  record.icon_subject = record.icon_subject_template;
 
   return record;
 }
@@ -242,10 +223,8 @@ async function run() {
     const p = r.plan;
     console.log(
       p
-        ? `${r.name} (${r.category}) → ${p.name_en} | default_color ${p.default_color ?? "null"}\n` +
-            `  prefix: "${p.subject_prefix}" / core: "${p.subject_core}"\n` +
-            `  template: ${r.icon_subject_template}\n` +
-            `  icon_subject: ${r.icon_subject}`
+        ? `${r.name} (${r.category}) → ${p.name_en}\n` +
+            `  icon_subject_base: ${p.icon_subject_base}`
         : `${r.name} (${r.category}) → ❌ ${r.error}`,
     );
   }
@@ -256,7 +235,6 @@ async function run() {
     return {
       ...item,
       name_en: r.plan?.name_en ?? null,
-      default_color: r.plan?.default_color ?? null,
       icon_subject_template: r.icon_subject_template,
       icon_subject: r.icon_subject,
     };
