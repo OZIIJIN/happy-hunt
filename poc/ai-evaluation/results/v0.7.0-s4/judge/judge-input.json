@@ -1,0 +1,14 @@
+[
+  {
+    "id": "icon-001",
+    "name": "딸기 케이크",
+    "category": "FOOD",
+    "output": "Strawberry Cake"
+  },
+  {
+    "id": "icon-002",
+    "name": "책",
+    "category": "OBJECT",
+    "output": "Book"
+  }
+]
