@@ -178,7 +178,7 @@ poc/ai-evaluation/
   | v0.7.0-s4-ds40 | 40 / v2 | s4를 40개 평가셋으로 재측정 (s5 baseline) | — |
   | v0.7.0-s5 | 40 / v2 | 카테고리별 치환 정책 분리. 이미지 확인에서 짧은 motif가 복합 음식 / 자연 현상에서 무너짐 | FAIL |
   | v0.7.0-s6 | 40 / v3 → v4 | 최소 시각 구조를 담은 icon_subject, 새 baseline. canary 6개 중 4개 좋음, 책은 색(Stage 2), 수영 실패 | baseline |
-  | v0.7.0-s7 | 40 / v4 | **준비 중** — 원래 아이템 명사(name_en의 정체성) 보존 규칙 하나 추가 (baseline s6) | |
+  | v0.7.0-s7 | 40 / v4 | 원래 아이템 명사 보존 규칙 하나 추가. 효과 작음(초코 아이스크림 부분, 군고구마), 부작용 회귀 3개 | FAIL (s6 유지) |
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은

@@ -1,0 +1,308 @@
+{
+  "results": [
+    {
+      "id": "icon-005",
+      "identity_match": {
+        "reason": "A swimmer's reaching arm directly evokes swimming.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The arm is concrete, but its reaching position leaves the swimming stroke unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A detached reaching arm is less direct as an activity pictogram than swimming equipment.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The motif depicts a swimmer performing an action.",
+        "score": 0
+      }
+    },
+    {
+      "id": "icon-006",
+      "identity_match": {
+        "reason": "A pot containing kimchi omits the stew that defines kimchi jjigae.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "The pot and its contents provide a concrete drawable arrangement.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Kimchi in a pot suggests the dish, but a visible stew would represent it more directly.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The pot and its contents form one contained motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-007",
+      "identity_match": {
+        "reason": "The cone preserves ice cream but omits its chocolate flavor.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "A scoop on a cone specifies a clear and recognizable shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The motif immediately suggests ice cream, although chocolate ice cream is not distinguished.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The cone and scoop form one simple food icon.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-009",
+      "identity_match": {
+        "reason": "A pasta bowl preserves the broader dish but omits the defining cream sauce.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The bowl specifies the serving form, although the pasta shape remains unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A pasta bowl suggests pasta but does not directly identify cream pasta.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "Pasta served in a bowl forms one contained motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": {
+        "reason": "A small green shoot directly preserves the meaning of a sprout.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The small curved shoot provides a clear growth form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The shoot immediately evokes a sprout.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One shoot is a simple standalone motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": {
+        "reason": "A pointed ice shard is related to an icicle but does not establish its hanging growth form.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The sharp pointed shard has a concrete drawable shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The shard suggests ice, but a hanging tapered icicle would represent the item more directly.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One ice shard is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-017",
+      "identity_match": {
+        "reason": "Roasted sweet potato names the original food directly.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A sweet potato has a recognizable oblong form even without additional serving details.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The food itself is a direct representative of roasted sweet potato.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One roasted sweet potato is a simple food motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-020",
+      "identity_match": {
+        "reason": "A falling snowflake preserves snow but cannot distinguish the season's first snowfall.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "A snowflake has a clear canonical crystalline shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A falling snowflake directly represents the core phenomenon of first snow.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One falling snowflake remains a single simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": {
+        "reason": "A falling star with a streak directly preserves the shooting-star concept.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The streak supplies the spatial form needed to draw a shooting star.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The star streak immediately evokes a shooting star.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The star and its trail form one simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": {
+        "reason": "An external spiral galaxy is related to the Milky Way but changes the visible celestial phenomenon into a different view.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "A spiral galaxy has a clear central mass and spiral structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The spiral suggests a galaxy, but a luminous band would represent the Milky Way more directly.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One spiral galaxy can be rendered as a single simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-024",
+      "identity_match": {
+        "reason": "A figure in a downward-facing yoga pose directly evokes yoga.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The phrase suggests a recognizable pose but leaves the exact limb arrangement partly unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A posing figure connects to yoga, although an equipment motif better follows the activity category expectation.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The motif depicts a person performing an activity.",
+        "score": 0
+      }
+    },
+    {
+      "id": "icon-025",
+      "identity_match": {
+        "reason": "A bicycle wheel is equipment directly tied to cycling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A bicycle wheel has an obvious circular rim and spoke structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The wheel suggests cycling, but a whole bicycle is a more direct representative.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One bicycle wheel is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-028",
+      "identity_match": {
+        "reason": "A pencil and paper are tools directly associated with drawing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "Both objects have concrete familiar shapes that can be drawn clearly.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The tools suggest drawing, although they can also suggest writing.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The pencil and paper are two separate objects.",
+        "score": 1
+      }
+    },
+    {
+      "id": "icon-034",
+      "identity_match": {
+        "reason": "A cinema screen is a defining object directly associated with a movie theater.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The screen has a clear canonical rectangular form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A cinema screen directly brings a movie theater to mind.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One cinema screen is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-038",
+      "identity_match": {
+        "reason": "A shoe silhouette preserves the broader footwear concept but omits the sneaker subtype.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "A shoe has a familiar drawable outline.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The silhouette suggests footwear, but a sneaker-specific form would represent the item more directly.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One shoe silhouette is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-040",
+      "identity_match": {
+        "reason": "An apple silhouette depicts the original fruit directly.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An apple has an obvious canonical outline.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The silhouette immediately evokes an apple.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One apple silhouette is a simple food motif.",
+        "score": 3
+      }
+    }
+  ]
+}
