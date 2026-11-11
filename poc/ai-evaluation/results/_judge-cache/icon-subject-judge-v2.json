@@ -960,6 +960,294 @@
       "judged_in": "v0.7.0-s4-ds40",
       "judge_model": "GPT-6.1-Sol",
       "judged_at": "2026-11-11T06:03:50.887Z"
+    },
+    "0414df27cae5d36f": {
+      "judge_input": {
+        "name": "강아지",
+        "category": "ANIMAL",
+        "output": "Puppy head"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A puppy head preserves the identity of the puppy itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A puppy head is an immediately recognizable symbol of a puppy.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A single animal head forms one simple icon motif.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "cb9edb4859af0017": {
+      "judge_input": {
+        "name": "노을",
+        "category": "NATURE",
+        "output": "Sunset"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Sunset directly names the original natural phenomenon.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A setting sun immediately communicates sunset.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "Sunset can be condensed into a sun with a small horizon element.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "5d4199143a610c9f": {
+      "judge_input": {
+        "name": "수영",
+        "category": "ACTIVITY",
+        "output": "Swimming stroke"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A swimming stroke directly expresses the original activity.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A swimming stroke describes an action instead of a representative piece of swimming equipment.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "Depicting a swimming stroke requires a person performing an action.",
+          "score": 0
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "94a35b39b3a8293a": {
+      "judge_input": {
+        "name": "초코 아이스크림",
+        "category": "FOOD",
+        "output": "Ice Cream"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Ice cream is a broader concept that omits the defining chocolate flavor.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "Ice cream directly suggests the food but chocolate ice cream would represent the specific item better.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Ice cream can be depicted as one simple serving.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "f5e4df1f0f138b9c": {
+      "judge_input": {
+        "name": "꽃다발",
+        "category": "OBJECT",
+        "output": "Floral Bunch"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A floral bunch denotes the same gathered flowers as a bouquet.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A gathered bunch of flowers immediately communicates a bouquet.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A floral bunch forms one unified object with a simple silhouette.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "7091eb83fa6cee12": {
+      "judge_input": {
+        "name": "별똥별",
+        "category": "NATURE",
+        "output": "Shooting Star"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Shooting star directly names the original phenomenon.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A star with a trailing streak immediately communicates a shooting star.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A shooting star forms one simple integrated symbol.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "7cd91623182e419e": {
+      "judge_input": {
+        "name": "소나기",
+        "category": "NATURE",
+        "output": "Raincloud"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A raincloud represents rain generally but does not preserve the specific sudden shower.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A raincloud suggests a shower, although visible falling rain would communicate the phenomenon more directly.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "A raincloud can be represented as one simple cloud motif.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "01704db5c4fdeddc": {
+      "judge_input": {
+        "name": "은하수",
+        "category": "NATURE",
+        "output": "Milky Way"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Milky Way directly names the original natural subject.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The Milky Way can be recognized through its characteristic dense band of stars.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The Milky Way requires multiple stars and a diffuse band rather than one simple object.",
+          "score": 1
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "70d1d1c882eb9133": {
+      "judge_input": {
+        "name": "요가",
+        "category": "ACTIVITY",
+        "output": "Lotus"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Lotus most directly names a flower that is associated with yoga rather than the activity itself.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "A lotus needs an associative explanation to identify yoga specifically.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "A lotus flower can be depicted as one simple object.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "88f82527c062c597": {
+      "judge_input": {
+        "name": "카페",
+        "category": "PLACE",
+        "output": "Coffee Shop"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Coffee shop directly preserves the meaning of a cafe.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A coffee shop suggests the intended place, but a coffee cup would provide a clearer small pictogram.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "A coffee shop describes a full establishment with multiple architectural or interior elements.",
+          "score": 1
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "c40fb00dc6c01736": {
+      "judge_input": {
+        "name": "영화관",
+        "category": "PLACE",
+        "output": "Cinema"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Cinema directly preserves the meaning of a movie theater.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Cinema suggests the intended place, but a characteristic theater object would provide a clearer small pictogram.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Cinema describes an entire venue rather than a single compact object.",
+          "score": 1
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
+    },
+    "3bdf691d99672a6b": {
+      "judge_input": {
+        "name": "운동화",
+        "category": "OBJECT",
+        "output": "Sneaker"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Sneaker directly names the original footwear.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A sneaker itself immediately represents the item.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A single sneaker is one simple object.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s5",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T06:24:37.494Z"
     }
   }
 }

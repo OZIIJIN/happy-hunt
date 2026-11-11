@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "id": "icon-003",
+      "identity_match": { "reason": "A puppy head preserves the identity of the puppy itself.", "score": 3 },
+      "representative_motif": { "reason": "A puppy head is an immediately recognizable symbol of a puppy.", "score": 3 },
+      "compact_motif": { "reason": "A single animal head forms one simple icon motif.", "score": 3 }
+    },
+    {
+      "id": "icon-004",
+      "identity_match": { "reason": "Sunset directly names the original natural phenomenon.", "score": 3 },
+      "representative_motif": { "reason": "A setting sun immediately communicates sunset.", "score": 3 },
+      "compact_motif": { "reason": "Sunset can be condensed into a sun with a small horizon element.", "score": 2 }
+    },
+    {
+      "id": "icon-005",
+      "identity_match": { "reason": "A swimming stroke directly expresses the original activity.", "score": 3 },
+      "representative_motif": { "reason": "A swimming stroke describes an action instead of a representative piece of swimming equipment.", "score": 1 },
+      "compact_motif": { "reason": "Depicting a swimming stroke requires a person performing an action.", "score": 0 }
+    },
+    {
+      "id": "icon-007",
+      "identity_match": { "reason": "Ice cream is a broader concept that omits the defining chocolate flavor.", "score": 2 },
+      "representative_motif": { "reason": "Ice cream directly suggests the food but chocolate ice cream would represent the specific item better.", "score": 2 },
+      "compact_motif": { "reason": "Ice cream can be depicted as one simple serving.", "score": 3 }
+    },
+    {
+      "id": "icon-011",
+      "identity_match": { "reason": "A floral bunch denotes the same gathered flowers as a bouquet.", "score": 3 },
+      "representative_motif": { "reason": "A gathered bunch of flowers immediately communicates a bouquet.", "score": 3 },
+      "compact_motif": { "reason": "A floral bunch forms one unified object with a simple silhouette.", "score": 3 }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": { "reason": "Shooting star directly names the original phenomenon.", "score": 3 },
+      "representative_motif": { "reason": "A star with a trailing streak immediately communicates a shooting star.", "score": 3 },
+      "compact_motif": { "reason": "A shooting star forms one simple integrated symbol.", "score": 3 }
+    },
+    {
+      "id": "icon-022",
+      "identity_match": { "reason": "A raincloud represents rain generally but does not preserve the specific sudden shower.", "score": 2 },
+      "representative_motif": { "reason": "A raincloud suggests a shower, although visible falling rain would communicate the phenomenon more directly.", "score": 2 },
+      "compact_motif": { "reason": "A raincloud can be represented as one simple cloud motif.", "score": 3 }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": { "reason": "Milky Way directly names the original natural subject.", "score": 3 },
+      "representative_motif": { "reason": "The Milky Way can be recognized through its characteristic dense band of stars.", "score": 3 },
+      "compact_motif": { "reason": "The Milky Way requires multiple stars and a diffuse band rather than one simple object.", "score": 1 }
+    },
+    {
+      "id": "icon-024",
+      "identity_match": { "reason": "Lotus most directly names a flower that is associated with yoga rather than the activity itself.", "score": 1 },
+      "representative_motif": { "reason": "A lotus needs an associative explanation to identify yoga specifically.", "score": 1 },
+      "compact_motif": { "reason": "A lotus flower can be depicted as one simple object.", "score": 3 }
+    },
+    {
+      "id": "icon-030",
+      "identity_match": { "reason": "Coffee shop directly preserves the meaning of a cafe.", "score": 3 },
+      "representative_motif": { "reason": "A coffee shop suggests the intended place, but a coffee cup would provide a clearer small pictogram.", "score": 2 },
+      "compact_motif": { "reason": "A coffee shop describes a full establishment with multiple architectural or interior elements.", "score": 1 }
+    },
+    {
+      "id": "icon-034",
+      "identity_match": { "reason": "Cinema directly preserves the meaning of a movie theater.", "score": 3 },
+      "representative_motif": { "reason": "Cinema suggests the intended place, but a characteristic theater object would provide a clearer small pictogram.", "score": 2 },
+      "compact_motif": { "reason": "Cinema describes an entire venue rather than a single compact object.", "score": 1 }
+    },
+    {
+      "id": "icon-038",
+      "identity_match": { "reason": "Sneaker directly names the original footwear.", "score": 3 },
+      "representative_motif": { "reason": "A sneaker itself immediately represents the item.", "score": 3 },
+      "compact_motif": { "reason": "A single sneaker is one simple object.", "score": 3 }
+    }
+  ]
+}

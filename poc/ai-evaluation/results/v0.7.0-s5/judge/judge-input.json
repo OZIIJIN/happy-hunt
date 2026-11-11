@@ -1,0 +1,74 @@
+[
+  {
+    "id": "icon-003",
+    "name": "강아지",
+    "category": "ANIMAL",
+    "output": "Puppy head"
+  },
+  {
+    "id": "icon-004",
+    "name": "노을",
+    "category": "NATURE",
+    "output": "Sunset"
+  },
+  {
+    "id": "icon-005",
+    "name": "수영",
+    "category": "ACTIVITY",
+    "output": "Swimming stroke"
+  },
+  {
+    "id": "icon-007",
+    "name": "초코 아이스크림",
+    "category": "FOOD",
+    "output": "Ice Cream"
+  },
+  {
+    "id": "icon-011",
+    "name": "꽃다발",
+    "category": "OBJECT",
+    "output": "Floral Bunch"
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Shooting Star"
+  },
+  {
+    "id": "icon-022",
+    "name": "소나기",
+    "category": "NATURE",
+    "output": "Raincloud"
+  },
+  {
+    "id": "icon-023",
+    "name": "은하수",
+    "category": "NATURE",
+    "output": "Milky Way"
+  },
+  {
+    "id": "icon-024",
+    "name": "요가",
+    "category": "ACTIVITY",
+    "output": "Lotus"
+  },
+  {
+    "id": "icon-030",
+    "name": "카페",
+    "category": "PLACE",
+    "output": "Coffee Shop"
+  },
+  {
+    "id": "icon-034",
+    "name": "영화관",
+    "category": "PLACE",
+    "output": "Cinema"
+  },
+  {
+    "id": "icon-038",
+    "name": "운동화",
+    "category": "OBJECT",
+    "output": "Sneaker"
+  }
+]

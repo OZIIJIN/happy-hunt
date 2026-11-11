@@ -54,6 +54,7 @@ function fmtDelta(b: Metric, a: Metric): string {
         : a.unit === "score"
           ? `${sign}${abs.toFixed(2)}`
           : `${sign}${Math.round(abs)}`;
+  if (!/[1-9]/.test(text)) return "—"; // 표시 자릿수로 반올림하면 0인 변화 (예: −0.0s)
   const better = a.higherIsBetter ? d > 0 : d < 0;
   return a.gate ? `${text} ${better ? "✅" : "⚠️"}` : text;
 }
