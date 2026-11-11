@@ -20,6 +20,8 @@ export interface ReportInput {
   suite: Suite;
   candidate: ReportSide;
   baseline: ReportSide | null;
+  /** false면 baseline이 judge를 받지 않아 judge 비교를 생략했다 */
+  baselineJudged: boolean;
   comparison: ComparisonResult | null;
   judgeModels: string[];
 }
@@ -103,7 +105,7 @@ function judgeReasons(cmp: ItemComparison, suite: Suite): string[] {
 }
 
 export function buildReport(input: ReportInput): string {
-  const { suite, candidate, baseline, comparison } = input;
+  const { suite, candidate, baseline, baselineJudged, comparison } = input;
   const cfg = candidate.raw.config;
   const total = candidate.items.length;
   const out: string[] = [];
@@ -128,7 +130,20 @@ export function buildReport(input: ReportInput): string {
     } else {
       out.push(`지표가 baseline 이상이고 회귀 아이템이 기준(${cfg.max_regressed ?? 0}개) 이하.`);
     }
-    out.push("", `Improved ${counts.improved} / Same ${counts.same} / Regressed ${counts.regressed}`, "");
+    out.push(
+      "",
+      `Improved ${counts.improved} / Same ${counts.same} / Regressed ${counts.regressed}` +
+        (baselineJudged ? "" : ` / Changed(판단 불가) ${counts.changed}`),
+      "",
+    );
+    if (!baselineJudged) {
+      out.push(
+        `> ⚠️ baseline ${baseline.raw.config.version}은 judge(${suite.judge?.version})를 받지 않았다. ` +
+          "judge 지표와 아이템별 judge 비교는 생략하고 validator / 출력만 비교했다. " +
+          "출력이 바뀌었지만 validator 변화가 없는 아이템은 좋아졌는지 판단할 수 없어 Changed로 둔다.",
+        "",
+      );
+    }
 
     const vars = changedVariables(baseline.raw, candidate.raw);
     out.push("## 바뀐 변수", "");
@@ -148,11 +163,11 @@ export function buildReport(input: ReportInput): string {
             `${outputLabel(r.candidate, suite)} | ${cell(r.details.join(", "))} |`,
         );
       }
-      out.push("", "judge 근거:", "");
-      for (const r of regressed) {
+      const reasonLines = regressed.flatMap((r) => {
         const reasons = judgeReasons(r, suite);
-        if (reasons.length) out.push(`- ${r.id} ${itemLabel(r.candidate, suite)}`, ...reasons);
-      }
+        return reasons.length ? [`- ${r.id} ${itemLabel(r.candidate, suite)}`, ...reasons] : [];
+      });
+      if (reasonLines.length) out.push("", "judge 근거:", "", ...reasonLines);
     }
     out.push("");
 
@@ -178,6 +193,21 @@ export function buildReport(input: ReportInput): string {
       }
     }
     out.push("");
+
+    if (!baselineJudged) {
+      const changed = comparison.items.filter((i) => i.change === "changed");
+      out.push(`## Changed — 판단 불가 (${changed.length} / ${total})`, "");
+      if (changed.length === 0) out.push("없음.");
+      else {
+        out.push("| id | 아이템 | baseline 출력 | candidate 출력 |", "|---|---|---|---|");
+        for (const r of changed) {
+          out.push(
+            `| ${r.id} | ${itemLabel(r.candidate, suite)} | ${outputLabel(r.baseline, suite)} | ${outputLabel(r.candidate, suite)} |`,
+          );
+        }
+      }
+      out.push("");
+    }
 
     if (comparison.onlyInBaseline.length || comparison.onlyInCandidate.length) {
       out.push("## 평가셋 불일치", "");

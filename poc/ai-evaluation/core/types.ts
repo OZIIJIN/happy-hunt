@@ -135,7 +135,8 @@ export interface Metric {
   gate: boolean;
 }
 
-export type ItemChange = "improved" | "same" | "regressed";
+/** changed = 출력은 바뀌었지만 judge 점수가 한쪽에 없어 좋아졌는지 판단할 수 없음 (baseline judge 없음) */
+export type ItemChange = "improved" | "same" | "regressed" | "changed";
 
 export interface ItemComparison {
   id: string;

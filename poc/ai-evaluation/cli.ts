@@ -140,7 +140,7 @@ function ensureJudged(
 
 function evaluateSide(raw: RawResultsFile, suite: Suite, cache: JudgeCacheFile | null): ReportSide & { missing: string[] } {
   const { items, missingJudge } = evaluateResults(raw, suite, cache);
-  return { raw, items, metrics: computeMetrics(items, raw, suite), missing: missingJudge };
+  return { raw, items, metrics: computeMetrics(items, raw, suite, cache !== null), missing: missingJudge };
 }
 
 function stepReport(config: ExperimentConfig, suite: Suite, args: Args): void {
@@ -152,14 +152,17 @@ function stepReport(config: ExperimentConfig, suite: Suite, args: Args): void {
 
   const baselineVersion = args.noBaseline ? null : config.baseline;
   let baseline: ReturnType<typeof evaluateSide> | null = null;
+  let baselineJudged = true;
   if (baselineVersion) {
     const baseRaw = loadRawResults(baselineVersion);
     baseline = evaluateSide(baseRaw, suite, cache);
     if (baseline.missing.length > 0) {
-      throw new Error(
-        `baseline ${baselineVersion}에 현재 judge(${suite.judge?.version})로 받은 점수가 없는 아이템이 있다: ` +
-          `${baseline.missing.join(", ")}. 먼저 baseline을 judge한다: ` +
-          `npm run ai-eval -- --config ${config.experiment}-${baselineVersion} --no-baseline --skip-run`,
+      // baseline이 현재 judge로 점수를 받지 않았으면(일부라도) judge 비교를 통째로 빼고
+      // validator와 출력만 비교한다. 출력이 바뀐 아이템은 판단 불가(changed)로 남는다.
+      baselineJudged = false;
+      baseline = evaluateSide(baseRaw, suite, null);
+      console.log(
+        `[compare]   ⚠️ baseline ${baselineVersion}에 ${suite.judge?.version} 점수 없음 → judge 비교 생략, validator / 출력만 비교`,
       );
     }
   }
@@ -179,6 +182,7 @@ function stepReport(config: ExperimentConfig, suite: Suite, args: Args): void {
   writeJson(join(resultDir(config.version), "evaluation.json"), {
     config,
     baseline: baselineVersion,
+    baseline_judged: baseline ? baselineJudged : null,
     judge: suite.judge
       ? {
           version: suite.judge.version,
@@ -199,12 +203,15 @@ function stepReport(config: ExperimentConfig, suite: Suite, args: Args): void {
   });
 
   const reportPath = join(resultDir(config.version), "report.md");
-  writeText(reportPath, buildReport({ suite, candidate, baseline, comparison, judgeModels }));
+  writeText(reportPath, buildReport({ suite, candidate, baseline, baselineJudged, comparison, judgeModels }));
 
   if (comparison && baseline) {
     const { counts } = comparison;
     console.log(`[compare]   baseline ${baselineVersion} ↔ ${config.version}`);
-    console.log(`            Improved ${counts.improved} / Same ${counts.same} / Regressed ${counts.regressed}`);
+    console.log(
+      `            Improved ${counts.improved} / Same ${counts.same} / Regressed ${counts.regressed}` +
+        (baselineJudged ? "" : ` / Changed(판단 불가) ${counts.changed}`),
+    );
     console.log(`[result]    ${comparison.verdict}`);
   } else {
     console.log(`[result]    BASELINE (비교 없음)`);

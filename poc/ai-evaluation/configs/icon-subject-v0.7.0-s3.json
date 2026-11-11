@@ -1,0 +1,9 @@
+{
+  "experiment": "icon-subject",
+  "version": "v0.7.0-s3",
+  "baseline": "v0.7.0-s2",
+  "model": "gemma3:4b-it-q8_0",
+  "temperature": 0,
+  "prompt": "prompts/icon-subject/v0.7.0-s3.txt",
+  "dataset": "datasets/icon-subject-5.json"
+}

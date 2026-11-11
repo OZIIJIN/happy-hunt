@@ -90,6 +90,7 @@ POC 디렉터리에 items.json / records.json을 따로 복사하지 않는다 �
   - WARNING: 지표는 같거나 좋지만 regressed 아이템이 `max_regressed` 초과
   - PASS: 그 외
 - 아이템별: 출력이 같으면 same. judge 점수 하락 또는 validator pass→fail이 하나라도 있으면 regressed.
+  baseline이 judge를 받지 않아 판단할 수 없으면 changed (아래 "현재 상태" 참고).
 
 ## 구조
 
@@ -140,8 +141,10 @@ poc/ai-evaluation/
   item-extraction suite는 아직 없다.
 - `v0.7.0-s2`: Runner로 재실행 완료 (기존 s2 결과와 5개 모두 동일). rule violation 2/5
   (icon-001 `Pink`, icon-004 `purple`). **judge는 받지 않았다** — 개발자가 judge는 s3부터 받기로 했다.
-- `v0.7.0-s3` 준비 중: Stage 1 역할을 "짧은 시각 묘사 생성"에서 "대표 icon motif 하나 선택"으로
-  재정의하는 실험. 시스템 프롬프트 전문은 아직 받지 않았다.
-- 미결정: baseline에 judge 점수가 없을 때의 비교 방식. 지금 코드는 baseline judge가 없으면 report를
-  거부한다. 후보 — (a) s3를 `--no-baseline`으로 실행, (b) judge 없이 validator / 출력만 비교하도록
-  도구 수정(추천), (c) s2 출력도 s3 judge 요청에 섞어 한 번에 받기.
+- `v0.7.0-s3` 준비 완료, **아직 실행 안 함**: Stage 1 역할을 "짧은 시각 묘사 생성"에서 "대표 icon
+  motif 하나 선택"으로 재정의하는 실험. 프롬프트 `prompts/icon-subject/v0.7.0-s3.txt`, config
+  `configs/icon-subject-v0.7.0-s3.json` (baseline s2).
+- baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
+  비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은
+  좋아졌는지 판단할 수 없으므로 same으로 숨기지 않고 `changed`(판단 불가)로 따로 보여준다.
+  baseline 일부만 judge가 있어도 judge 비교를 통째로 생략한다.

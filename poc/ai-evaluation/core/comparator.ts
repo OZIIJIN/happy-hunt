@@ -4,7 +4,9 @@
  * 아이템별:
  *   - 출력이 같으면 항상 same
  *   - judge 점수가 하나라도 떨어지거나 validator가 pass → fail이면 regressed
- *   - 떨어진 것 없이 하나라도 오르면 improved, 그 외 same
+ *   - 떨어진 것 없이 하나라도 오르면 improved
+ *   - 출력은 바뀌었는데 judge 점수가 한쪽에 없어 판단할 수 없으면 changed (baseline judge 없음)
+ *   - 그 외 same
  * 전체:
  *   - gate 지표 중 하나라도 baseline보다 나쁘면 FAIL
  *   - 지표는 같거나 좋은데 regressed가 max_regressed를 넘으면 WARNING
@@ -12,7 +14,7 @@
  * 채택은 자동으로 하지 않는다 — 판단 자료만 만든다.
  */
 
-import type { ItemComparison, ItemEvaluation, Metric, Suite, Verdict } from "./types.ts";
+import type { ItemChange, ItemComparison, ItemEvaluation, Metric, Suite, Verdict } from "./types.ts";
 
 function compareItem(base: ItemEvaluation, cand: ItemEvaluation, suite: Suite): ItemComparison {
   const details: string[] = [];
@@ -22,6 +24,7 @@ function compareItem(base: ItemEvaluation, cand: ItemEvaluation, suite: Suite): 
 
   let down = 0;
   let up = 0;
+  const judgeComparable = !suite.judge || (base.judge !== null && cand.judge !== null);
   for (const c of suite.judge?.criteria ?? []) {
     const b = base.judge?.[c.key]?.score;
     const a = cand.judge?.[c.key]?.score;
@@ -39,7 +42,7 @@ function compareItem(base: ItemEvaluation, cand: ItemEvaluation, suite: Suite): 
     else up++;
   }
 
-  const change = down > 0 ? "regressed" : up > 0 ? "improved" : "same";
+  const change = down > 0 ? "regressed" : up > 0 ? "improved" : judgeComparable ? "same" : "changed";
   return { id: cand.id, change, baseline: base, candidate: cand, details };
 }
 
@@ -48,7 +51,7 @@ export interface ComparisonResult {
   /** dataset이 달라 한쪽에만 있는 id */
   onlyInBaseline: string[];
   onlyInCandidate: string[];
-  counts: { improved: number; same: number; regressed: number };
+  counts: Record<ItemChange, number>;
   worseGateMetrics: string[];
   verdict: Verdict;
 }
@@ -68,7 +71,7 @@ export function compare(
     .filter((c) => baseById.has(c.id))
     .map((c) => compareItem(baseById.get(c.id)!, c, suite));
 
-  const counts = { improved: 0, same: 0, regressed: 0 };
+  const counts: Record<ItemChange, number> = { improved: 0, same: 0, regressed: 0, changed: 0 };
   for (const i of items) counts[i.change]++;
 
   const baseMetric = new Map(baseMetrics.map((m) => [m.key, m]));

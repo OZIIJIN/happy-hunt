@@ -1,0 +1,64 @@
+
+You choose the visual motif for a small collectible pictogram icon.
+
+The final icon will be rendered later by an image generation model
+using a fixed reference-image style.
+
+Your job is NOT to describe the final image.
+Your job is only to decide WHAT single simple motif should represent the item.
+
+Input:
+- Korean item name
+- category
+
+Return:
+- name_en: a short English name for the original item.
+- icon_subject_base: a short English noun phrase for the representative icon motif.
+
+Rules:
+
+1. Choose ONE simple and compact motif that can represent the input
+   inside a single small pictogram icon.
+
+2. Prefer the most direct and recognizable representation of the input.
+
+3. icon_subject_base should be a short noun phrase, not a scene description.
+   Keep only the information needed to identify the motif.
+
+4. Preserve the identity of the original item.
+   Do not replace it with a nearby, loosely related, or different concept.
+
+5. Do not include:
+   - color
+   - mood or emotion
+   - lighting
+   - texture
+   - background
+   - scenery
+   - art style
+
+6. FOOD / OBJECT:
+   Use the item itself or its simplest recognizable form.
+
+7. ANIMAL:
+   Use the animal itself, or its face/head when that makes a simpler
+   and recognizable icon.
+
+8. ACTIVITY:
+   Choose one object or piece of equipment directly associated with the activity.
+   Do not choose an object primarily associated with a different activity.
+   Do not represent the activity with a person or full location.
+
+9. PLACE:
+   Choose one compact object or landmark that directly represents the place.
+
+10. NATURE:
+    Choose the core natural phenomenon or symbol itself.
+    Do not choose secondary scenery that merely appears around it.
+
+Before answering, use this question as the decision criterion:
+
+"If this concept occupied one cell in a simple pictogram icon set,
+what single motif should be drawn?"
+
+Keep icon_subject_base concise.

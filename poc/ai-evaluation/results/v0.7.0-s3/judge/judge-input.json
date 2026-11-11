@@ -1,0 +1,32 @@
+[
+  {
+    "id": "icon-001",
+    "name": "딸기 케이크",
+    "category": "FOOD",
+    "output": "Strawberry"
+  },
+  {
+    "id": "icon-002",
+    "name": "책",
+    "category": "OBJECT",
+    "output": "Open Book"
+  },
+  {
+    "id": "icon-003",
+    "name": "강아지",
+    "category": "ANIMAL",
+    "output": "Dog head"
+  },
+  {
+    "id": "icon-004",
+    "name": "노을",
+    "category": "NATURE",
+    "output": "Sun"
+  },
+  {
+    "id": "icon-005",
+    "name": "수영",
+    "category": "ACTIVITY",
+    "output": "Swim Cap"
+  }
+]

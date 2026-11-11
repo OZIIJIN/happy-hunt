@@ -71,7 +71,13 @@ export function evaluateResults(
 
 const pct = (n: number, total: number) => (total === 0 ? 0 : (n / total) * 100);
 
-export function computeMetrics(items: ItemEvaluation[], raw: RawResultsFile, suite: Suite): Metric[] {
+/** withJudge=false면 judge 지표를 뺀다 — judge를 받지 않은 baseline은 judge 지표가 없는 것으로 본다. */
+export function computeMetrics(
+  items: ItemEvaluation[],
+  raw: RawResultsFile,
+  suite: Suite,
+  withJudge = true,
+): Metric[] {
   const total = items.length;
   const metrics: Metric[] = [
     {
@@ -84,7 +90,7 @@ export function computeMetrics(items: ItemEvaluation[], raw: RawResultsFile, sui
     },
   ];
 
-  if (suite.judge) {
+  if (suite.judge && withJudge) {
     const judge = suite.judge;
     for (const c of judge.criteria) {
       const scored = items.filter((i) => i.judge?.[c.key]);

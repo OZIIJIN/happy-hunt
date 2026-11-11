@@ -1,0 +1,100 @@
+{
+  "config": {
+    "experiment": "icon-subject",
+    "version": "v0.7.0-s3",
+    "baseline": "v0.7.0-s2",
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "prompt": "prompts/icon-subject/v0.7.0-s3.txt",
+    "dataset": "datasets/icon-subject-5.json"
+  },
+  "system_prompt": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by an image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image.\nYour job is only to decide WHAT single simple motif should represent the item.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base: a short English noun phrase for the representative icon motif.\n\nRules:\n\n1. Choose ONE simple and compact motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Prefer the most direct and recognizable representation of the input.\n\n3. icon_subject_base should be a short noun phrase, not a scene description.\n   Keep only the information needed to identify the motif.\n\n4. Preserve the identity of the original item.\n   Do not replace it with a nearby, loosely related, or different concept.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - scenery\n   - art style\n\n6. FOOD / OBJECT:\n   Use the item itself or its simplest recognizable form.\n\n7. ANIMAL:\n   Use the animal itself, or its face/head when that makes a simpler\n   and recognizable icon.\n\n8. ACTIVITY:\n   Choose one object or piece of equipment directly associated with the activity.\n   Do not choose an object primarily associated with a different activity.\n   Do not represent the activity with a person or full location.\n\n9. PLACE:\n   Choose one compact object or landmark that directly represents the place.\n\n10. NATURE:\n    Choose the core natural phenomenon or symbol itself.\n    Do not choose secondary scenery that merely appears around it.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn?\"\n\nKeep icon_subject_base concise.\n",
+  "started_at": "2026-11-11T03:31:38.903Z",
+  "results": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD"
+      },
+      "output": {
+        "name_en": "Strawberry Cake",
+        "icon_subject_base": "Strawberry"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Strawberry Cake\",\n  \"icon_subject_base\": \"Strawberry\"\n}",
+      "latency_ms": 8724,
+      "prompt_tokens": 465,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT"
+      },
+      "output": {
+        "name_en": "Book",
+        "icon_subject_base": "Open Book"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Book\",\n  \"icon_subject_base\": \"Open Book\"\n}",
+      "latency_ms": 2272,
+      "prompt_tokens": 462,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog head"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Dog\",\n  \"icon_subject_base\": \"Dog head\"\n}",
+      "latency_ms": 2237,
+      "prompt_tokens": 465,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE"
+      },
+      "output": {
+        "name_en": "Sunset",
+        "icon_subject_base": "Sun"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sunset\",\n  \"icon_subject_base\": \"Sun\"\n}",
+      "latency_ms": 2190,
+      "prompt_tokens": 463,
+      "output_tokens": 26
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "icon_subject_base": "Swim Cap"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Swimming\",\n  \"icon_subject_base\": \"Swim Cap\"\n}",
+      "latency_ms": 2225,
+      "prompt_tokens": 463,
+      "output_tokens": 27
+    }
+  ]
+}
