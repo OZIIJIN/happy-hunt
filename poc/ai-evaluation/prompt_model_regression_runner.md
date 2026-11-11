@@ -789,13 +789,18 @@ suite 하나로 묶는다 — 실험을 추가할 때 파일 하나만 늘어나
 ```
 poc/ai-evaluation/
 ├── core/                          ← 실험 종류를 모름
+│   ├── types.ts                   Suite 인터페이스, config / 결과 타입
+│   ├── io.ts                      경로, config / dataset / raw 결과 읽기
 │   ├── runner.ts                  config → dataset → suite.run() → raw-results.json
 │   ├── validate.ts                suite.validators → validation.json
+│   ├── judge-cache.ts             results/_judge-cache/<judge 버전>.json (같은 judge 입력이면 재사용)
 │   ├── judge-request.ts           judge/ 폴더 생성 (JUDGE.md, judge-input.json, judge-schema.json)
-│   ├── judge-result.ts            judge-output.json 검사 (id 누락, 점수 범위, 형식)
+│   ├── judge-result.ts            judge-output.json 검사 (id 누락, 점수 범위, 형식) → 캐시 저장
+│   ├── evaluate.ts                raw + validator + judge 캐시 → 아이템별 평가 + 지표
 │   ├── comparator.ts              baseline ↔ candidate 지표 + 아이템별 비교
 │   └── report.ts                  report.md 생성
 ├── suites/                        ← 실험마다 하나
+│   ├── index.ts                   suite 등록 (config의 experiment 값으로 찾음)
 │   ├── icon-subject.ts
 │   └── item-extraction.ts         (2차)
 ├── configs/                       icon-subject-v0.7.0-s2.json …
@@ -804,6 +809,7 @@ poc/ai-evaluation/
 │   ├── icon-subject/              config로 프롬프트를 바꿀 때만 사용 (선택)
 │   └── judges/icon-subject-judge-v1.md
 ├── cli.ts                         npm run ai-eval -- --config <name> [--step report] [--skip-run] [--no-baseline]
+│                                  [--judge-model <model>] [--force]
 └── results/<version>/
     ├── raw-results.json
     ├── validation.json

@@ -22,6 +22,8 @@
  * generate-icons.ts 입력으로 바로 넣을 수 있다.
  *
  * 실행: node generate-templates.ts [입력 json] (기본: ../icon-generation-pipeline/items-sample5.json)
+ * 평가: poc/ai-evaluation의 icon-subject suite가 planSubject()를 import해서 호출한다
+ *       (모델/프롬프트를 바꿔 넣을 수 있게 옵션으로 받고, 없으면 아래 CONFIG/SYSTEM_PROMPT를 쓴다).
  * 사전 준비: `ollama pull gemma3:4b-it-q8_0`
  */
 
@@ -33,7 +35,7 @@ const POC_DIR = dirname(fileURLToPath(import.meta.url));
 
 const OLLAMA_HOST = process.env.OLLAMA_HOST ?? "http://localhost:11434";
 
-const CONFIG = {
+export const CONFIG = {
   model: "gemma3:4b-it-q8_0",
   temperature: 0,
   // POC 전체 버저닝을 따른다: v0.5.x 아이템 추출, v0.6.x 아이콘 생성, v0.7.x icon_subject 템플릿.
@@ -60,18 +62,18 @@ const PALETTE = [
   "black",
 ] as const;
 
-interface InputItem {
+export interface InputItem {
   name: string;
   category: string;
   [key: string]: unknown;
 }
 
-interface SubjectPlan {
+export interface SubjectPlan {
   name_en: string;
   icon_subject_base: string;
 }
 
-const SYSTEM_PROMPT = `
+export const SYSTEM_PROMPT = `
 You define the visual subject for a small collectible icon in a happiness collection app.
 
 Input:
@@ -129,17 +131,26 @@ interface OllamaChatResponse {
   eval_count?: number;
 }
 
-async function callOllama(userContent: string): Promise<OllamaChatResponse> {
+export interface PlanOptions {
+  model?: string;
+  temperature?: number;
+  systemPrompt?: string;
+}
+
+async function callOllama(
+  userContent: string,
+  opts: PlanOptions = {},
+): Promise<OllamaChatResponse> {
   const res = await fetch(`${OLLAMA_HOST}/api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: CONFIG.model,
+      model: opts.model ?? CONFIG.model,
       stream: false,
-      options: { temperature: CONFIG.temperature },
+      options: { temperature: opts.temperature ?? CONFIG.temperature },
       format: TEMPLATE_SCHEMA,
       messages: [
-        { role: "system", content: SYSTEM_PROMPT },
+        { role: "system", content: opts.systemPrompt ?? SYSTEM_PROMPT },
         { role: "user", content: userContent },
       ],
     }),
@@ -157,7 +168,7 @@ function buildTemplate(plan: SubjectPlan): string {
   return plan.icon_subject_base.trim().replace(/\s+/g, " ");
 }
 
-interface TemplateRecord {
+export interface TemplateRecord {
   name: string;
   category: string;
   plan: SubjectPlan | null;
@@ -170,10 +181,13 @@ interface TemplateRecord {
   output_tokens: number;
 }
 
-async function planSubject(item: InputItem): Promise<TemplateRecord> {
+export async function planSubject(
+  item: InputItem,
+  opts: PlanOptions = {},
+): Promise<TemplateRecord> {
   const userContent = `Korean item name: ${item.name}\nCategory: ${item.category}`;
   const start = Date.now();
-  const res = await callOllama(userContent);
+  const res = await callOllama(userContent, opts);
 
   const record: TemplateRecord = {
     name: item.name,
@@ -263,7 +277,10 @@ async function run() {
   console.log(`출력: ${outDir}/items.json, records.json`);
 }
 
-run().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// ai-evaluation suite가 import하므로 직접 실행할 때만 돈다.
+if (import.meta.main) {
+  run().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

@@ -246,6 +246,16 @@ mflux로 돌린다. 같은 klein 계열이라도 9B는 비상업 라이선스이
     있는 JSON 스키마로 나오는지 검증.
   - `poc/icon-generation-pipeline/`: 로컬 FLUX.2 [klein] 4B(mflux)로 참조 스타일의 아이콘을
     만드는지 검증. 버전별 결과는 `eval-results-*.md`.
+  - `poc/icon-subject-template/`: 아이템(name + category)으로 `icon_subject`를 만드는 단계 (v0.7.x).
+  - `poc/ai-evaluation/`: **모든 POC 공통 Prompt / Model Regression Runner**. 프롬프트·모델을
+    바꾼 실험은 이 도구로 실행하고 이전 버전과 비교한다. 사용법·규칙·현재 상태는
+    `poc/ai-evaluation/README.md`를 먼저 읽는다. 요점:
+    - `npm run ai-eval -- --config <name>` → judge 요청 생성 → **Codex judge는 사용자가 직접
+      실행한다(에이전트가 대신 실행하지 않는다)** → `--step report`로 report.md 생성.
+    - 새 버전의 프롬프트는 `poc/ai-evaluation/prompts/<suite>/<version>.txt`에 두고, 채택이
+      정해진 뒤에만 파이프라인 코드의 기본값으로 옮긴다.
+    - 도구 결과(`poc/ai-evaluation/results/<version>/`)와 실험 기록 md(각 POC 디렉터리의
+      `eval-results-*.md`)를 나눠 둔다.
 - Kafka/DLQ/배치 파이프라인과 NestJS 통합은 아직 미착수 — 위 챌린지 목록은 설계 시
   참고할 제약사항이지, 이미 구현된 것이 아니다.
 

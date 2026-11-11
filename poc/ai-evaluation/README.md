@@ -1,0 +1,147 @@
+# Prompt / Model Regression Runner
+
+프롬프트나 모델을 바꿨을 때 **전체 품질이 좋아졌는지, 잘 되던 케이스가 깨지지 않았는지**를
+자동으로 확인하는 POC 공통 평가 도구. 모든 POC에서 쓴다 (첫 대상: icon-subject, 다음: item-extraction).
+
+- 설계 문서: [`prompt_model_regression_runner.md`](prompt_model_regression_runner.md)
+  (1~15장 배경, **16장 확정 구현 계획** — 본문과 다르면 16장을 따른다)
+- 이 README: 운영 가이드 (실행 방법, 규칙, 현재 상태)
+
+## 역할 분담
+
+```
+명확한 규칙 (schema, 길이, 색 단어)  → 코드 (Deterministic Validator)
+의미 품질 (대표 motif로 적절한가)    → LLM Judge = 개발자가 직접 실행하는 Codex CLI
+수치 계산 / 이전 버전 비교          → 코드 (Metric Aggregator, Regression Comparator)
+최종 채택                         → 개발자
+```
+
+## 실행 흐름 (실험 하나 = 명령 2번 + Codex 1번)
+
+```bash
+# ① 모델 실행 → validator → judge 요청 생성 후 멈춤
+npm run ai-eval -- --config icon-subject-v0.7.0-s3
+
+# ② 개발자가 Codex 실행 (에이전트가 대신 실행하지 않는다)
+cd poc/ai-evaluation/results/v0.7.0-s3/judge
+codex   # → "JUDGE.md 읽고 판단해"  → judge-output.json
+
+# ③ judge 결과 검사 → 지표 집계 → baseline 비교 → report.md
+npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <사용한 Codex 모델>
+```
+
+- judge할 새 출력이 없으면(전부 캐시) ①에서 바로 ③까지 진행한다.
+- judge-output.json에 id 누락, 점수 범위 오류, 형식 오류가 있으면 ③이 거부하고 이유를 출력한다.
+
+| 옵션 | 용도 |
+|---|---|
+| `--step report` | ③ 실행 |
+| `--no-baseline` | 비교 없이 실행 (첫 baseline) |
+| `--skip-run` | 모델을 다시 돌리지 않고 기존 raw로 ①을 다시 (judge 프롬프트 변경 등) |
+| `--judge-model <m>` | judge에 쓴 Codex 모델 기록 |
+| `--force` | 이미 있는 `raw-results.json`을 덮어쓰고 모델 재실행 (없으면 덮어쓰기 거부) |
+
+## 새 실험(버전) 추가하는 법
+
+1. 프롬프트를 바꾸면 **`prompts/<suite>/<version>.txt` 파일**로 둔다.
+   - 파이프라인 코드(`generate-templates.ts` 등)의 기본 프롬프트는 바로 고치지 않는다 — 고치면
+     이전 버전 프롬프트가 사라진다. 버전을 **채택하기로 정하면** 그때 코드 기본값으로 옮긴다.
+   - 파이프라인 파일을 직접 실행(`node generate-templates.ts`)하면 코드 기본값을 쓰고, 파일
+     프롬프트는 Runner로 실행할 때만 쓰인다.
+2. `configs/<suite>-<version>.json` 작성:
+   ```json
+   {
+     "experiment": "icon-subject",
+     "version": "v0.7.0-s3",
+     "baseline": "v0.7.0-s2",
+     "model": "gemma3:4b-it-q8_0",
+     "temperature": 0,
+     "prompt": "prompts/icon-subject/v0.7.0-s3.txt",
+     "dataset": "datasets/icon-subject-5.json"
+   }
+   ```
+   `prompt: null`이면 파이프라인 코드의 기본 프롬프트. `max_regressed`(기본 0)는 PASS 허용 회귀 수.
+3. 위 실행 흐름대로 돌린다.
+
+## 결과물 위치 — 두 군데로 나눈다
+
+| 위치 | 내용 | 작성 |
+|---|---|---|
+| `poc/ai-evaluation/results/<version>/` | `raw-results.json`(유일한 원본), `validation.json`, `judge/`, `evaluation.json`, `report.md` | 도구 자동 |
+| 각 POC 디렉터리 (예: `poc/icon-subject-template/generated-templates/template-<version>/eval-results-template-<version>.md`) | 이전 버전들과 같은 실험 기록 — 문제 원인 / 가설 / 수정 방향 / 결과 / 판단 | 사람(또는 에이전트)이 report를 보고 작성 |
+
+POC 디렉터리에 items.json / records.json을 따로 복사하지 않는다 — 원본은 `results/`에 하나만 두고 md에서 경로를 가리킨다.
+
+## 규칙
+
+- **버전은 POC 전역 버저닝**을 따른다 (v0.5 추출, v0.6 아이콘, v0.7 icon_subject 템플릿, revision `-sN`).
+  결과 폴더는 지우지 않는다.
+- **평가셋은 고정**한다. 아이템마다 `id` 필수 — 버전 간 비교는 id로 매칭한다.
+- **raw만 원본, 평가는 재계산**: report 단계에서 baseline도 현재 validator로 다시 검사한다.
+- **judge 캐시**: `results/_judge-cache/<judge 버전>.json`. judge 입력(아이템 + 출력 문자열)과 judge
+  프롬프트 버전이 같으면 점수를 재사용한다 — Codex는 temperature를 고정할 수 없어서 생기는 가짜 회귀를 막는다.
+  judge 프롬프트를 바꾸면 버전(`icon-subject-judge-v2` 등)을 올린다.
+- **blind 평가**: judge 입력에는 아이템 이름/카테고리/출력만 넣는다. 버전 이름, baseline 출력, 대상
+  모델 프롬프트, 메모 원문은 넣지 않는다.
+- **judge 앵커 아이템(등산, 캠핑, 피아노)은 평가셋에 넣지 않는다.** 대상 프롬프트에 평가셋 아이템을
+  예시로 넣지 않는다 (출력 누수 — v0.7.0에서 확인).
+- **판정은 PASS / WARNING / FAIL까지만**, 채택은 개발자가 한다.
+  - FAIL: gate 지표(JSON Success, judge 통과율, Rule Violation) 중 하나라도 baseline보다 나쁨
+  - WARNING: 지표는 같거나 좋지만 regressed 아이템이 `max_regressed` 초과
+  - PASS: 그 외
+- 아이템별: 출력이 같으면 same. judge 점수 하락 또는 validator pass→fail이 하나라도 있으면 regressed.
+
+## 구조
+
+```
+poc/ai-evaluation/
+├── cli.ts                 진입점 (npm run ai-eval)
+├── core/                  실험 종류를 모르는 공통 코드
+│   ├── types.ts           Suite 인터페이스, config / 결과 타입
+│   ├── io.ts              경로, config / dataset / raw 읽기
+│   ├── runner.ts          suite.run() → raw-results.json
+│   ├── validate.ts        suite.validators
+│   ├── judge-cache.ts     judge 점수 캐시
+│   ├── judge-request.ts   judge/ 폴더 생성 (JUDGE.md, judge-input.json, judge-schema.json)
+│   ├── judge-result.ts    judge-output.json 검사 → 캐시
+│   ├── evaluate.ts        아이템별 평가 + 지표
+│   ├── comparator.ts      baseline ↔ candidate 비교, 판정
+│   └── report.ts          report.md
+├── suites/                실험마다 하나 (index.ts에 등록)
+│   └── icon-subject.ts
+├── configs/  datasets/
+├── prompts/
+│   ├── icon-subject/      대상 모델 프롬프트 (버전별 파일)
+│   └── judges/            judge 프롬프트 (JUDGE.md 템플릿)
+└── results/<version>/     실행 결과
+```
+
+### 새 suite 추가 (다른 POC 연결)
+
+1. 파이프라인 파일에 **동작을 바꾸지 않는 최소 수정**만 한다: 아이템 하나를 처리하는 함수를 export하고
+   (모델/프롬프트는 옵션, 기본값은 기존 상수), 파일 끝 자동 실행은 `if (import.meta.main)`으로 감싼다.
+   suite 안에 모델 호출 코드를 복사하지 않는다.
+2. `suites/<name>.ts`에 `Suite`를 구현한다: `run`, `validators`, `judge?`(정답 데이터가 있으면 생략),
+   `outputKey`, `displayOutput`, `displayInput`.
+3. `suites/index.ts`에 등록하고 dataset / config를 만든다.
+
+## icon-subject suite 기준 (설계 문서 16.7)
+
+- 평가 대상: Stage 1 출력 `icon_subject_base` (아이템을 대표하는 짧은 영어 noun phrase)
+- Validator: `schema_valid`, `required_fields`, `not_empty`, `max_6_words`(6단어 초과 위반, 최소 없음),
+  `no_color_token`(red, yellow, green, blue, purple, pink, brown, white, black — orange/peach 등 사물과
+  겹치는 단어는 제외)
+- Judge (`icon-subject-judge-v1`, 0~3, 2 이상 통과): Identity Match / Representative Motif /
+  Compact Motif. 카테고리별 기대치는 Representative Motif 판단 기준으로만 쓴다.
+
+## 현재 상태 (2026-11-11)
+
+- 구현 완료: 설계 문서 16.6의 1~5단계 (Runner, Validator, Judge 요청/검사, Comparator, report).
+  item-extraction suite는 아직 없다.
+- `v0.7.0-s2`: Runner로 재실행 완료 (기존 s2 결과와 5개 모두 동일). rule violation 2/5
+  (icon-001 `Pink`, icon-004 `purple`). **judge는 받지 않았다** — 개발자가 judge는 s3부터 받기로 했다.
+- `v0.7.0-s3` 준비 중: Stage 1 역할을 "짧은 시각 묘사 생성"에서 "대표 icon motif 하나 선택"으로
+  재정의하는 실험. 시스템 프롬프트 전문은 아직 받지 않았다.
+- 미결정: baseline에 judge 점수가 없을 때의 비교 방식. 지금 코드는 baseline judge가 없으면 report를
+  거부한다. 후보 — (a) s3를 `--no-baseline`으로 실행, (b) judge 없이 validator / 출력만 비교하도록
+  도구 수정(추천), (c) s2 출력도 s3 judge 요청에 섞어 한 번에 받기.

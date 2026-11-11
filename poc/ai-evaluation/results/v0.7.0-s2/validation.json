@@ -1,0 +1,57 @@
+[
+  {
+    "id": "icon-001",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": false
+    },
+    "rule_violation": true
+  },
+  {
+    "id": "icon-002",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-003",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-004",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": false
+    },
+    "rule_violation": true
+  },
+  {
+    "id": "icon-005",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "id": "icon-001", "name": "딸기 케이크", "category": "FOOD" },
+  { "id": "icon-002", "name": "책", "category": "OBJECT" },
+  { "id": "icon-003", "name": "강아지", "category": "ANIMAL" },
+  { "id": "icon-004", "name": "노을", "category": "NATURE" },
+  { "id": "icon-005", "name": "수영", "category": "ACTIVITY" }
+]

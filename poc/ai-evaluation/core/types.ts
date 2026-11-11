@@ -1,0 +1,149 @@
+/**
+ * Prompt / Model Regression Runner의 공통 타입.
+ * 코어(core/)는 실험 종류를 모르고, 실험마다 다른 부분은 Suite 하나에 모은다
+ * (prompt_model_regression_runner.md 16.1).
+ */
+
+/** configs/<name>.json */
+export interface ExperimentConfig {
+  /** suites/index.ts에 등록된 suite 이름 (예: "icon-subject") */
+  experiment: string;
+  /** POC 전역 버전 (예: "v0.7.0-s3"). results/<version>/에 저장된다. */
+  version: string;
+  /** 비교할 이전 버전. 없으면 null (첫 baseline 실행). */
+  baseline: string | null;
+  model: string;
+  temperature: number;
+  /** 시스템 프롬프트 파일 (ai-evaluation 기준 상대 경로). null이면 파이프라인 코드의 기본 프롬프트. */
+  prompt: string | null;
+  /** 평가셋 파일 (ai-evaluation 기준 상대 경로). 각 아이템에 id 필수. */
+  dataset: string;
+  /** PASS로 볼 수 있는 최대 regressed 아이템 수 (기본 0). */
+  max_regressed?: number;
+}
+
+export interface DatasetItem {
+  id: string;
+  [key: string]: unknown;
+}
+
+export interface RunOptions {
+  model: string;
+  temperature: number;
+  /** null이면 suite가 파이프라인 기본 프롬프트를 쓴다. */
+  systemPrompt: string | null;
+}
+
+/** suite.run()이 아이템 하나에 대해 돌려주는 것. output은 suite가 정의한 형태(파싱 실패 시 null). */
+export interface RunOutput {
+  output: unknown | null;
+  error: string | null;
+  raw_output: string;
+  latency_ms: number;
+  prompt_tokens: number;
+  output_tokens: number;
+}
+
+export interface RawResult extends RunOutput {
+  id: string;
+  input: DatasetItem;
+}
+
+/** results/<version>/raw-results.json — 평가의 유일한 원본 (16.3). */
+export interface RawResultsFile {
+  config: ExperimentConfig;
+  /** 실제로 쓴 시스템 프롬프트 (기본 프롬프트면 suite가 알려준 기본값). */
+  system_prompt: string;
+  started_at: string;
+  results: RawResult[];
+}
+
+export interface Validator {
+  name: string;
+  description: string;
+  check: (output: unknown | null, input: DatasetItem) => boolean;
+}
+
+export interface JudgeCriterion {
+  key: string;
+  label: string;
+}
+
+export interface JudgeSpec {
+  /** judge 프롬프트 버전. 바뀌면 캐시를 쓰지 않는다. */
+  version: string;
+  /** JUDGE.md 템플릿 (ai-evaluation 기준 상대 경로) */
+  promptFile: string;
+  criteria: JudgeCriterion[];
+  minScore: number;
+  maxScore: number;
+  /** 이 점수 이상이면 통과로 집계한다 (통과율 지표). */
+  passScore: number;
+  /**
+   * judge-input.json에 넣을 내용 (id 제외). 버전 이름, baseline 출력, 대상 프롬프트는 넣지 않는다 (blind).
+   * 출력이 없으면(null) judge에 묻지 않고 모든 항목을 minScore로 본다.
+   */
+  toJudgeInput: (output: unknown | null, input: DatasetItem) => Record<string, unknown> | null;
+}
+
+export interface Suite {
+  name: string;
+  /** 파이프라인 코드의 기본 시스템 프롬프트 (기록용) */
+  defaultSystemPrompt: string;
+  run: (input: DatasetItem, opts: RunOptions) => Promise<RunOutput>;
+  validators: Validator[];
+  judge?: JudgeSpec;
+  /** 출력이 같은지 판단할 때 쓰는 문자열. 같으면 아이템 비교는 항상 same. */
+  outputKey: (output: unknown | null) => string;
+  /** report 표에 보여줄 짧은 출력 문자열 */
+  displayOutput: (output: unknown | null) => string;
+  /** report 표에 보여줄 입력 라벨 */
+  displayInput: (input: DatasetItem) => string;
+}
+
+export interface CriterionScore {
+  reason: string;
+  score: number;
+}
+
+export type JudgeScores = Record<string, CriterionScore>;
+
+export interface ItemEvaluation {
+  id: string;
+  input: DatasetItem;
+  output: unknown | null;
+  error: string | null;
+  checks: Record<string, boolean>;
+  rule_violation: boolean;
+  /** judge가 없거나 아직 judge를 받지 않았으면 null */
+  judge: JudgeScores | null;
+  /** judge 결과의 출처: 캐시를 만든 버전 / "auto"(출력 없음 → 최저점) */
+  judge_source: string | null;
+  /** judge에 쓴 모델 (캐시 기록, --judge-model) */
+  judge_model: string | null;
+  latency_ms: number;
+}
+
+export interface Metric {
+  key: string;
+  label: string;
+  value: number;
+  unit: "%" | "ms" | "score" | "count";
+  /** true면 클수록 좋다 */
+  higherIsBetter: boolean;
+  /** true면 PASS / WARNING / FAIL 판정에 쓴다 */
+  gate: boolean;
+}
+
+export type ItemChange = "improved" | "same" | "regressed";
+
+export interface ItemComparison {
+  id: string;
+  change: ItemChange;
+  baseline: ItemEvaluation;
+  candidate: ItemEvaluation;
+  /** 사람이 읽을 변화 목록 (예: "identity_match 3→1", "no_color_token pass→fail") */
+  details: string[];
+}
+
+export type Verdict = "PASS" | "WARNING" | "FAIL";
