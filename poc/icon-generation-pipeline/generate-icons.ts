@@ -201,7 +201,12 @@ const CONFIG = {
   // v0.6.3-s4 = icon_subject 색 규칙 변경: 고유색이 없는 대상(책, 튜브)에만 주색을 넣고, 고유색이 있는
   //   대상(딸기 케이크, 강아지, 노을)은 색을 뺀다. s2(전부 색 추가)에서 노을이 과일 오렌지로 읽히고,
   //   s3(red-orange)도 s1(색 없음)보다 진하고 그라데이션이 생겼다.
-  promptVersion: "icon-v0.6.3-s4",
+  // icon-v0.7.0-s5 = icon_subject 템플릿 v0.7.0-s5 실험의 이미지 확인 (아이콘 파이프라인의 새 revision이 아니라
+  //   template 버전을 따른다). v0.6.3-s4 설정 그대로, icon_subject만 짧은 motif로 교체 (items-sample5.v0.7.0-s5.json).
+  //   template 출력이 name_en 수준으로 짧아져 name-only(v0.6.1-s12)처럼 그림이 무너지는지 본다.
+  //   문구는 s4-ds40 / s5 중 judge 최고점, 고유색 없는 책·수영모만 s4 색 규칙대로 색 추가.
+  //   결과: poc/icon-subject-template/generated-templates/template-v0.7.0-s5/ 결과 md 5장.
+  promptVersion: "icon-v0.7.0-s5",
 
   outputSize: 512,
   previewSize: 64,

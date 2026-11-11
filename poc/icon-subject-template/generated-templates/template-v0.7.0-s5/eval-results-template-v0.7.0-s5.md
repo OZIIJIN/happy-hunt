@@ -165,3 +165,47 @@
      개선 5개를 지키는지 본다.
   2. **FOOD는 다른 접근**: 같은 응답의 `name_en`(Kimchi Stew, Coffee, Birthday Cake)이 정확하므로, FOOD / OBJECT / NATURE는
      motif에 `name_en`의 핵심 명사를 남기도록 하는 방식 등을 검토한다.
+
+## 5. 이미지 확인 — 짧은 motif로 아이콘이 그려지는가
+
+s3부터 `icon_subject_base`가 점점 짧아져 s5에서는 40개 중 14개가 `name_en`과 같다 (Book, Apple, Sunset, Strawberry Cake…).
+그런데 아이콘 파이프라인 v0.6.1-s12에서 **name + category만**으로 그렸을 때 5개 중 4개가 덩어리로 무너졌고, 그 결론
+("이름과 묘사의 중간 = 형태 정보가 필요하다")으로 `icon_subject`를 만들었다. 지금 출력이 다시 name-only로 돌아간 것은
+아닌지, 텍스트 judge가 아니라 **실제 이미지**로 확인했다.
+
+- **방법**: 아이콘 파이프라인 설정은 그대로 두고 (v0.6.3-s4 Style Spec, mflux FLUX.2 klein 4B q8, seed 42, 1024², steps 4),
+  기존 샘플 5개의 `icon_subject`만 짧은 motif로 바꿔 생성했다.
+  - 입력 `poc/icon-generation-pipeline/items-sample5.v0.7.0-s5.json`, 결과 `generated-icons/icon-v0.7.0-s5/`,
+    로그 `generation-run-v0.7.0-s5.log`
+  - 문구는 s4-ds40 / s5 출력 중 judge 최고점을 골랐다 (s5의 `Swimming stroke`처럼 이미 회귀로 판정된 문구 대신 공정하게 시험).
+  - 색 조건은 비교 기준(v0.6.3-s4)과 맞췄다: 고유색이 없는 책·수영모만 색 하나 추가 (`red Book`, `blue Swim Cap`).
+    Stage 2(색 판단)가 아직 없어서, 색이 빠져 책이 무지갯빛으로 섞이는 v0.6.3-s1 문제가 끼어들지 않게 했다.
+- **비교 기준**: v0.6.3-s4 (손으로 쓴 긴 `icon_subject`)
+
+| | 딸기 케이크 | 책 | 강아지 | 노을 | 수영 |
+|---|---|---|---|---|---|
+| v0.6.3-s4 문구 | a slice of cake with white cream and one strawberry on top | a closed red hardcover book seen from the front | a puppy's face with two floppy ears | a half sun sinking behind a straight horizon line | a blue swim ring floating on a few small water waves |
+| v0.6.3-s4 이미지 | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.6.3-s4/01-Strawberry-cake.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.6.3-s4/02-Book.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.6.3-s4/03-Puppy.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.6.3-s4/04-Sunset.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.6.3-s4/05-Swimming.png" width="130"> |
+| 짧은 motif | Strawberry Cake | red Book | Dog head | Sunset | blue Swim Cap |
+| 짧은 motif 이미지 | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.7.0-s5/01-Strawberry-cake.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.7.0-s5/02-Book.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.7.0-s5/03-Puppy.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.7.0-s5/04-Sunset.png" width="130"> | <img src="../../../icon-generation-pipeline/generated-icons/icon-v0.7.0-s5/05-Swimming.png" width="130"> |
+| 텍스트 judge (I / R / C) | 3 / 3 / 3 | 3 / 3 / 3 | 3 / 3 / 3 | 3 / 3 / 2 | 3 / 3 / 3 |
+| 이미지 결과 | ❌ 분홍 공 + 초록 잎. 복숭아/토마토로 보이고 케이크가 없다 | ✅ 살짝 기운 빨간 책 | ✅ 거의 같은 강아지 얼굴 | ❌ 복숭아색 반구 덩어리 하나. 지평선이 없어 노을로 안 읽힌다 | ⚠️ 파란 모자. 모자로는 보이지만 수영으로 읽기 어렵다 |
+
+- **단순한 사물 / 동물은 짧은 motif로 충분하다.** 책, 강아지는 긴 문구와 차이가 거의 없다. 이미지 모델이 `Book`, `Dog head`만
+  받아도 대표 형태를 안다.
+- **복합 음식 / 자연 현상은 형태 정보가 없으면 무너진다.** 딸기 케이크, 노을은 v0.6.1-s12(name-only)와 같은 방식으로 무너졌다.
+  두 아이템은 손으로 쓴 문구의 **형태 정보**("조각 위에 딸기 하나", "지평선 뒤로 지는 반원")가 그림을 만들고 있었다.
+  Style Spec을 고친 지금(점눈 규칙 제거, 파스텔)도 이 부분은 해결되지 않는다.
+- **텍스트 judge 점수와 이미지 결과가 어긋난다.** judge는 `Strawberry Cake` 3/3/3, `Sunset` 3/3/2를 줬지만 이미지는 둘 다 실패다.
+  지금 template 평가는 "이름/개념이 맞는가"만 보고 "그림이 되는가"는 보지 못한다. Compact Motif는 짧을수록 높게 받아,
+  오히려 name-only 쪽을 좋은 결과로 민다.
+
+### 이 결과로 바뀌는 판단
+
+- s3의 역할 재정의("icon_subject는 무엇을 하나의 심볼로 그릴지만 정하면 되고, 형태는 이미지 생성이 담당한다")는
+  **단순한 사물 / 동물에서만 맞고, 복합 음식 / 자연 현상에서는 틀렸다.**
+- v0.6.1-s12의 결론 — **이름과 묘사의 중간, 즉 최소한의 형태 정보가 필요하다** — 은 지금도 유효하다.
+- 따라서 `icon_subject` 템플릿은 s4~s5에서 얻은 것(정체성 유지, 색 / 분위기 / 장면 없음)을 지키면서, 그림을 붙잡아 줄
+  **최소한의 형태 정보**를 다시 담아야 한다 (예: `a slice of strawberry cake`, `a half sun on a horizon line`).
+- 평가 도구도 바뀌어야 한다: judge rubric에 "그릴 수 있는 형태 정보가 있는가"를 넣거나, 버전마다 일부 아이템을 실제 이미지로
+  생성해 확인하는 단계가 필요하다. 텍스트 지표만으로 다음 버전을 고르면 같은 어긋남이 반복된다.

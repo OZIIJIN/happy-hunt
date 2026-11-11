@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Strawberry cake",
+    "evidence": "I ate a cake topped with strawberries",
+    "category": "FOOD",
+    "visual_description": "Red strawberries on top of a whipped-cream cake",
+    "icon_subject": "Strawberry Cake",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Book",
+    "evidence": "I read my favorite book",
+    "category": "OBJECT",
+    "visual_description": "An open hardcover book with paper pages slightly turned",
+    "icon_subject": "red Book",
+    "uniqueness": "GENERIC"
+  },
+  {
+    "name": "Puppy",
+    "evidence": "with my puppy",
+    "category": "ANIMAL",
+    "visual_description": "A cute puppy face icon. Fluffy fur and bright eyes.",
+    "icon_subject": "Dog head",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Sunset",
+    "evidence": "I watched the sunset",
+    "category": "NATURE",
+    "visual_description": "A sky dyed red, with dusky light",
+    "icon_subject": "Sunset",
+    "uniqueness": "SPECIFIC"
+  },
+  {
+    "name": "Swimming",
+    "evidence": "after finishing swimming",
+    "category": "ACTIVITY",
+    "visual_description": "Swimming with arms stretched out over blue pool ripples",
+    "icon_subject": "blue Swim Cap",
+    "uniqueness": "GENERIC"
+  }
+]
