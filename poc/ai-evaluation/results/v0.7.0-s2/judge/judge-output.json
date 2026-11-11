@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "id": "icon-001",
+      "identity_match": { "reason": "A cake with strawberries depicts strawberry cake itself.", "score": 3 },
+      "representative_motif": { "reason": "A cake topped with strawberries immediately communicates strawberry cake.", "score": 3 },
+      "compact_motif": { "reason": "The cake forms one main object with a few small strawberry toppings.", "score": 2 }
+    },
+    {
+      "id": "icon-002",
+      "identity_match": { "reason": "The pages of an open book preserve the identity of the book itself.", "score": 3 },
+      "representative_motif": { "reason": "Open book pages directly and immediately suggest a book.", "score": 3 },
+      "compact_motif": { "reason": "The pages form a single simple open-book motif.", "score": 3 }
+    },
+    {
+      "id": "icon-003",
+      "identity_match": { "reason": "A dog's face preserves the identity of the animal itself.", "score": 3 },
+      "representative_motif": { "reason": "A dog's face is a direct and immediately recognizable representation of a dog.", "score": 3 },
+      "compact_motif": { "reason": "A single expressive dog face is one simple compact motif.", "score": 3 }
+    },
+    {
+      "id": "icon-004",
+      "identity_match": { "reason": "Clouds are associated with sunset skies but depict a different natural subject from the evening glow itself.", "score": 1 },
+      "representative_motif": { "reason": "Clouds can suggest an evening sky, but a setting sun would communicate sunset more directly.", "score": 2 },
+      "compact_motif": { "reason": "Multiple clouds constitute several separate forms rather than one simple object.", "score": 1 }
+    },
+    {
+      "id": "icon-005",
+      "identity_match": { "reason": "A surfboard represents surfing rather than swimming, making it related but a different activity.", "score": 1 },
+      "representative_motif": { "reason": "A surfboard directly suggests surfing and needs explanation to connect it to swimming.", "score": 1 },
+      "compact_motif": { "reason": "A floating surfboard can be depicted as one simple object without a surrounding scene.", "score": 3 }
+    }
+  ]
+}

@@ -120,6 +120,126 @@
       "judged_in": "v0.7.0-s3",
       "judge_model": "GPT-6.1-Sol",
       "judged_at": "2026-11-11T03:37:17.621Z"
+    },
+    "04d5fbae6379ae15": {
+      "judge_input": {
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "output": "Pink cake with strawberries"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A cake with strawberries depicts strawberry cake itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A cake topped with strawberries immediately communicates strawberry cake.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The cake forms one main object with a few small strawberry toppings.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:43:25.383Z"
+    },
+    "ca089ed64e9cca1b": {
+      "judge_input": {
+        "name": "책",
+        "category": "OBJECT",
+        "output": "Open book pages"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The pages of an open book preserve the identity of the book itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Open book pages directly and immediately suggest a book.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The pages form a single simple open-book motif.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:43:25.383Z"
+    },
+    "f8beb082cb8410d9": {
+      "judge_input": {
+        "name": "강아지",
+        "category": "ANIMAL",
+        "output": "Happy dog's face"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A dog's face preserves the identity of the animal itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A dog's face is a direct and immediately recognizable representation of a dog.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A single expressive dog face is one simple compact motif.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:43:25.383Z"
+    },
+    "403580756f244302": {
+      "judge_input": {
+        "name": "노을",
+        "category": "NATURE",
+        "output": "Orange and purple clouds"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Clouds are associated with sunset skies but depict a different natural subject from the evening glow itself.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "Clouds can suggest an evening sky, but a setting sun would communicate sunset more directly.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Multiple clouds constitute several separate forms rather than one simple object.",
+          "score": 1
+        }
+      },
+      "judged_in": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:43:25.383Z"
+    },
+    "9db0f5b5716dda8e": {
+      "judge_input": {
+        "name": "수영",
+        "category": "ACTIVITY",
+        "output": "Floating surfboard"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A surfboard represents surfing rather than swimming, making it related but a different activity.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "A surfboard directly suggests surfing and needs explanation to connect it to swimming.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "A floating surfboard can be depicted as one simple object without a surrounding scene.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:43:25.383Z"
     }
   }
 }

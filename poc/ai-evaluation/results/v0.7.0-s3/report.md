@@ -5,15 +5,13 @@
 - Candidate: v0.7.0-s3
 - 모델: gemma3:4b-it-q8_0 (temperature 0), 평가셋: datasets/icon-subject-5.json (5개)
 - Judge: icon-subject-judge-v1, 모델 GPT-6.1-Sol
-- 생성: 2026-11-11T03:37:38.667Z (자동 생성 — 채택 판단은 개발자가 한다)
+- 생성: 2026-11-11T03:43:25.585Z (자동 생성 — 채택 판단은 개발자가 한다)
 
-## Result: PASS
+## Result: FAIL
 
-지표가 baseline 이상이고 회귀 아이템이 기준(0개) 이하.
+baseline보다 나빠진 지표: Representative Motif (≥2)
 
-Improved 2 / Same 0 / Regressed 0 / Changed(판단 불가) 3
-
-> ⚠️ baseline v0.7.0-s2은 judge(icon-subject-judge-v1)를 받지 않았다. judge 지표와 아이템별 judge 비교는 생략하고 validator / 출력만 비교했다. 출력이 바뀌었지만 validator 변화가 없는 아이템은 좋아졌는지 판단할 수 없어 Changed로 둔다.
+Improved 1 / Same 2 / Regressed 2
 
 ## 바뀐 변수
 
@@ -22,21 +20,44 @@ Improved 2 / Same 0 / Regressed 0 / Changed(판단 불가) 3
 | prompt | null | "prompts/icon-subject/v0.7.0-s3.txt" |
 | system prompt 내용 | sha 9a12d881 | sha 29a20da3 |
 
-## Regressed (0 / 5)
+## Regressed (2 / 5)
 
-없음.
+| id | 아이템 | baseline 출력 | candidate 출력 | 변화 |
+|---|---|---|---|---|
+| icon-001 | 딸기 케이크 (FOOD) | Pink cake with strawberries | Strawberry | identity_match 3→1, representative_motif 3→1, compact_motif 2→3, no_color_token fail→pass |
+| icon-004 | 노을 (NATURE) | Orange and purple clouds | Sun | representative_motif 2→1, compact_motif 1→3, no_color_token fail→pass |
+
+judge 근거:
+
+- icon-001 딸기 케이크 (FOOD)
+  - Identity Match 3→1
+    - baseline: A cake with strawberries depicts strawberry cake itself.
+    - candidate: A strawberry is an ingredient of strawberry cake rather than the cake itself.
+  - Representative Motif 3→1
+    - baseline: A cake topped with strawberries immediately communicates strawberry cake.
+    - candidate: A strawberry alone suggests the fruit and needs explanation to represent strawberry cake.
+  - Compact Motif 2→3
+    - baseline: The cake forms one main object with a few small strawberry toppings.
+    - candidate: A strawberry is one simple object suitable for a small icon.
+- icon-004 노을 (NATURE)
+  - Representative Motif 2→1
+    - baseline: Clouds can suggest an evening sky, but a setting sun would communicate sunset more directly.
+    - candidate: A generic sun suggests sunshine or daytime and needs a setting cue to communicate sunset.
+  - Compact Motif 1→3
+    - baseline: Multiple clouds constitute several separate forms rather than one simple object.
+    - candidate: The sun can be depicted as one simple symbol.
 
 ## Summary
 
 | Metric | v0.7.0-s2 | v0.7.0-s3 | 변화 |
 |---|---|---|---|
 | JSON Success | 100.0% | 100.0% | — |
-| Identity Match (≥2) | — | 60.0% | — |
-| Identity Match 평균 | — | 2.20 | — |
-| Representative Motif (≥2) | — | 60.0% | — |
-| Representative Motif 평균 | — | 2.00 | — |
-| Compact Motif (≥2) | — | 100.0% | — |
-| Compact Motif 평균 | — | 3.00 | — |
+| Identity Match (≥2) | 60.0% | 60.0% | — |
+| Identity Match 평균 | 2.20 | 2.20 | — |
+| Representative Motif (≥2) | 80.0% | 60.0% | −20.0%p ⚠️ |
+| Representative Motif 평균 | 2.40 | 2.00 | −0.40 |
+| Compact Motif (≥2) | 80.0% | 100.0% | +20.0%p ✅ |
+| Compact Motif 평균 | 2.40 | 3.00 | +0.60 |
 | Rule Violation | 40.0% | 0.0% | −40.0%p ✅ |
 |   └ schema_valid | 100.0% | 100.0% | — |
 |   └ required_fields | 100.0% | 100.0% | — |
@@ -50,30 +71,21 @@ Improved 2 / Same 0 / Regressed 0 / Changed(판단 불가) 3
 
 ✅/⚠️는 PASS/FAIL 판정에 쓰는 지표에만 붙는다.
 
-## Improved (2 / 5)
+## Improved (1 / 5)
 
 | id | 아이템 | baseline 출력 | candidate 출력 | 변화 |
 |---|---|---|---|---|
-| icon-001 | 딸기 케이크 (FOOD) | Pink cake with strawberries | Strawberry | no_color_token fail→pass |
-| icon-004 | 노을 (NATURE) | Orange and purple clouds | Sun | no_color_token fail→pass |
-
-## Changed — 판단 불가 (3 / 5)
-
-| id | 아이템 | baseline 출력 | candidate 출력 |
-|---|---|---|---|
-| icon-002 | 책 (OBJECT) | Open book pages | Open Book |
-| icon-003 | 강아지 (ANIMAL) | Happy dog's face | Dog head |
-| icon-005 | 수영 (ACTIVITY) | Floating surfboard | Swim Cap |
+| icon-005 | 수영 (ACTIVITY) | Floating surfboard | Swim Cap | identity_match 1→3, representative_motif 1→2 |
 
 ## 전체 아이템
 
 | id | 아이템 | 출력 | 실패 check | judge (Identity Match / Representative Motif / Compact Motif) | 변화 |
 |---|---|---|---|---|---|
-| icon-001 | 딸기 케이크 (FOOD) | Strawberry | — | 1 / 1 / 3 | improved |
-| icon-002 | 책 (OBJECT) | Open Book | — | 3 / 3 / 3 | changed |
-| icon-003 | 강아지 (ANIMAL) | Dog head | — | 3 / 3 / 3 | changed |
-| icon-004 | 노을 (NATURE) | Sun | — | 1 / 1 / 3 | improved |
-| icon-005 | 수영 (ACTIVITY) | Swim Cap | — | 3 / 2 / 3 | changed |
+| icon-001 | 딸기 케이크 (FOOD) | Strawberry | — | 1 / 1 / 3 | regressed |
+| icon-002 | 책 (OBJECT) | Open Book | — | 3 / 3 / 3 | same |
+| icon-003 | 강아지 (ANIMAL) | Dog head | — | 3 / 3 / 3 | same |
+| icon-004 | 노을 (NATURE) | Sun | — | 1 / 1 / 3 | regressed |
+| icon-005 | 수영 (ACTIVITY) | Swim Cap | — | 3 / 2 / 3 | improved |
 
 ## Judge 근거 (candidate)
 

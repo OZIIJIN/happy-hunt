@@ -1,0 +1,351 @@
+{
+  "config": {
+    "experiment": "icon-subject",
+    "version": "v0.7.0-s2",
+    "baseline": null,
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "prompt": null,
+    "dataset": "datasets/icon-subject-5.json"
+  },
+  "baseline": null,
+  "baseline_judged": null,
+  "judge": {
+    "version": "icon-subject-judge-v1",
+    "models": [
+      "GPT-6.1-Sol"
+    ],
+    "instructions": "judge/JUDGE.md"
+  },
+  "metrics": [
+    {
+      "key": "json_success",
+      "label": "JSON Success",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "identity_match_pass",
+      "label": "Identity Match (≥2)",
+      "value": 60,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "identity_match_avg",
+      "label": "Identity Match 평균",
+      "value": 2.2,
+      "unit": "score",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "representative_motif_pass",
+      "label": "Representative Motif (≥2)",
+      "value": 80,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "representative_motif_avg",
+      "label": "Representative Motif 평균",
+      "value": 2.4,
+      "unit": "score",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "compact_motif_pass",
+      "label": "Compact Motif (≥2)",
+      "value": 80,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "compact_motif_avg",
+      "label": "Compact Motif 평균",
+      "value": 2.4,
+      "unit": "score",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "rule_violation",
+      "label": "Rule Violation",
+      "value": 40,
+      "unit": "%",
+      "higherIsBetter": false,
+      "gate": true
+    },
+    {
+      "key": "check_schema_valid",
+      "label": "  └ schema_valid",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_required_fields",
+      "label": "  └ required_fields",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_not_empty",
+      "label": "  └ not_empty",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_max_6_words",
+      "label": "  └ max_6_words",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_no_color_token",
+      "label": "  └ no_color_token",
+      "value": 60,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "latency_p50",
+      "label": "Latency p50",
+      "value": 2030,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "latency_max",
+      "label": "Latency max",
+      "value": 8331,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "prompt_tokens",
+      "label": "Prompt tokens (합계)",
+      "value": 1593,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "output_tokens",
+      "label": "Output tokens (합계)",
+      "value": 139,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    }
+  ],
+  "comparison": null,
+  "items": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD"
+      },
+      "output": {
+        "name_en": "Strawberry Cake Slice",
+        "icon_subject_base": "Pink cake with strawberries"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_6_words": true,
+        "no_color_token": false
+      },
+      "rule_violation": true,
+      "judge": {
+        "identity_match": {
+          "reason": "A cake with strawberries depicts strawberry cake itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A cake topped with strawberries immediately communicates strawberry cake.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The cake forms one main object with a few small strawberry toppings.",
+          "score": 2
+        }
+      },
+      "judge_source": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 8331
+    },
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT"
+      },
+      "output": {
+        "name_en": "Book",
+        "icon_subject_base": "Open book pages"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_6_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "judge": {
+        "identity_match": {
+          "reason": "The pages of an open book preserve the identity of the book itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Open book pages directly and immediately suggest a book.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The pages form a single simple open-book motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 1910
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL"
+      },
+      "output": {
+        "name_en": "Dog Head",
+        "icon_subject_base": "Happy dog's face"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_6_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A dog's face preserves the identity of the animal itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A dog's face is a direct and immediately recognizable representation of a dog.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A single expressive dog face is one simple compact motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2057
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE"
+      },
+      "output": {
+        "name_en": "Sunset Sky",
+        "icon_subject_base": "Orange and purple clouds"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_6_words": true,
+        "no_color_token": false
+      },
+      "rule_violation": true,
+      "judge": {
+        "identity_match": {
+          "reason": "Clouds are associated with sunset skies but depict a different natural subject from the evening glow itself.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "Clouds can suggest an evening sky, but a setting sun would communicate sunset more directly.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Multiple clouds constitute several separate forms rather than one simple object.",
+          "score": 1
+        }
+      },
+      "judge_source": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2030
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "icon_subject_base": "Floating surfboard"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_6_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A surfboard represents surfing rather than swimming, making it related but a different activity.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "A surfboard directly suggests surfing and needs explanation to connect it to swimming.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "A floating surfboard can be depicted as one simple object without a surrounding scene.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s2",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 1808
+    }
+  ]
+}
