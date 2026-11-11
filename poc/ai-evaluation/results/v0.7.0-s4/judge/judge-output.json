@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "id": "icon-001",
+      "identity_match": {
+        "reason": "Strawberry cake names the original item itself without changing its meaning.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A strawberry cake directly and immediately represents the named food.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A strawberry cake forms one main object with a few small strawberry toppings.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-002",
+      "identity_match": {
+        "reason": "Book names the original item itself without changing its meaning.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A book is the direct and immediately recognizable motif for the item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A book can be depicted as one simple object with a clear silhouette.",
+        "score": 3
+      }
+    }
+  ]
+}

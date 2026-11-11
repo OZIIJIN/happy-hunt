@@ -240,6 +240,54 @@
       "judged_in": "v0.7.0-s2",
       "judge_model": "GPT-6.1-Sol",
       "judged_at": "2026-11-11T03:43:25.383Z"
+    },
+    "d4ee7ec9ef4d77f2": {
+      "judge_input": {
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "output": "Strawberry Cake"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Strawberry cake names the original item itself without changing its meaning.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A strawberry cake directly and immediately represents the named food.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A strawberry cake forms one main object with a few small strawberry toppings.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s4",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:58:59.235Z"
+    },
+    "f53184610eed61d4": {
+      "judge_input": {
+        "name": "책",
+        "category": "OBJECT",
+        "output": "Book"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Book names the original item itself without changing its meaning.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A book is the direct and immediately recognizable motif for the item.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A book can be depicted as one simple object with a clear silhouette.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s4",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:58:59.235Z"
     }
   }
 }
