@@ -1036,3 +1036,12 @@ Deterministic Validator          LLM Judge
 #### 남은 미정 사항
 
 - judge에 쓸 Codex 모델 (개발자가 실행 시 선택, 결과에 기록).
+
+### 16.8 추가 (2026-11-11, v0.7.0-s6 준비)
+
+- **canary 이미지**: 텍스트 judge가 3/3/3을 준 `Strawberry Cake`, `Sunset`이 실제 아이콘에서 덩어리로 무너졌다
+  (v0.7.0-s5 이미지 확인). 그래서 suite에 `canary`(고정 아이템 id + render)를 두고, ①에서 그 아이템들을 실제 산출물로
+  만들어 report에 baseline과 나란히 넣는다. 판단은 개발자가 한다. 같은 생성 조건이면 캐시(`results/_canary-cache/`).
+- **validator warning 등급**: `severity: "warning"` check는 실패해도 rule_violation이 아니다 (Warning 지표, report 표시만).
+  icon-subject의 단어 수 제한은 6단어 violation → 12단어 warning.
+- **judge v3**: Drawable Shape Sufficiency 추가, 우선순위 Identity > Drawable > Representative > Compact.

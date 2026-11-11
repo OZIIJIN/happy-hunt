@@ -5,6 +5,11 @@
  */
 
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+import { CANARY_DIR, type CanaryRecord } from "./canary.ts";
+import { readJson, resultDir } from "./io.ts";
 
 import type { ComparisonResult } from "./comparator.ts";
 import { failedChecks } from "./validate.ts";
@@ -143,6 +148,39 @@ function groupSection(input: ReportInput): string[] {
   return ["## 유형별", "", header, sep, ...rows, ""];
 }
 
+/**
+ * canary 이미지 — baseline과 나란히. 판단은 개발자가 직접 한다 (도구는 채점하지 않는다).
+ * 이미지 경로는 report.md(results/<version>/) 기준 상대 경로다.
+ */
+function canarySection(input: ReportInput): string[] {
+  const { suite, candidate, baseline } = input;
+  if (!suite.canary) return [];
+  const version = candidate.raw.config.version;
+  const path = join(resultDir(version), CANARY_DIR, "canary.json");
+  if (!existsSync(path)) return ["## Canary 이미지", "", "생성하지 않았다 (`--skip-canary`).", ""];
+
+  const cand = readJson<CanaryRecord[]>(path);
+  const baseVersion = baseline?.raw.config.version ?? null;
+  const basePath = baseVersion ? join(resultDir(baseVersion), CANARY_DIR, "canary.json") : null;
+  const base = basePath && existsSync(basePath) ? new Map(readJson<CanaryRecord[]>(basePath).map((r) => [r.id, r])) : null;
+
+  const img = (src: string | null, prefix = "") =>
+    src ? `<img src="${prefix}${src}" width="130">` : "(출력 없음)";
+  const out: string[] = ["## Canary 이미지", "", "판단은 개발자가 직접 한다 (도구는 이미지를 채점하지 않는다).", ""];
+  if (baseVersion && !base) out.push(`baseline ${baseVersion}의 canary 이미지가 없다 (\`--step canary\`로 만들 수 있다).`, "");
+
+  const header = ["아이템", ...cand.map((r) => cell(`${String(r.input.name)} (${String(r.input.category)})`))];
+  out.push(`| ${header.join(" | ")} |`, `|${"---|".repeat(header.length)}`);
+  if (base) {
+    out.push(`| ${baseVersion} 문구 | ${cand.map((r) => cell(base.get(r.id)?.output ?? "—")).join(" | ")} |`);
+    out.push(`| ${baseVersion} | ${cand.map((r) => img(base.get(r.id)?.image ?? null, `../${baseVersion}/`)).join(" | ")} |`);
+  }
+  out.push(`| ${version} 문구 | ${cand.map((r) => cell(r.output)).join(" | ")} |`);
+  out.push(`| ${version} | ${cand.map((r) => img(r.image)).join(" | ")} |`);
+  out.push("");
+  return out;
+}
+
 export function buildReport(input: ReportInput): string {
   const { suite, candidate, baseline, baselineJudged, comparison } = input;
   const cfg = candidate.raw.config;
@@ -261,6 +299,7 @@ export function buildReport(input: ReportInput): string {
   }
 
   out.push(...groupSection(input));
+  out.push(...canarySection(input));
 
   const judgeHeader = suite.judge ? ` judge (${suite.judge.criteria.map((c) => c.label).join(" / ")}) |` : "";
   const changeById = new Map(comparison?.items.map((i) => [i.id, i.change]) ?? []);
@@ -268,7 +307,7 @@ export function buildReport(input: ReportInput): string {
   out.push(`| id | 아이템 | 출력 | 실패 check |${judgeHeader}${comparison ? " 변화 |" : ""}`);
   out.push(`|---|---|---|---|${suite.judge ? "---|" : ""}${comparison ? "---|" : ""}`);
   for (const item of candidate.items) {
-    const failed = failedChecks(item).join(", ") || "—";
+    const failed = failedChecks(item, suite).join(", ") || "—";
     out.push(
       `| ${item.id} | ${itemLabel(item, suite)} | ${outputLabel(item, suite)} | ${failed} |` +
         (suite.judge ? ` ${judgeSummary(item, suite)} |` : "") +

@@ -280,7 +280,7 @@ type Uniqueness =
 /**
  * 아이템 추출 파이프라인 Stage 3의 최종 아이템 형태.
  */
-interface FinalItem {
+export interface FinalItem {
   name: string;
   evidence: string;
   category: string;
@@ -429,6 +429,46 @@ function buildIconPrompt(
     prompt:
       `${contentPrompt}${referenceRole}\n\nStyle: ${FIXED_STYLE_SPEC}.`,
   };
+}
+
+/**
+ * 아이콘 한 장 생성 — poc/ai-evaluation의 canary가 호출한다 (평가 도구는 파이프라인 로직을 복사하지 않고 호출만 한다).
+ * generateAll()과 같은 CONFIG / Style Spec / 후처리를 쓰고, 지표 계산과 metadata 저장은 하지 않는다.
+ * rawPath(1024px)는 지우지 않고 남기며, assetPath(512px)를 돌려준다.
+ */
+export function renderIcon(
+  item: FinalItem,
+  rawPath: string,
+  assetPath: string,
+  previewPath: string,
+): { prompt: string; latencyMs: number } {
+  const { prompt } = buildIconPrompt(item);
+  const { latencyMs } = generateImage(prompt, rawPath, CONFIG);
+  postProcessImage(rawPath, assetPath, previewPath, CONFIG);
+  return { prompt, latencyMs };
+}
+
+/**
+ * 같은 값이면 같은 이미지가 나온다 (같은 프롬프트 + seed + 생성 조건 — v0.6.3에서 확인).
+ * canary 캐시 키로 쓴다. Style Spec / 모델 / seed가 바뀌면 키도 바뀐다.
+ */
+export function iconRenderKey(item: FinalItem): string {
+  const { prompt } = buildIconPrompt(item);
+  const { model, quantization, seed, width, height, steps, guidance, referenceImages, outputSize, previewSize } =
+    CONFIG;
+  return JSON.stringify({
+    prompt,
+    model,
+    quantization,
+    seed,
+    width,
+    height,
+    steps,
+    guidance,
+    referenceImages,
+    outputSize,
+    previewSize,
+  });
 }
 
 interface GenerateResult {
@@ -2464,9 +2504,12 @@ async function run() {
   );
 }
 
-run().catch(
-  (err) => {
-    console.error(err);
-    process.exit(1);
-  },
-);
+// poc/ai-evaluation이 renderIcon()을 import하므로 직접 실행할 때만 돈다.
+if (import.meta.main) {
+  run().catch(
+    (err) => {
+      console.error(err);
+      process.exit(1);
+    },
+  );
+}

@@ -3,7 +3,7 @@
  *
  * 아이템별:
  *   - 출력이 같으면 항상 same
- *   - validator가 하나라도 pass → fail이면 regressed
+ *   - validator(violation 등급)가 하나라도 pass → fail이면 regressed. warning 등급 변화는 details에만 남긴다.
  *   - judge 점수는 항목 우선순위대로 비교한다 (suite.judge.criteria 순서 = 우선순위,
  *     icon-subject는 Identity > Representative > Compact). 처음으로 점수가 다른 항목이
  *     떨어졌으면 regressed, 올랐으면 improved. 뒤 항목의 변화는 details에만 남긴다.
@@ -18,6 +18,7 @@
  * 채택은 자동으로 하지 않는다 — 판단 자료만 만든다.
  */
 
+import { isWarning } from "./validate.ts";
 import type { ItemChange, ItemComparison, ItemEvaluation, Metric, Suite, Verdict } from "./types.ts";
 
 function compareItem(base: ItemEvaluation, cand: ItemEvaluation, suite: Suite): ItemComparison {
@@ -43,7 +44,8 @@ function compareItem(base: ItemEvaluation, cand: ItemEvaluation, suite: Suite): 
     const b = base.checks[name];
     const a = cand.checks[name];
     if (b === undefined || a === b) continue;
-    details.push(`${name} ${b ? "pass" : "fail"}→${a ? "pass" : "fail"}`);
+    details.push(`${name}${isWarning(suite, name) ? " (warning)" : ""} ${b ? "pass" : "fail"}→${a ? "pass" : "fail"}`);
+    if (isWarning(suite, name)) continue;
     if (!a) checkDown = true;
     else checkUp = true;
   }

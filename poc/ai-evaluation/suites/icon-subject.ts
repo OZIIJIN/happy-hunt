@@ -11,9 +11,15 @@ import {
   type InputItem,
   type SubjectPlan,
 } from "../../icon-subject-template/generate-templates.ts";
+import {
+  iconRenderKey,
+  renderIcon,
+  type FinalItem,
+} from "../../icon-generation-pipeline/generate-icons.ts";
 import type { DatasetItem, Suite, Validator } from "../core/types.ts";
 
-const MAX_WORDS = 6;
+// v0.7.0-s6부터 12단어 초과는 warning (형태 정보를 다시 담으므로 6단어 제한은 너무 짧다).
+const MAX_WORDS = 12;
 
 // 명확한 색 표현만 검사한다. orange / peach / gold / cream처럼 사물 이름과 겹치는 단어는
 // 오탐이 나므로 넣지 않고, 실제 실패 사례가 나오면 추가를 검토한다 (16.7-2).
@@ -54,8 +60,9 @@ const validators: Validator[] = [
     },
   },
   {
-    name: "max_6_words",
+    name: "max_12_words",
     description: `icon_subject_base ${MAX_WORDS}단어 이하`,
+    severity: "warning",
     check: (o) => words(base(o)).length <= MAX_WORDS,
   },
   {
@@ -66,6 +73,21 @@ const validators: Validator[] = [
 ];
 
 const displayInput = (input: DatasetItem) => `${input.name} (${input.category})`;
+
+// canary: icon_subject_base를 그대로 아이콘 파이프라인(현재 CONFIG / Style Spec)에 넣어 그린다.
+// Stage 2(색 판단)가 아직 없어 색은 넣지 않는다 — 고유색 없는 대상(책 등)은 색이 섞일 수 있다 (v0.6.3-s1).
+function canaryItem(output: unknown | null, input: DatasetItem): FinalItem | null {
+  const b = base(output);
+  if (!b) return null;
+  return {
+    name: String(asPlan(output)?.name_en ?? input.name),
+    evidence: "",
+    category: String(input.category),
+    visual_description: "",
+    uniqueness: "GENERIC",
+    icon_subject: b,
+  };
+}
 
 export const iconSubjectSuite: Suite = {
   name: "icon-subject",
@@ -92,11 +114,14 @@ export const iconSubjectSuite: Suite = {
   judge: {
     // v2 (2026-11-11): PLACE / ACTIVITY를 대표 사물로 바꿔 그린 것은 Identity 유지로 본다
     //   (v1은 놀이공원 → Ferris Wheel을 "장소 자체가 아님"으로 Identity 1점 — ACTIVITY 장비는 3점과 어긋남).
-    version: "icon-subject-judge-v2",
-    promptFile: "prompts/judges/icon-subject-judge-v2.md",
-    // 순서 = 우선순위 (Identity > Representative > Compact)
+    // v3 (2026-11-11): Drawable Shape Sufficiency 추가 — 이름만으로 형태가 정해지지 않는데 형태 정보가 없으면 감점
+    //   (v0.7.0-s5 이미지 확인: judge 3/3/3인 `Strawberry Cake`, `Sunset`이 그림에서 덩어리로 무너짐).
+    version: "icon-subject-judge-v3",
+    promptFile: "prompts/judges/icon-subject-judge-v3.md",
+    // 순서 = 우선순위 (Identity > Drawable > Representative > Compact)
     criteria: [
       { key: "identity_match", label: "Identity Match" },
+      { key: "drawable_shape", label: "Drawable Shape" },
       { key: "representative_motif", label: "Representative Motif" },
       { key: "compact_motif", label: "Compact Motif" },
     ],
@@ -107,6 +132,19 @@ export const iconSubjectSuite: Suite = {
     toJudgeInput: (output, input) => {
       const b = base(output);
       return b ? { name: input.name, category: input.category, output: b } : null;
+    },
+  },
+
+  canary: {
+    // 단순 OBJECT 책 / ANIMAL 강아지 / 복합 FOOD 딸기 케이크 / NATURE 노을 / ACTIVITY 수영 / PLACE 카페
+    ids: ["icon-002", "icon-003", "icon-001", "icon-004", "icon-005", "icon-030"],
+    renderKey: (o, input) => {
+      const item = canaryItem(o, input);
+      return item ? iconRenderKey(item) : null;
+    },
+    render: (o, input, outPath) => {
+      const item = canaryItem(o, input)!;
+      renderIcon(item, outPath.replace(/\.png$/, ".raw.png"), outPath, outPath.replace(/\.png$/, ".64.png"));
     },
   },
 

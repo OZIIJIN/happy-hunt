@@ -61,6 +61,11 @@ export interface RawResultsFile {
 export interface Validator {
   name: string;
   description: string;
+  /**
+   * violation(기본): 실패하면 rule_violation — Rule Violation 지표와 PASS/FAIL 판정에 들어간다.
+   * warning: 실패해도 rule_violation이 아니다. Warning 지표와 report에만 표시하고 회귀 판정에 쓰지 않는다.
+   */
+  severity?: "violation" | "warning";
   check: (output: unknown | null, input: DatasetItem) => boolean;
 }
 
@@ -87,6 +92,20 @@ export interface JudgeSpec {
   toJudgeInput: (output: unknown | null, input: DatasetItem) => Record<string, unknown> | null;
 }
 
+/**
+ * canary: 버전마다 일부 아이템을 실제 최종 산출물(예: 아이콘 이미지)로 만들어 개발자가 눈으로 확인한다.
+ * 텍스트 평가만으로는 "그림이 되는가"를 못 본다 (v0.7.0-s5에서 judge 3/3/3인 `Strawberry Cake`가 그림에서 실패).
+ * 판단은 개발자가 한다 — 도구는 생성과 baseline 나란히 보여주기만 한다.
+ */
+export interface CanarySpec {
+  /** 고정 canary 아이템 id (난이도가 다른 유형을 섞는다) */
+  ids: string[];
+  /** 같은 키면 다시 생성하지 않고 캐시 이미지를 쓴다. 출력이 없으면 null (생성하지 않음). */
+  renderKey: (output: unknown | null, input: DatasetItem) => string | null;
+  /** outPath에 PNG를 쓴다 */
+  render: (output: unknown | null, input: DatasetItem, outPath: string) => Promise<void> | void;
+}
+
 export interface Suite {
   name: string;
   /** 파이프라인 코드의 기본 시스템 프롬프트 (기록용) */
@@ -94,6 +113,7 @@ export interface Suite {
   run: (input: DatasetItem, opts: RunOptions) => Promise<RunOutput>;
   validators: Validator[];
   judge?: JudgeSpec;
+  canary?: CanarySpec;
   /** 출력이 같은지 판단할 때 쓰는 문자열. 같으면 아이템 비교는 항상 same. */
   outputKey: (output: unknown | null) => string;
   /** report 표에 보여줄 짧은 출력 문자열 */
@@ -116,6 +136,8 @@ export interface ItemEvaluation {
   error: string | null;
   checks: Record<string, boolean>;
   rule_violation: boolean;
+  /** warning 등급 check가 하나라도 실패 */
+  warning: boolean;
   /** judge가 없거나 아직 judge를 받지 않았으면 null */
   judge: JudgeScores | null;
   /** judge 결과의 출처: 캐시를 만든 버전 / "auto"(출력 없음 → 최저점) */

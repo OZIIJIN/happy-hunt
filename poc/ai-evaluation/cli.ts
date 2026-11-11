@@ -1,10 +1,10 @@
 /**
  * Prompt / Model Regression Runner CLI (prompt_model_regression_runner.md 14장, 16장).
  *
- *   npm run ai-eval -- --config <name> [--step report] [--skip-run] [--no-baseline]
- *                      [--judge-model <model>] [--force]
+ *   npm run ai-eval -- --config <name> [--step report|canary] [--skip-run] [--no-baseline]
+ *                      [--judge-model <model>] [--force] [--skip-canary]
  *
- * ① 기본 (--step run): 모델 실행 → raw-results.json → validator → judge 요청 생성 후 멈춤
+ * ① 기본 (--step run): 모델 실행 → raw-results.json → validator → canary 이미지 → judge 요청 생성 후 멈춤
  *    - judge할 새 출력이 없으면(전부 캐시) 바로 ③까지 진행한다.
  * ② 개발자가 Codex로 results/<version>/judge/JUDGE.md를 실행 → judge-output.json
  * ③ --step report: judge-output.json 검사 → 지표 집계 → baseline 비교 → report.md
@@ -13,11 +13,14 @@
  * --no-baseline  비교하지 않는다 (첫 baseline 실행)
  * --judge-model  judge에 쓴 Codex 모델을 기록한다 (③에서)
  * --force        이미 있는 raw-results.json을 덮어쓰고 다시 실행한다
+ * --skip-canary  canary 이미지 생성을 건너뛴다 (suite에 canary가 있을 때, 이미지당 약 55초)
+ * --step canary  기존 raw-results.json으로 canary 이미지만 만든다 (예: baseline canary 준비)
  */
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
+import { runCanary } from "./core/canary.ts";
 import { compare } from "./core/comparator.ts";
 import { computeMetrics, evaluateResults } from "./core/evaluate.ts";
 import {
@@ -40,26 +43,28 @@ import { getSuite } from "./suites/index.ts";
 
 interface Args {
   config: string;
-  step: "run" | "report";
+  step: "run" | "report" | "canary";
   skipRun: boolean;
   noBaseline: boolean;
   judgeModel: string | null;
   force: boolean;
+  skipCanary: boolean;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { config: "", step: "run", skipRun: false, noBaseline: false, judgeModel: null, force: false };
+  const args: Args = { config: "", step: "run", skipRun: false, noBaseline: false, judgeModel: null, force: false, skipCanary: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--config") args.config = argv[++i] ?? "";
     else if (a === "--step") {
       const s = argv[++i];
-      if (s !== "run" && s !== "report") throw new Error(`--step은 run 또는 report: ${s}`);
+      if (s !== "run" && s !== "report" && s !== "canary") throw new Error(`--step은 run / report / canary: ${s}`);
       args.step = s;
     } else if (a === "--skip-run") args.skipRun = true;
     else if (a === "--no-baseline") args.noBaseline = true;
     else if (a === "--judge-model") args.judgeModel = argv[++i] ?? null;
     else if (a === "--force") args.force = true;
+    else if (a === "--skip-canary") args.skipCanary = true;
     else throw new Error(`알 수 없는 옵션: ${a}`);
   }
   if (!args.config) throw new Error("--config가 필요하다 (예: --config icon-subject-v0.7.0-s3)");
@@ -89,8 +94,19 @@ async function stepRun(config: ExperimentConfig, suite: Suite, args: Args): Prom
   const validations = validateResults(raw.results, suite);
   writeJson(join(resultDir(config.version), "validation.json"), validations);
   const violated = validations.filter((v) => v.rule_violation);
-  console.log(`[validate]  rule violation ${violated.length}/${validations.length}`);
-  for (const v of violated) console.log(`            ${v.id}: ${failedChecks(v).join(", ")}`);
+  const warned = validations.filter((v) => v.warning);
+  console.log(
+    `[validate]  rule violation ${violated.length}/${validations.length}` +
+      (suite.validators.some((v) => v.severity === "warning") ? `, warning ${warned.length}/${validations.length}` : ""),
+  );
+  for (const v of validations.filter((v) => v.rule_violation || v.warning)) {
+    console.log(`            ${v.id}: ${failedChecks(v, suite).join(", ")}`);
+  }
+
+  if (suite.canary && !args.skipCanary) {
+    console.log(`[canary]    ${suite.canary.ids.length}개 이미지 (같은 문구는 캐시 재사용)`);
+    await runCanary(raw, suite);
+  }
 
   if (!suite.judge) return true;
 
@@ -223,6 +239,12 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const config = loadConfig(args.config);
   const suite = getSuite(config.experiment);
+
+  if (args.step === "canary") {
+    console.log(`[canary]    ${config.version}: 기존 raw-results.json으로 canary 이미지 생성`);
+    await runCanary(loadRawResults(config.version), suite);
+    return;
+  }
 
   if (args.step === "run") {
     const ready = await stepRun(config, suite, args);

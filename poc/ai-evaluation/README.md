@@ -12,6 +12,7 @@
 ```
 명확한 규칙 (schema, 길이, 색 단어)  → 코드 (Deterministic Validator)
 의미 품질 (대표 motif로 적절한가)    → LLM Judge = 개발자가 직접 실행하는 Codex CLI
+실제 산출물 (아이콘 그림이 되는가)   → canary 이미지 생성 = 코드, 판단 = 개발자 (눈으로)
 수치 계산 / 이전 버전 비교          → 코드 (Metric Aggregator, Regression Comparator)
 최종 채택                         → 개발자
 ```
@@ -19,7 +20,7 @@
 ## 실행 흐름 (실험 하나 = 명령 2번 + Codex 1번)
 
 ```bash
-# ① 모델 실행 → validator → judge 요청 생성 후 멈춤
+# ① 모델 실행 → validator → canary 이미지 → judge 요청 생성 후 멈춤
 npm run ai-eval -- --config icon-subject-v0.7.0-s3
 
 # ② 개발자가 Codex 실행 (에이전트가 대신 실행하지 않는다)
@@ -40,6 +41,20 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
 | `--skip-run` | 모델을 다시 돌리지 않고 기존 raw로 ①을 다시 (judge 프롬프트 변경 등) |
 | `--judge-model <m>` | judge에 쓴 Codex 모델 기록 |
 | `--force` | 이미 있는 `raw-results.json`을 덮어쓰고 모델 재실행 (없으면 덮어쓰기 거부) |
+| `--skip-canary` | canary 이미지 생성을 건너뜀 |
+| `--step canary` | 기존 raw로 canary 이미지만 생성 (예: baseline canary 준비) |
+
+### canary 이미지
+
+텍스트 judge만으로는 "그림이 되는가"를 못 본다 (v0.7.0-s5: judge 3/3/3인 `Strawberry Cake`가 이미지에서 덩어리로
+무너짐). 그래서 suite에 canary가 있으면 ①에서 고정 아이템 몇 개를 실제 산출물로 만든다.
+
+- icon-subject: 책 / 강아지 / 딸기 케이크 / 노을 / 수영 / 카페 6개를 `icon_subject_base` 그대로 아이콘 파이프라인
+  (`generate-icons.ts`의 `renderIcon`, 현재 CONFIG / Style Spec)으로 그린다. 이미지당 약 55초.
+  Stage 2(색 판단)가 아직 없어 색은 넣지 않는다 — 고유색 없는 책은 색이 섞일 수 있다.
+- 결과: `results/<version>/canary/<id>.png`. report.md의 "Canary 이미지"에 baseline과 나란히 나온다.
+- **판단은 개발자가 직접 한다.** 도구는 이미지를 채점하지 않는다.
+- 캐시: `results/_canary-cache/` — 같은 프롬프트 + seed + 생성 조건이면 이미지가 같으므로 다시 그리지 않는다.
 
 ## 새 실험(버전) 추가하는 법
 
@@ -134,25 +149,36 @@ poc/ai-evaluation/
 ## icon-subject suite 기준 (설계 문서 16.7)
 
 - 평가 대상: Stage 1 출력 `icon_subject_base` (아이템을 대표하는 짧은 영어 noun phrase)
-- Validator: `schema_valid`, `required_fields`, `not_empty`, `max_6_words`(6단어 초과 위반, 최소 없음),
-  `no_color_token`(red, yellow, green, blue, purple, pink, brown, white, black — orange/peach 등 사물과
-  겹치는 단어는 제외)
-- Judge (`icon-subject-judge-v2`, 0~3, 2 이상 통과): Identity Match / Representative Motif /
-  Compact Motif. 카테고리별 기대치는 Representative Motif 판단 기준으로 쓴다.
+- Validator: `schema_valid`, `required_fields`, `not_empty`, `no_color_token`(red, yellow, green, blue, purple,
+  pink, brown, white, black — orange/peach 등 사물과 겹치는 단어는 제외), `max_12_words`(**warning** — 12단어 초과,
+  v0.7.0-s5까지는 6단어 violation)
+  - warning 등급은 Rule Violation과 PASS / FAIL 판정에 들어가지 않고 Warning 지표와 report에만 표시된다.
+- Judge (`icon-subject-judge-v3`, 0~3, 2 이상 통과): Identity Match / **Drawable Shape** / Representative Motif /
+  Compact Motif (순서 = 우선순위). 카테고리별 기대치는 Representative Motif 판단 기준으로 쓴다.
+  - v3 (2026-11-11): Drawable Shape 추가 — 이름만으로 형태가 정해지지 않는데 형태/공간 정보가 없으면 감점,
+    이름 하나로 형태가 분명하면 짧아도 3점. 최소 형태 정보(용기, 받침, 지평선, 조각)는 Compact에서 감점하지 않는다.
   - v2 (2026-11-11): PLACE / ACTIVITY를 그 장소/활동을 바로 떠올리게 하는 대표 사물로 바꿔 그린 것은 Identity
     유지로 본다 (v1은 놀이공원 → Ferris Wheel을 Identity 1점, 낚시 → Fishing rod는 3점으로 어긋났다).
-  - v1으로 채점한 s2 / s3 / s4 (5개) 결과는 v1 기준 기록으로 남는다. v2와 비교하려면 `--skip-run`으로 다시 judge한다.
+  - v1으로 채점한 s2 / s3 / s4 (5개), v2로 채점한 s4-ds40 / s5 결과는 각 judge 기준 기록으로 남는다.
+    v3와 비교하려면 `--skip-run`으로 다시 judge한다. v0.7.0-s6부터 v3를 쓰고 s6을 새 baseline으로 둔다.
 
 ## 현재 상태 (2026-11-11)
 
-- 구현 완료: 설계 문서 16.6의 1~5단계 (Runner, Validator, Judge 요청/검사, Comparator, report).
-  item-extraction suite는 아직 없다.
-- `v0.7.0-s2`: Runner로 재실행 완료 (기존 s2 결과와 5개 모두 동일). rule violation 2/5
-  (icon-001 `Pink`, icon-004 `purple`). **judge는 받지 않았다** — 개발자가 judge는 s3부터 받기로 했다.
-- `v0.7.0-s3` 준비 완료, **아직 실행 안 함**: Stage 1 역할을 "짧은 시각 묘사 생성"에서 "대표 icon
-  motif 하나 선택"으로 재정의하는 실험. 프롬프트 `prompts/icon-subject/v0.7.0-s3.txt`, config
-  `configs/icon-subject-v0.7.0-s3.json` (baseline s2).
+- 구현 완료: 설계 문서 16.6의 1~5단계 (Runner, Validator, Judge 요청/검사, Comparator, report) + 16.8
+  (canary 이미지, warning 등급, judge v3). item-extraction suite는 아직 없다.
+- icon-subject 실험 기록 (각 결과 md: `poc/icon-subject-template/generated-templates/template-<version>/`)
+
+  | 버전 | 평가셋 / judge | 내용 | 판정 |
+  |---|---|---|---|
+  | v0.7.0-s2 | 5 / v1 | 짧은 시각 묘사 문장 (baseline) | — |
+  | v0.7.0-s3 | 5 / v1 | 역할 재정의: 대표 icon motif 선택 | FAIL |
+  | v0.7.0-s4 | 5 / v1 | 정체성 유지 우선순위 명시 | PASS |
+  | v0.7.0-s4-ds40 | 40 / v2 | s4를 40개 평가셋으로 재측정 (s5 baseline) | — |
+  | v0.7.0-s5 | 40 / v2 | 카테고리별 치환 정책 분리. 이미지 확인에서 짧은 motif가 복합 음식 / 자연 현상에서 무너짐 | FAIL |
+  | v0.7.0-s6 | 40 / v3 | **준비 중** — 최소 시각 구조를 담은 icon_subject, 새 baseline (`--no-baseline`) | |
+
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은
   좋아졌는지 판단할 수 없으므로 same으로 숨기지 않고 `changed`(판단 불가)로 따로 보여준다.
   baseline 일부만 judge가 있어도 judge 비교를 통째로 생략한다.
+- Validator `no_color_token` 오탐(`Red Bean`)은 1건이라 보류 — 같은 오탐이 한 번 더 나오면 예외를 추가한다.

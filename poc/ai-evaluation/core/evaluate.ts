@@ -59,6 +59,7 @@ export function evaluateResults(
       error: r.error,
       checks: v.checks,
       rule_violation: v.rule_violation,
+      warning: v.warning,
       judge,
       judge_source: judgeSource,
       judge_model: judgeModel,
@@ -122,10 +123,20 @@ export function computeMetrics(
     higherIsBetter: false,
     gate: true,
   });
+  if (suite.validators.some((v) => v.severity === "warning")) {
+    metrics.push({
+      key: "warning",
+      label: "Warning",
+      value: pct(items.filter((i) => i.warning).length, total),
+      unit: "%",
+      higherIsBetter: false,
+      gate: false,
+    });
+  }
   for (const v of suite.validators) {
     metrics.push({
       key: `check_${v.name}`,
-      label: `  └ ${v.name}`,
+      label: `  └ ${v.name}${v.severity === "warning" ? " (warning)" : ""}`,
       value: pct(items.filter((i) => i.checks[v.name]).length, total),
       unit: "%",
       higherIsBetter: true,
