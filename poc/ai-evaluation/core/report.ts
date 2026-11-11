@@ -104,6 +104,44 @@ function judgeReasons(cmp: ItemComparison, suite: Suite): string[] {
   return lines;
 }
 
+/**
+ * dataset 아이템에 group 필드가 있으면 유형별로 묶어 보여준다 (모델/judge에는 넘기지 않는 기록용 필드).
+ * 특정 유형(예: 상태가 정체성인 아이템)에서 반복 실패하는지 보기 위해서다.
+ */
+function groupSection(input: ReportInput): string[] {
+  const { suite, candidate, comparison } = input;
+  const groupOf = (i: ItemEvaluation) => (typeof i.input.group === "string" ? i.input.group : null);
+  const groups = [...new Set(candidate.items.map(groupOf).filter((g): g is string => g !== null))];
+  if (groups.length === 0) return [];
+
+  const judge = suite.judge;
+  const changeById = new Map(comparison?.items.map((i) => [i.id, i.change]) ?? []);
+  const header =
+    "| 유형 | 아이템 수 | Rule Violation |" +
+    (judge ? judge.criteria.map((c) => ` ${c.label} (≥${judge.passScore}) |`).join("") : "") +
+    (comparison ? " Improved / Regressed |" : "");
+  const sep = "|---|---|---|" + (judge ? "---|".repeat(judge.criteria.length) : "") + (comparison ? "---|" : "");
+
+  const rows = groups.map((g) => {
+    const items = candidate.items.filter((i) => groupOf(i) === g);
+    const n = items.length;
+    const ratio = (k: number) => `${k}/${n}`;
+    let row = `| ${g} | ${n} | ${ratio(items.filter((i) => i.rule_violation).length)} |`;
+    if (judge) {
+      for (const c of judge.criteria) {
+        row += ` ${ratio(items.filter((i) => (i.judge?.[c.key]?.score ?? -1) >= judge.passScore).length)} |`;
+      }
+    }
+    if (comparison) {
+      const changes = items.map((i) => changeById.get(i.id));
+      row += ` ${changes.filter((c) => c === "improved").length} / ${changes.filter((c) => c === "regressed").length} |`;
+    }
+    return row;
+  });
+
+  return ["## 유형별", "", header, sep, ...rows, ""];
+}
+
 export function buildReport(input: ReportInput): string {
   const { suite, candidate, baseline, baselineJudged, comparison } = input;
   const cfg = candidate.raw.config;
@@ -220,6 +258,8 @@ export function buildReport(input: ReportInput): string {
     for (const m of candidate.metrics) out.push(`| ${m.label} | ${fmt(m)} |`);
     out.push("");
   }
+
+  out.push(...groupSection(input));
 
   const judgeHeader = suite.judge ? ` judge (${suite.judge.criteria.map((c) => c.label).join(" / ")}) |` : "";
   const changeById = new Map(comparison?.items.map((i) => [i.id, i.change]) ?? []);
