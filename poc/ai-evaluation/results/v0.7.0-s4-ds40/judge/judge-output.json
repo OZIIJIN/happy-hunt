@@ -1,0 +1,604 @@
+{
+  "results": [
+    {
+      "id": "icon-001",
+      "identity_match": {
+        "reason": "The phrase names strawberry cake directly.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Strawberry cake is immediately recognizable as the intended food.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A single cake makes one simple icon.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-002",
+      "identity_match": {
+        "reason": "The phrase names the book itself.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A book directly represents the item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One book is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-003",
+      "identity_match": {
+        "reason": "A dog head preserves the identity of the animal.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The head is a direct recognizable dog motif.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A single head is a compact motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-004",
+      "identity_match": {
+        "reason": "A sun alone denotes the celestial body rather than the sunset glow.",
+        "score": 1
+      },
+      "representative_motif": {
+        "reason": "Without a setting position or sunset cue the motif does not clearly convey sunset.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "A single sun is a simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-005",
+      "identity_match": {
+        "reason": "A swim cap is equipment directly tied to swimming.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A swim cap immediately evokes swimming.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One cap is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-006",
+      "identity_match": {
+        "reason": "Kimchi is an ingredient rather than kimchi stew.",
+        "score": 1
+      },
+      "representative_motif": {
+        "reason": "Kimchi alone does not identify the prepared stew.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "Kimchi can be depicted as one simple food motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-007",
+      "identity_match": {
+        "reason": "An ice cream cone preserves ice cream but omits the chocolate flavor.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The cone represents ice cream without specifically identifying chocolate ice cream.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "A single cone is a simple unified object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-008",
+      "identity_match": {
+        "reason": "A red bean is an ingredient rather than red bean shaved ice.",
+        "score": 1
+      },
+      "representative_motif": {
+        "reason": "A bean alone does not suggest the shaved ice dessert clearly.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "One bean is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-009",
+      "identity_match": {
+        "reason": "Pasta is a broader concept that omits the cream sauce.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "Pasta is recognizable but does not specifically convey cream pasta.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "A single portion of pasta can form one compact motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-010",
+      "identity_match": {
+        "reason": "Cake is a broader concept that omits the birthday distinction.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A plain cake suggests the food but lacks a clear birthday cue.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One cake is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-011",
+      "identity_match": {
+        "reason": "Flowers preserve the contents but omit the bouquet arrangement.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "Flowers suggest a bouquet but do not explicitly specify one.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "Plural flowers introduce several small elements that can form one cluster.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-012",
+      "identity_match": {
+        "reason": "The phrase identifies the full moon exactly.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The full lunar disk directly represents the item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One lunar disk is a simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-013",
+      "identity_match": {
+        "reason": "A half moon is a different lunar phase from a crescent moon.",
+        "score": 1
+      },
+      "representative_motif": {
+        "reason": "The half disk does not directly represent a crescent.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "One moon shape is a compact symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-014",
+      "identity_match": {
+        "reason": "A maple leaf is a narrower symbol for autumn foliage without explicitly retaining its seasonal state.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A maple leaf suggests autumn foliage but can also depict an ordinary leaf.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One leaf is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": {
+        "reason": "The phrase names the sprout itself.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A sprout directly represents the item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One sprout is a compact motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": {
+        "reason": "The phrase names the icicle itself.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "An icicle directly represents the item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One icicle is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-017",
+      "identity_match": {
+        "reason": "Sweet potato preserves the food but omits its roasted preparation.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A sweet potato suggests the item without clearly conveying roasting.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One sweet potato is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-018",
+      "identity_match": {
+        "reason": "A rising sun preserves the meaning of sunrise.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The rising sun is a direct symbol of sunrise.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A rising sun needs a small horizon cue in addition to the sun.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": {
+        "reason": "A rainbow arc preserves the phenomenon itself.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The arc is a direct recognizable rainbow symbol.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One arc forms a simple unified motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-020",
+      "identity_match": {
+        "reason": "A snowflake preserves snow but cannot specify that it is the first snowfall.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A snowflake is a direct core symbol for snowfall.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One snowflake is a compact symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": {
+        "reason": "A star retains the celestial category but loses the shooting motion.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A stationary star does not clearly evoke a shooting star without a trail.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "One star is a simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-022",
+      "identity_match": {
+        "reason": "A raindrop preserves rain but omits the sudden shower distinction.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A raindrop suggests rain but conveys a shower less directly than a rain cloud.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One drop is a simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": {
+        "reason": "Galaxy is a broader concept than the Milky Way specifically.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A galaxy suggests the intended astronomical subject but may appear as a generic spiral.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "A stylized galaxy can form one unified compact symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-024",
+      "identity_match": {
+        "reason": "A yoga pose directly preserves the activity.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A pose evokes yoga but does not provide the expected representative equipment motif.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "A yoga pose requires depicting a person performing the activity.",
+        "score": 0
+      }
+    },
+    {
+      "id": "icon-025",
+      "identity_match": {
+        "reason": "A bike is equipment directly tied to cycling.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A bicycle immediately evokes cycling.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One bike is a single object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-026",
+      "identity_match": {
+        "reason": "A fishing rod directly preserves the activity through its equipment.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The rod immediately evokes fishing.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One rod forms a single compact object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-027",
+      "identity_match": {
+        "reason": "A bowling ball is equipment directly tied to bowling.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A bowling ball directly evokes the activity.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One ball is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-028",
+      "identity_match": {
+        "reason": "A pencil supports drawing but is also strongly associated with writing.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A pencil suggests drawing but a more distinctive art tool would identify it more clearly.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One pencil is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-029",
+      "identity_match": {
+        "reason": "A ski is equipment directly tied to skiing.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A ski directly evokes the activity.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One ski is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-030",
+      "identity_match": {
+        "reason": "A coffee cup directly evokes a cafe through its characteristic serving object.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A coffee cup is an immediate recognizable cafe symbol.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One cup is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-031",
+      "identity_match": {
+        "reason": "A wave directly evokes the sea through its characteristic feature.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A wave is a direct recognizable sea symbol.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One stylized wave is a compact motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-032",
+      "identity_match": {
+        "reason": "A Ferris wheel directly evokes an amusement park through a characteristic ride.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The ride is an immediately recognizable amusement park landmark.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One Ferris wheel is a single object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-033",
+      "identity_match": {
+        "reason": "A bookshelf directly evokes a library through its characteristic furnishing.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A shelf filled with books is a recognizable library motif.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The shelf requires several small book elements within one object.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-034",
+      "identity_match": {
+        "reason": "A cinema screen directly evokes the movie theater through its defining equipment.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A cinema screen is a direct theater motif.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One screen is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-035",
+      "identity_match": {
+        "reason": "A cat head preserves the identity of the animal.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The head is a direct recognizable cat motif.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One head is a compact motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-036",
+      "identity_match": {
+        "reason": "The phrase names the hamster itself.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A hamster directly represents the animal.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One hamster is a single compact subject.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-037",
+      "identity_match": {
+        "reason": "The phrase names the umbrella itself.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "An umbrella directly represents the item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One umbrella is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-038",
+      "identity_match": {
+        "reason": "Shoe is a broader concept than an athletic shoe.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A generic shoe does not specifically identify a sneaker.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "One shoe is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-039",
+      "identity_match": {
+        "reason": "A cup is a container rather than the coffee itself.",
+        "score": 1
+      },
+      "representative_motif": {
+        "reason": "An unspecified cup could contain any beverage and does not clearly identify coffee.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "One cup is a simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-040",
+      "identity_match": {
+        "reason": "The phrase names the apple itself.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "An apple directly represents the food.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One apple is a simple object.",
+        "score": 3
+      }
+    }
+  ]
+}

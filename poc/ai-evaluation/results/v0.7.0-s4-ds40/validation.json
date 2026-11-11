@@ -1,0 +1,442 @@
+[
+  {
+    "id": "icon-001",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-002",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-003",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-004",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-005",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-006",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-007",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-008",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": false
+    },
+    "rule_violation": true
+  },
+  {
+    "id": "icon-009",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-010",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-011",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-012",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-013",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-014",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-015",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-016",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-017",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-018",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-019",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-020",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-021",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-022",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-023",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-024",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-025",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-026",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-027",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-028",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-029",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-030",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-031",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-032",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-033",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-034",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-035",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-036",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-037",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-038",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-039",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  },
+  {
+    "id": "icon-040",
+    "checks": {
+      "schema_valid": true,
+      "required_fields": true,
+      "not_empty": true,
+      "max_6_words": true,
+      "no_color_token": true
+    },
+    "rule_violation": false
+  }
+]

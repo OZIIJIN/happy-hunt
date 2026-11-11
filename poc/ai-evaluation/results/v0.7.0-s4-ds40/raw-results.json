@@ -1,0 +1,735 @@
+{
+  "config": {
+    "experiment": "icon-subject",
+    "version": "v0.7.0-s4-ds40",
+    "baseline": null,
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "prompt": "prompts/icon-subject/v0.7.0-s4.txt",
+    "dataset": "datasets/icon-subject-40.json"
+  },
+  "system_prompt": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by an image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image.\nYour job is only to decide WHAT single simple motif should represent the item.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base: a short English noun phrase for the representative icon motif.\n\nRules:\n\n1. Choose ONE simple and compact motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Prefer the most direct and recognizable representation of the input.\n\n3. icon_subject_base should be a short noun phrase, not a scene description.\n   Keep only the information needed to identify the motif.\n\n4. Identity preservation has higher priority than simplicity.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n5. Remove only these details:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - scenery\n   - art style\n\n6. FOOD / OBJECT:\n   Use the item itself or its simplest recognizable form.\n\n7. ANIMAL:\n   Use the animal itself, or its face/head when that makes a simpler\n   and recognizable icon.\n\n8. ACTIVITY:\n   Choose one object or piece of equipment directly associated with the activity.\n   Do not choose an object primarily associated with a different activity.\n   Do not represent the activity with a person or full location.\n\n9. PLACE:\n   Choose one compact object or landmark that directly represents the place.\n\n10. NATURE:\n    Choose the core natural phenomenon or symbol itself.\n    Do not choose secondary scenery that merely appears around it.\n\nPriority: identity > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn?\"\n\nKeep icon_subject_base as short as possible\nWITHOUT losing the identity of the original item.\n",
+  "started_at": "2026-11-11T04:13:00.495Z",
+  "results": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Strawberry Cake",
+        "icon_subject_base": "Strawberry Cake"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Strawberry Cake\",\n  \"icon_subject_base\": \"Strawberry Cake\"\n}",
+      "latency_ms": 7902,
+      "prompt_tokens": 535,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Book",
+        "icon_subject_base": "Book"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Book\",\n  \"icon_subject_base\": \"Book\"\n}",
+      "latency_ms": 2257,
+      "prompt_tokens": 532,
+      "output_tokens": 26
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog head"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Dog\",\n  \"icon_subject_base\": \"Dog head\"\n}",
+      "latency_ms": 2376,
+      "prompt_tokens": 535,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunset",
+        "icon_subject_base": "Sun"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sunset\",\n  \"icon_subject_base\": \"Sun\"\n}",
+      "latency_ms": 2259,
+      "prompt_tokens": 533,
+      "output_tokens": 26
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "icon_subject_base": "Swim Cap"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Swimming\",\n  \"icon_subject_base\": \"Swim Cap\"\n}",
+      "latency_ms": 2258,
+      "prompt_tokens": 533,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-006",
+      "input": {
+        "id": "icon-006",
+        "name": "김치찌개",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Kimchi Stew",
+        "icon_subject_base": "Kimchi"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Kimchi Stew\",\n  \"icon_subject_base\": \"Kimchi\"\n}",
+      "latency_ms": 2628,
+      "prompt_tokens": 535,
+      "output_tokens": 29
+    },
+    {
+      "id": "icon-007",
+      "input": {
+        "id": "icon-007",
+        "name": "초코 아이스크림",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Chocolate Ice Cream",
+        "icon_subject_base": "Ice Cream Cone"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Chocolate Ice Cream\",\n  \"icon_subject_base\": \"Ice Cream Cone\"\n}",
+      "latency_ms": 2767,
+      "prompt_tokens": 536,
+      "output_tokens": 30
+    },
+    {
+      "id": "icon-008",
+      "input": {
+        "id": "icon-008",
+        "name": "팥빙수",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Red Bean Ice,",
+        "icon_subject_base": "Red Bean"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Red Bean Ice,\",\n  \"icon_subject_base\": \"Red Bean\"\n}",
+      "latency_ms": 2590,
+      "prompt_tokens": 535,
+      "output_tokens": 30
+    },
+    {
+      "id": "icon-009",
+      "input": {
+        "id": "icon-009",
+        "name": "크림 파스타",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Cream Pasta",
+        "icon_subject_base": "Pasta"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cream Pasta\",\n  \"icon_subject_base\": \"Pasta\"\n}",
+      "latency_ms": 2460,
+      "prompt_tokens": 535,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-010",
+      "input": {
+        "id": "icon-010",
+        "name": "생일 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Birthday Cake",
+        "icon_subject_base": "Cake"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Birthday Cake\",\n  \"icon_subject_base\": \"Cake\"\n}",
+      "latency_ms": 2322,
+      "prompt_tokens": 535,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-011",
+      "input": {
+        "id": "icon-011",
+        "name": "꽃다발",
+        "category": "OBJECT",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Bouquet",
+        "icon_subject_base": "Flowers"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Bouquet\",\n  \"icon_subject_base\": \"Flowers\"\n}",
+      "latency_ms": 2305,
+      "prompt_tokens": 534,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-012",
+      "input": {
+        "id": "icon-012",
+        "name": "보름달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Full Moon",
+        "icon_subject_base": "Full Moon"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Full Moon\",\n  \"icon_subject_base\": \"Full Moon\"\n}",
+      "latency_ms": 2365,
+      "prompt_tokens": 534,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-013",
+      "input": {
+        "id": "icon-013",
+        "name": "초승달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Half Moon",
+        "icon_subject_base": "Half Moon"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Half Moon\",\n  \"icon_subject_base\": \"Half Moon\"\n}",
+      "latency_ms": 2372,
+      "prompt_tokens": 534,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-014",
+      "input": {
+        "id": "icon-014",
+        "name": "단풍",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Autumn Maple",
+        "icon_subject_base": "Maple Leaf"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Autumn Maple\",\n  \"icon_subject_base\": \"Maple Leaf\"\n}",
+      "latency_ms": 2495,
+      "prompt_tokens": 533,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-015",
+      "input": {
+        "id": "icon-015",
+        "name": "새싹",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sprout",
+        "icon_subject_base": "Sprout"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sprout\",\n  \"icon_subject_base\": \"Sprout\"\n}",
+      "latency_ms": 2323,
+      "prompt_tokens": 533,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Icicle",
+        "icon_subject_base": "Icicle"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Icicle\",\n  \"icon_subject_base\": \"Icicle\"\n}",
+      "latency_ms": 2354,
+      "prompt_tokens": 534,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-017",
+      "input": {
+        "id": "icon-017",
+        "name": "군고구마",
+        "category": "FOOD",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Korean Sweet Potato",
+        "icon_subject_base": "Sweet Potato"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Korean Sweet Potato\",\n  \"icon_subject_base\": \"Sweet Potato\"\n}",
+      "latency_ms": 2398,
+      "prompt_tokens": 535,
+      "output_tokens": 29
+    },
+    {
+      "id": "icon-018",
+      "input": {
+        "id": "icon-018",
+        "name": "일출",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunrise",
+        "icon_subject_base": "Rising Sun"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sunrise\",\n  \"icon_subject_base\": \"Rising Sun\"\n}",
+      "latency_ms": 2316,
+      "prompt_tokens": 533,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-019",
+      "input": {
+        "id": "icon-019",
+        "name": "무지개",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Rainbow",
+        "icon_subject_base": "Rainbow arc"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Rainbow\",\n  \"icon_subject_base\": \"Rainbow arc\"\n}",
+      "latency_ms": 2379,
+      "prompt_tokens": 534,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-020",
+      "input": {
+        "id": "icon-020",
+        "name": "첫눈",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "First Snow",
+        "icon_subject_base": "Snowflake"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"First Snow\",\n  \"icon_subject_base\": \"Snowflake\"\n}",
+      "latency_ms": 2316,
+      "prompt_tokens": 533,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-021",
+      "input": {
+        "id": "icon-021",
+        "name": "별똥별",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shooting Star",
+        "icon_subject_base": "Star"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Shooting Star\",\n  \"icon_subject_base\": \"Star\"\n}",
+      "latency_ms": 2382,
+      "prompt_tokens": 534,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-022",
+      "input": {
+        "id": "icon-022",
+        "name": "소나기",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shower",
+        "icon_subject_base": "Raindrop"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Shower\",\n  \"icon_subject_base\": \"Raindrop\"\n}",
+      "latency_ms": 2339,
+      "prompt_tokens": 534,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-023",
+      "input": {
+        "id": "icon-023",
+        "name": "은하수",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Milky Way",
+        "icon_subject_base": "Galaxy"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Milky Way\",\n  \"icon_subject_base\": \"Galaxy\"\n}",
+      "latency_ms": 2384,
+      "prompt_tokens": 534,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-024",
+      "input": {
+        "id": "icon-024",
+        "name": "요가",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Yoga",
+        "icon_subject_base": "Yoga pose"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Yoga\",\n  \"icon_subject_base\": \"Yoga pose\"\n}",
+      "latency_ms": 2275,
+      "prompt_tokens": 533,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-025",
+      "input": {
+        "id": "icon-025",
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Cycling",
+        "icon_subject_base": "Bike"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cycling\",\n  \"icon_subject_base\": \"Bike\"\n}",
+      "latency_ms": 2279,
+      "prompt_tokens": 535,
+      "output_tokens": 26
+    },
+    {
+      "id": "icon-026",
+      "input": {
+        "id": "icon-026",
+        "name": "낚시",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Fishing",
+        "icon_subject_base": "Fishing rod"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Fishing\",\n  \"icon_subject_base\": \"Fishing rod\"\n}",
+      "latency_ms": 2254,
+      "prompt_tokens": 534,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-027",
+      "input": {
+        "id": "icon-027",
+        "name": "볼링",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Bowling",
+        "icon_subject_base": "Bowling ball"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Bowling\",\n  \"icon_subject_base\": \"Bowling ball\"\n}",
+      "latency_ms": 2257,
+      "prompt_tokens": 533,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "icon_subject_base": "Pencil"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Drawing\",\n  \"icon_subject_base\": \"Pencil\"\n}",
+      "latency_ms": 2280,
+      "prompt_tokens": 534,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "icon_subject_base": "Ski"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Ski\",\n  \"icon_subject_base\": \"Ski\"\n}",
+      "latency_ms": 2231,
+      "prompt_tokens": 533,
+      "output_tokens": 26
+    },
+    {
+      "id": "icon-030",
+      "input": {
+        "id": "icon-030",
+        "name": "카페",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cafe",
+        "icon_subject_base": "Coffee cup"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cafe\",\n  \"icon_subject_base\": \"Coffee cup\"\n}",
+      "latency_ms": 2251,
+      "prompt_tokens": 532,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-031",
+      "input": {
+        "id": "icon-031",
+        "name": "바다",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Sea",
+        "icon_subject_base": "Wave"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sea\",\n  \"icon_subject_base\": \"Wave\"\n}",
+      "latency_ms": 2246,
+      "prompt_tokens": 533,
+      "output_tokens": 26
+    },
+    {
+      "id": "icon-032",
+      "input": {
+        "id": "icon-032",
+        "name": "놀이공원",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Amusement Park",
+        "icon_subject_base": "Ferris Wheel"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Amusement Park\",\n  \"icon_subject_base\": \"Ferris Wheel\"\n}",
+      "latency_ms": 2558,
+      "prompt_tokens": 535,
+      "output_tokens": 30
+    },
+    {
+      "id": "icon-033",
+      "input": {
+        "id": "icon-033",
+        "name": "도서관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Library",
+        "icon_subject_base": "Bookshelf"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Library\",\n  \"icon_subject_base\": \"Bookshelf\"\n}",
+      "latency_ms": 2299,
+      "prompt_tokens": 534,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-034",
+      "input": {
+        "id": "icon-034",
+        "name": "영화관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Movie Theater",
+        "icon_subject_base": "Cinema Screen"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Movie Theater\",\n  \"icon_subject_base\": \"Cinema Screen\"\n}",
+      "latency_ms": 2393,
+      "prompt_tokens": 533,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-035",
+      "input": {
+        "id": "icon-035",
+        "name": "고양이",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Cat",
+        "icon_subject_base": "Cat head"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cat\",\n  \"icon_subject_base\": \"Cat head\"\n}",
+      "latency_ms": 2403,
+      "prompt_tokens": 534,
+      "output_tokens": 27
+    },
+    {
+      "id": "icon-036",
+      "input": {
+        "id": "icon-036",
+        "name": "햄스터",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Hamster",
+        "icon_subject_base": "Hamster"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Hamster\",\n  \"icon_subject_base\": \"Hamster\"\n}",
+      "latency_ms": 2398,
+      "prompt_tokens": 535,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-037",
+      "input": {
+        "id": "icon-037",
+        "name": "우산",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Umbrella",
+        "icon_subject_base": "Umbrella"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Umbrella\",\n  \"icon_subject_base\": \"Umbrella\"\n}",
+      "latency_ms": 2333,
+      "prompt_tokens": 533,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-038",
+      "input": {
+        "id": "icon-038",
+        "name": "운동화",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Sneakers",
+        "icon_subject_base": "Shoe"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sneakers\",\n  \"icon_subject_base\": \"Shoe\"\n}",
+      "latency_ms": 2354,
+      "prompt_tokens": 533,
+      "output_tokens": 28
+    },
+    {
+      "id": "icon-039",
+      "input": {
+        "id": "icon-039",
+        "name": "커피",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Coffee",
+        "icon_subject_base": "Cup"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Coffee\",\n  \"icon_subject_base\": \"Cup\"\n}",
+      "latency_ms": 2249,
+      "prompt_tokens": 532,
+      "output_tokens": 26
+    },
+    {
+      "id": "icon-040",
+      "input": {
+        "id": "icon-040",
+        "name": "사과",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Apple",
+        "icon_subject_base": "Apple"
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Apple\",\n  \"icon_subject_base\": \"Apple\"\n}",
+      "latency_ms": 2289,
+      "prompt_tokens": 533,
+      "output_tokens": 26
+    }
+  ]
+}

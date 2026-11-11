@@ -9,7 +9,7 @@
  * blind 평가: 버전 이름, baseline 출력, 대상 프롬프트는 넣지 않는다.
  */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 
 import { judgeKey, type JudgeCacheFile } from "./judge-cache.ts";
@@ -21,6 +21,7 @@ export const JUDGE_FILES = {
   input: "judge-input.json",
   schema: "judge-schema.json",
   output: "judge-output.json",
+  version: "judge-version.txt",
 } as const;
 
 export interface JudgeTarget {
@@ -77,6 +78,19 @@ function outputSchema(judge: JudgeSpec) {
 
 export function writeJudgeRequest(version: string, judge: JudgeSpec, pending: JudgeTarget[]): string {
   const dir = judgeDir(version);
+
+  // judge 프롬프트 버전이 바뀌었으면 이전 요청/결과(judge-output.json 포함)를 지우지 않고 옮겨 둔다.
+  const versionFile = join(dir, JUDGE_FILES.version);
+  if (existsSync(dir)) {
+    const prev = existsSync(versionFile) ? readFileSync(versionFile, "utf8").trim() : "unknown";
+    if (prev !== judge.version) {
+      const archived = `${dir}-${prev}`;
+      if (existsSync(archived)) throw new Error(`${archived}이 이미 있어 이전 judge 폴더를 옮길 수 없다.`);
+      renameSync(dir, archived);
+      console.log(`            이전 judge 폴더(${prev})를 ${archived}로 옮김`);
+    }
+  }
+
   const template = readFileSync(join(EVAL_DIR, judge.promptFile), "utf8");
 
   writeText(join(dir, JUDGE_FILES.instructions), template.replaceAll("{{COUNT}}", String(pending.length)));
@@ -85,6 +99,7 @@ export function writeJudgeRequest(version: string, judge: JudgeSpec, pending: Ju
     pending.map((t) => ({ id: t.id, ...t.judge_input })),
   );
   writeJson(join(dir, JUDGE_FILES.schema), outputSchema(judge));
+  writeText(versionFile, judge.version + "\n");
 
   if (existsSync(join(dir, JUDGE_FILES.output))) {
     console.log(

@@ -77,10 +77,13 @@ POC 디렉터리에 items.json / records.json을 따로 복사하지 않는다 �
 - **버전은 POC 전역 버저닝**을 따른다 (v0.5 추출, v0.6 아이콘, v0.7 icon_subject 템플릿, revision `-sN`).
   결과 폴더는 지우지 않는다.
 - **평가셋은 고정**한다. 아이템마다 `id` 필수 — 버전 간 비교는 id로 매칭한다.
+  선택 필드 `group`(예: compound, state)을 넣으면 report에 유형별 통과율 표가 생긴다 — 모델/judge에는 넘기지 않는다.
+  평가셋을 바꿔 다시 잰 결과는 버전 뒤에 `-ds<개수>`를 붙인다 (예: `v0.7.0-s4-ds40`).
 - **raw만 원본, 평가는 재계산**: report 단계에서 baseline도 현재 validator로 다시 검사한다.
 - **judge 캐시**: `results/_judge-cache/<judge 버전>.json`. judge 입력(아이템 + 출력 문자열)과 judge
   프롬프트 버전이 같으면 점수를 재사용한다 — Codex는 temperature를 고정할 수 없어서 생기는 가짜 회귀를 막는다.
   judge 프롬프트를 바꾸면 버전(`icon-subject-judge-v2` 등)을 올린다.
+  judge 버전이 바뀐 뒤 judge 요청을 다시 만들면 이전 `judge/` 폴더는 지우지 않고 `judge-<이전 버전>/`으로 옮긴다.
 - **blind 평가**: judge 입력에는 아이템 이름/카테고리/출력만 넣는다. 버전 이름, baseline 출력, 대상
   모델 프롬프트, 메모 원문은 넣지 않는다.
 - **judge 앵커 아이템(등산, 캠핑, 피아노)은 평가셋에 넣지 않는다.** 대상 프롬프트에 평가셋 아이템을
@@ -134,8 +137,11 @@ poc/ai-evaluation/
 - Validator: `schema_valid`, `required_fields`, `not_empty`, `max_6_words`(6단어 초과 위반, 최소 없음),
   `no_color_token`(red, yellow, green, blue, purple, pink, brown, white, black — orange/peach 등 사물과
   겹치는 단어는 제외)
-- Judge (`icon-subject-judge-v1`, 0~3, 2 이상 통과): Identity Match / Representative Motif /
-  Compact Motif. 카테고리별 기대치는 Representative Motif 판단 기준으로만 쓴다.
+- Judge (`icon-subject-judge-v2`, 0~3, 2 이상 통과): Identity Match / Representative Motif /
+  Compact Motif. 카테고리별 기대치는 Representative Motif 판단 기준으로 쓴다.
+  - v2 (2026-11-11): PLACE / ACTIVITY를 그 장소/활동을 바로 떠올리게 하는 대표 사물로 바꿔 그린 것은 Identity
+    유지로 본다 (v1은 놀이공원 → Ferris Wheel을 Identity 1점, 낚시 → Fishing rod는 3점으로 어긋났다).
+  - v1으로 채점한 s2 / s3 / s4 (5개) 결과는 v1 기준 기록으로 남는다. v2와 비교하려면 `--skip-run`으로 다시 judge한다.
 
 ## 현재 상태 (2026-11-11)
 

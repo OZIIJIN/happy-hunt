@@ -90,8 +90,10 @@ export const iconSubjectSuite: Suite = {
   validators,
 
   judge: {
-    version: "icon-subject-judge-v1",
-    promptFile: "prompts/judges/icon-subject-judge-v1.md",
+    // v2 (2026-11-11): PLACE / ACTIVITY를 대표 사물로 바꿔 그린 것은 Identity 유지로 본다
+    //   (v1은 놀이공원 → Ferris Wheel을 "장소 자체가 아님"으로 Identity 1점 — ACTIVITY 장비는 3점과 어긋남).
+    version: "icon-subject-judge-v2",
+    promptFile: "prompts/judges/icon-subject-judge-v2.md",
     // 순서 = 우선순위 (Identity > Representative > Compact)
     criteria: [
       { key: "identity_match", label: "Identity Match" },
