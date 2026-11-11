@@ -1,0 +1,125 @@
+{
+  "judge_version": "icon-subject-judge-v1",
+  "entries": {
+    "d984439ed637c05c": {
+      "judge_input": {
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "output": "Strawberry"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A strawberry is an ingredient of strawberry cake rather than the cake itself.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "A strawberry alone suggests the fruit and needs explanation to represent strawberry cake.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "A strawberry is one simple object suitable for a small icon.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s3",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:37:17.621Z"
+    },
+    "19e59083fe39465d": {
+      "judge_input": {
+        "name": "책",
+        "category": "OBJECT",
+        "output": "Open Book"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "An open book preserves the identity of the book itself.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "An open book immediately and directly represents a book.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "An open book is one simple object with a recognizable silhouette.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s3",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:37:17.621Z"
+    },
+    "f8b7dafbb3e99e3a": {
+      "judge_input": {
+        "name": "강아지",
+        "category": "ANIMAL",
+        "output": "Dog head"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A dog head preserves the identity of the dog through its defining facial features.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A dog head is a direct and immediately recognizable animal motif.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A single dog head forms one simple compact motif.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s3",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:37:17.621Z"
+    },
+    "0111b34a4ddea402": {
+      "judge_input": {
+        "name": "노을",
+        "category": "NATURE",
+        "output": "Sun"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The sun is related to sunset but does not preserve the evening glow or setting phenomenon.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "A generic sun suggests sunshine or daytime and needs a setting cue to communicate sunset.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The sun can be depicted as one simple symbol.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s3",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:37:17.621Z"
+    },
+    "3ef9f6899a84a6cc": {
+      "judge_input": {
+        "name": "수영",
+        "category": "ACTIVITY",
+        "output": "Swim Cap"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A swim cap is equipment directly tied to swimming and preserves the activity's identity.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A swim cap suggests swimming, but goggles provide a more distinctive and recognizable small pictogram.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "A swim cap is one simple object that fits a compact icon.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s3",
+      "judge_model": "GPT-6.1-Sol",
+      "judged_at": "2026-11-11T03:37:17.621Z"
+    }
+  }
+}
