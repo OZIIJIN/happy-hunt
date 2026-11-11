@@ -9,7 +9,7 @@
     },
     "output": "Open book",
     "image": "canary/icon-002.png",
-    "cached": false
+    "cached": true
   },
   {
     "id": "icon-003",
@@ -21,7 +21,7 @@
     },
     "output": "Dog head",
     "image": "canary/icon-003.png",
-    "cached": false
+    "cached": true
   },
   {
     "id": "icon-001",
@@ -33,7 +33,7 @@
     },
     "output": "Sliced cake with strawberry",
     "image": "canary/icon-001.png",
-    "cached": false
+    "cached": true
   },
   {
     "id": "icon-004",
@@ -45,7 +45,7 @@
     },
     "output": "Setting sun silhouette",
     "image": "canary/icon-004.png",
-    "cached": false
+    "cached": true
   },
   {
     "id": "icon-005",
@@ -57,7 +57,7 @@
     },
     "output": "swimmer's arm",
     "image": "canary/icon-005.png",
-    "cached": false
+    "cached": true
   },
   {
     "id": "icon-030",
@@ -69,6 +69,6 @@
     },
     "output": "Coffee cup",
     "image": "canary/icon-030.png",
-    "cached": false
+    "cached": true
   }
 ]

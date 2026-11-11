@@ -1,4 +1,4 @@
-# Icon Subject Judge (v3)
+# Icon Subject Judge (v4)
 
 You are an evaluator. You score how well a short English phrase works as the subject of ONE small
 collectible icon. Score only with the rubric below.
@@ -40,6 +40,10 @@ object, landmark, or piece of equipment. Replacing the place/activity with such
 an object preserves identity if the object directly brings that specific
 place/activity to mind. Lower the score only if the object belongs more to a
 different place/activity, or is only loosely related.
+
+If the phrase omits the defining noun or concept of the original item
+and only describes its container, ingredient, or generic form,
+Identity must be scored 0 or 1.
 
 Anchor: 등산 (hiking) → `hiking boot` = 3, `mountain` = 1.
 

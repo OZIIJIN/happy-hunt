@@ -153,10 +153,12 @@ poc/ai-evaluation/
   pink, brown, white, black — orange/peach 등 사물과 겹치는 단어는 제외), `max_12_words`(**warning** — 12단어 초과,
   v0.7.0-s5까지는 6단어 violation)
   - warning 등급은 Rule Violation과 PASS / FAIL 판정에 들어가지 않고 Warning 지표와 report에만 표시된다.
-- Judge (`icon-subject-judge-v3`, 0~3, 2 이상 통과): Identity Match / **Drawable Shape** / Representative Motif /
+- Judge (`icon-subject-judge-v4`, 0~3, 2 이상 통과): Identity Match / **Drawable Shape** / Representative Motif /
   Compact Motif (순서 = 우선순위). 카테고리별 기대치는 Representative Motif 판단 기준으로 쓴다.
   - v3 (2026-11-11): Drawable Shape 추가 — 이름만으로 형태가 정해지지 않는데 형태/공간 정보가 없으면 감점,
     이름 하나로 형태가 분명하면 짧아도 3점. 최소 형태 정보(용기, 받침, 지평선, 조각)는 Compact에서 감점하지 않는다.
+  - v4 (2026-11-11): Identity에 "원래 아이템의 정의 명사/개념 없이 용기 / 재료 / 일반 형태만 설명하면 0~1점" 추가
+    (v3는 김치찌개 → Pot with bubbling stew, 커피 → Cup with steam을 2점으로 통과시켰다). s6은 v4로 다시 judge해 s7 baseline으로 쓴다.
   - v2 (2026-11-11): PLACE / ACTIVITY를 그 장소/활동을 바로 떠올리게 하는 대표 사물로 바꿔 그린 것은 Identity
     유지로 본다 (v1은 놀이공원 → Ferris Wheel을 Identity 1점, 낚시 → Fishing rod는 3점으로 어긋났다).
   - v1으로 채점한 s2 / s3 / s4 (5개), v2로 채점한 s4-ds40 / s5 결과는 각 judge 기준 기록으로 남는다.
@@ -175,7 +177,8 @@ poc/ai-evaluation/
   | v0.7.0-s4 | 5 / v1 | 정체성 유지 우선순위 명시 | PASS |
   | v0.7.0-s4-ds40 | 40 / v2 | s4를 40개 평가셋으로 재측정 (s5 baseline) | — |
   | v0.7.0-s5 | 40 / v2 | 카테고리별 치환 정책 분리. 이미지 확인에서 짧은 motif가 복합 음식 / 자연 현상에서 무너짐 | FAIL |
-  | v0.7.0-s6 | 40 / v3 | 최소 시각 구조를 담은 icon_subject, 새 baseline. canary 6개 중 4개 좋음, 책은 색(Stage 2), 수영 실패 | baseline |
+  | v0.7.0-s6 | 40 / v3 → v4 | 최소 시각 구조를 담은 icon_subject, 새 baseline. canary 6개 중 4개 좋음, 책은 색(Stage 2), 수영 실패 | baseline |
+  | v0.7.0-s7 | 40 / v4 | **준비 중** — 원래 아이템 명사(name_en의 정체성) 보존 규칙 하나 추가 (baseline s6) | |
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은

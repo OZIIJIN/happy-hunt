@@ -116,8 +116,10 @@ export const iconSubjectSuite: Suite = {
     //   (v1은 놀이공원 → Ferris Wheel을 "장소 자체가 아님"으로 Identity 1점 — ACTIVITY 장비는 3점과 어긋남).
     // v3 (2026-11-11): Drawable Shape Sufficiency 추가 — 이름만으로 형태가 정해지지 않는데 형태 정보가 없으면 감점
     //   (v0.7.0-s5 이미지 확인: judge 3/3/3인 `Strawberry Cake`, `Sunset`이 그림에서 덩어리로 무너짐).
-    version: "icon-subject-judge-v3",
-    promptFile: "prompts/judges/icon-subject-judge-v3.md",
+    // v4 (2026-11-11): Identity에 "원래 아이템의 정의 명사/개념 없이 용기 / 재료 / 일반 형태만 설명하면 0~1점" 추가
+    //   (v3는 김치찌개 → Pot with bubbling stew, 커피 → Cup with steam을 Identity 2점으로 통과시켰다).
+    version: "icon-subject-judge-v4",
+    promptFile: "prompts/judges/icon-subject-judge-v4.md",
     // 순서 = 우선순위 (Identity > Drawable > Representative > Compact)
     criteria: [
       { key: "identity_match", label: "Identity Match" },
