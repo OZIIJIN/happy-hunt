@@ -175,10 +175,11 @@ poc/ai-evaluation/
   | v0.7.0-s4 | 5 / v1 | 정체성 유지 우선순위 명시 | PASS |
   | v0.7.0-s4-ds40 | 40 / v2 | s4를 40개 평가셋으로 재측정 (s5 baseline) | — |
   | v0.7.0-s5 | 40 / v2 | 카테고리별 치환 정책 분리. 이미지 확인에서 짧은 motif가 복합 음식 / 자연 현상에서 무너짐 | FAIL |
-  | v0.7.0-s6 | 40 / v3 | **준비 중** — 최소 시각 구조를 담은 icon_subject, 새 baseline (`--no-baseline`) | |
+  | v0.7.0-s6 | 40 / v3 | 최소 시각 구조를 담은 icon_subject, 새 baseline. canary 6개 중 4개 좋음, 책은 색(Stage 2), 수영 실패 | baseline |
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은
   좋아졌는지 판단할 수 없으므로 same으로 숨기지 않고 `changed`(판단 불가)로 따로 보여준다.
   baseline 일부만 judge가 있어도 judge 비교를 통째로 생략한다.
-- Validator `no_color_token` 오탐(`Red Bean`)은 1건이라 보류 — 같은 오탐이 한 번 더 나오면 예외를 추가한다.
+- Validator `no_color_token`은 `red bean(s)`(팥)도 색 위반으로 잡는다 (s4-ds40 `Red Bean`, s6 `Bowl of red beans`). 예외는 두지 않기로 했다 —
+  icon-subject Rule Violation 수치에는 이 오탐이 포함된다.

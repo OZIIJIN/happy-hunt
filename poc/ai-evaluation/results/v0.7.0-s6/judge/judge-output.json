@@ -1,0 +1,764 @@
+{
+  "results": [
+    {
+      "id": "icon-001",
+      "identity_match": {
+        "reason": "The strawberry-topped cake slice preserves strawberry cake.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A sliced cake topped with a strawberry provides a clear drawable form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A cake slice with a strawberry immediately suggests strawberry cake.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The slice and its topping form one simple food motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-002",
+      "identity_match": {
+        "reason": "An open book is the original item itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An open book has a clear canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "An open book directly represents a book.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-003",
+      "identity_match": {
+        "reason": "A dog head preserves the identity of a puppy through its recognizable animal form.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A dog head has a clear canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The animal head directly represents the dog.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A single animal head is one compact motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-004",
+      "identity_match": {
+        "reason": "A setting sun preserves the sunset phenomenon.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The phrase omits the horizon relationship needed to distinguish a setting sun from a sun disk.",
+        "score": 1
+      },
+      "representative_motif": {
+        "reason": "A setting sun suggests sunset but a sun crossing a horizon would communicate it more directly.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The sun silhouette is one simple motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-005",
+      "identity_match": {
+        "reason": "A swimmer arm is a close part of the swimming action.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "An arm is drawable but its swimming-specific position is unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "An isolated arm needs explanation to suggest swimming rather than a generic body part.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The isolated arm is one simple motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-006",
+      "identity_match": {
+        "reason": "Generic stew is broader than kimchi stew and omits its defining ingredient.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "A pot containing bubbling stew supplies a clear container and contents.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A stew pot suggests the dish family but does not specifically identify kimchi stew.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The pot and its contents form one food motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-007",
+      "identity_match": {
+        "reason": "A cone with a scoop suggests ice cream but omits the chocolate identity.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The cone and scoop have a clear spatial arrangement.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The motif suggests ice cream but does not specifically communicate chocolate ice cream.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The cone and scoop form one simple food motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-008",
+      "identity_match": {
+        "reason": "A bowl of beans replaces shaved ice with one of its toppings.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "A bowl filled with beans provides a concrete drawable form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Beans alone require explanation to connect them to patbingsu.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "A bowl and its contents form one simple motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-009",
+      "identity_match": {
+        "reason": "Pasta with cream preserves cream pasta.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A swirl of pasta with cream supplies a clear serving form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Cream-covered pasta directly represents cream pasta.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The pasta serving is one compact food motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-010",
+      "identity_match": {
+        "reason": "A cake with candles preserves birthday cake.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The cake layers and candles provide a clear drawable structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Candles on a cake immediately suggest birthday cake.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The cake has a few small additional candle elements.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-011",
+      "identity_match": {
+        "reason": "A tied bouquet is the original item itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A hand-tied bouquet specifies a recognizable bundled flower form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The bouquet directly represents a bunch of flowers.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The tied flowers form one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-012",
+      "identity_match": {
+        "reason": "A crescent arc introduces a different lunar phase into the full moon motif.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "A circle containing a crescent arc is geometrically clear to draw.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The crescent feature makes the connection to a full moon ambiguous.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The circle and internal arc form one compact symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-013",
+      "identity_match": {
+        "reason": "A crescent moon is the original phenomenon itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A crescent moon has one obvious canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The crescent directly represents the named moon phase.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple celestial symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-014",
+      "identity_match": {
+        "reason": "A maple leaf directly embodies autumn foliage.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A maple leaf has a distinctive canonical silhouette.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A maple leaf is a direct representative symbol of autumn foliage.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple leaf motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": {
+        "reason": "A young shoot preserves the identity of a sprout.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The shoot is drawable but the leaf arrangement is left unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A tiny shoot directly represents a sprout.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple plant motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": {
+        "reason": "An icicle is the original item itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An icicle has a clear canonical tapered shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The icicle directly represents the named natural object.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-017",
+      "identity_match": {
+        "reason": "A sweet potato is broader than a roasted sweet potato and lacks the cooked state.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The rounded outline is specified but lacks distinguishing sweet potato structure.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The motif suggests sweet potato but does not communicate roasting.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "This is one simple food object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-018",
+      "identity_match": {
+        "reason": "A rising sun preserves the sunrise phenomenon.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The phrase omits the horizon relationship needed to depict the sun rising.",
+        "score": 1
+      },
+      "representative_motif": {
+        "reason": "A rising sun suggests sunrise but a horizon would make the symbol more direct.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The sun silhouette is one simple motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": {
+        "reason": "A colored arc preserves the central form of a rainbow.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An arc is specified but the arrangement of rainbow bands is left to guess.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A colored arc directly suggests a rainbow.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one compact natural symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-020",
+      "identity_match": {
+        "reason": "Falling snow preserves snowfall but does not distinguish the first snowfall.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "Snowflakes have recognizable shapes and falling specifies their arrangement.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Falling snowflakes are a direct pictogram for first snow.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "Several snowflakes form a motif with a few small elements.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": {
+        "reason": "A falling star with a trail preserves a shooting star.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The star and its trailing path provide the defining spatial form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A star with a trail immediately suggests a shooting star.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The star and its defining trail form one simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-022",
+      "identity_match": {
+        "reason": "A rain cloud represents rain broadly without specifying a sudden shower.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The cloud and a drop below it supply a clear drawable relationship.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A rain cloud with a drop directly represents a rain shower.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The cloud has one small additional droplet element.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": {
+        "reason": "A generic spiral substitutes an abstract swirl for the Milky Way.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "A spiral has a clear drawable geometric form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A swirl needs explanation to connect it specifically to the Milky Way.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "This is one simple symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-024",
+      "identity_match": {
+        "reason": "A person in a downward-facing yoga pose preserves the activity.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A downward-facing pose suggests a body arrangement but leaves its exact geometry uncertain.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The pose suggests yoga but a representative piece of equipment would better fit the activity pictogram.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The motif depicts a person performing an activity.",
+        "score": 0
+      }
+    },
+    {
+      "id": "icon-025",
+      "identity_match": {
+        "reason": "A bicycle wheel is equipment directly associated with cycling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A bicycle wheel has a clear canonical circular structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A wheel suggests cycling but a complete bicycle would represent it more immediately.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "This is one simple equipment part.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-026",
+      "identity_match": {
+        "reason": "A fishing rod directly preserves the fishing activity through its equipment.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A fishing rod has a recognizable canonical form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A fishing rod immediately represents fishing.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple equipment motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-027",
+      "identity_match": {
+        "reason": "A bowling ball directly preserves the bowling activity through its equipment.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A bowling ball has a recognizable canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A bowling ball immediately represents bowling.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A rolling ball remains a single compact object motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-028",
+      "identity_match": {
+        "reason": "A pencil is equipment directly used for drawing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A pencil has a clear canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A pencil suggests drawing but also strongly suggests writing.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-029",
+      "identity_match": {
+        "reason": "A ski boot is equipment directly tied to skiing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The boot is drawable but its ski-specific structure is left to guess.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A ski boot suggests skiing but skis would communicate the activity more immediately.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "This is one simple equipment object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-030",
+      "identity_match": {
+        "reason": "A coffee cup directly evokes a cafe through its signature serving object.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A coffee cup has a recognizable canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A coffee cup is a direct representative motif for a cafe.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-031",
+      "identity_match": {
+        "reason": "A wave crest directly represents the sea through its characteristic water form.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A wave crest has a recognizable curling shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A wave crest immediately suggests the sea.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple natural motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-032",
+      "identity_match": {
+        "reason": "A Ferris wheel is a landmark directly associated with an amusement park.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A Ferris wheel has a clear canonical structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A Ferris wheel immediately evokes an amusement park.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one landmark object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-033",
+      "identity_match": {
+        "reason": "An open book directly evokes a library through its defining contents.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An open book has a clear canonical form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A book suggests a library but also represents reading in many other settings.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-034",
+      "identity_match": {
+        "reason": "A cinema screen is an object directly associated with a movie theater.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The screen is drawable but its theater-specific structure is unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A screen suggests a cinema but can resemble a generic rectangular display.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-035",
+      "identity_match": {
+        "reason": "A cat head preserves the animal identity.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A cat head has a clear canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A cat head directly represents the cat.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one compact animal head.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-036",
+      "identity_match": {
+        "reason": "A hamster head preserves the animal identity.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A hamster head has a recognizable canonical form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A hamster head directly represents the hamster.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one compact animal head.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-037",
+      "identity_match": {
+        "reason": "An open umbrella is the original item itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An open umbrella has a clear canonical shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The umbrella directly represents the named item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-038",
+      "identity_match": {
+        "reason": "A generic shoe is broader than an athletic shoe.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "A shoe outline is drawable but its specific footwear form is left to guess.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The motif suggests footwear but does not specifically communicate a sneaker.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "This is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-039",
+      "identity_match": {
+        "reason": "A steaming cup suggests a hot drink but does not specify coffee.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "A cup with steam supplies a concrete serving form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A steaming cup suggests coffee but can equally represent other hot drinks.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The cup has a few small additional steam elements.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-040",
+      "identity_match": {
+        "reason": "An apple slice preserves the identity of the apple.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An apple slice has a recognizable cut fruit form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "An apple slice directly represents an apple.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A cut piece belongs to one simple food motif.",
+        "score": 3
+      }
+    }
+  ]
+}
