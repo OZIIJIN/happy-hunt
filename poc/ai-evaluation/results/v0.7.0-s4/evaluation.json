@@ -156,18 +156,18 @@
     }
   ],
   "comparison": {
-    "verdict": "WARNING",
+    "verdict": "PASS",
     "counts": {
-      "improved": 0,
+      "improved": 1,
       "same": 4,
-      "regressed": 1,
+      "regressed": 0,
       "changed": 0
     },
     "worse_gate_metrics": [],
     "items": [
       {
         "id": "icon-001",
-        "change": "regressed",
+        "change": "improved",
         "details": [
           "identity_match 1→3",
           "representative_motif 1→3",

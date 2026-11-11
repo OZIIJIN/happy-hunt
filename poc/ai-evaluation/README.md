@@ -89,7 +89,9 @@ POC 디렉터리에 items.json / records.json을 따로 복사하지 않는다 �
   - FAIL: gate 지표(JSON Success, judge 통과율, Rule Violation) 중 하나라도 baseline보다 나쁨
   - WARNING: 지표는 같거나 좋지만 regressed 아이템이 `max_regressed` 초과
   - PASS: 그 외
-- 아이템별: 출력이 같으면 same. judge 점수 하락 또는 validator pass→fail이 하나라도 있으면 regressed.
+- 아이템별: 출력이 같으면 same. validator가 하나라도 pass→fail이면 regressed. judge 점수는 **항목 우선순위대로**
+  (icon-subject: Identity > Representative > Compact) 비교해, 처음으로 점수가 달라진 항목이 떨어지면 regressed,
+  오르면 improved (예: Identity 1→3, Compact 3→2 = improved). judge 차이가 없고 validator가 fail→pass면 improved.
   baseline이 judge를 받지 않아 판단할 수 없으면 changed (아래 "현재 상태" 참고).
 
 ## 구조

@@ -5,7 +5,7 @@
 - Candidate: v0.7.0-s3
 - 모델: gemma3:4b-it-q8_0 (temperature 0), 평가셋: datasets/icon-subject-5.json (5개)
 - Judge: icon-subject-judge-v1, 모델 GPT-6.1-Sol
-- 생성: 2026-11-11T03:43:25.585Z (자동 생성 — 채택 판단은 개발자가 한다)
+- 생성: 2026-11-11T04:02:26.652Z (자동 생성 — 채택 판단은 개발자가 한다)
 
 ## Result: FAIL
 

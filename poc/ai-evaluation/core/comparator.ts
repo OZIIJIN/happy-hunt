@@ -3,8 +3,12 @@
  *
  * 아이템별:
  *   - 출력이 같으면 항상 same
- *   - judge 점수가 하나라도 떨어지거나 validator가 pass → fail이면 regressed
- *   - 떨어진 것 없이 하나라도 오르면 improved
+ *   - validator가 하나라도 pass → fail이면 regressed
+ *   - judge 점수는 항목 우선순위대로 비교한다 (suite.judge.criteria 순서 = 우선순위,
+ *     icon-subject는 Identity > Representative > Compact). 처음으로 점수가 다른 항목이
+ *     떨어졌으면 regressed, 올랐으면 improved. 뒤 항목의 변화는 details에만 남긴다.
+ *     (예: Identity 1→3, Compact 3→2 = improved — 정체성을 살리고 조금 덜 compact해진 것)
+ *   - judge 차이가 없고 validator가 fail → pass면 improved
  *   - 출력은 바뀌었는데 judge 점수가 한쪽에 없어 판단할 수 없으면 changed (baseline judge 없음)
  *   - 그 외 same
  * 전체:
@@ -22,27 +26,36 @@ function compareItem(base: ItemEvaluation, cand: ItemEvaluation, suite: Suite): 
     return { id: cand.id, change: "same", baseline: base, candidate: cand, details };
   }
 
-  let down = 0;
-  let up = 0;
   const judgeComparable = !suite.judge || (base.judge !== null && cand.judge !== null);
+  // 우선순위가 가장 높은, 점수가 달라진 항목의 방향 (+1 / -1 / 0)
+  let judgeDirection = 0;
   for (const c of suite.judge?.criteria ?? []) {
     const b = base.judge?.[c.key]?.score;
     const a = cand.judge?.[c.key]?.score;
     if (b === undefined || a === undefined || a === b) continue;
     details.push(`${c.key} ${b}→${a}`);
-    if (a < b) down++;
-    else up++;
+    if (judgeDirection === 0) judgeDirection = a > b ? 1 : -1;
   }
+
+  let checkDown = false;
+  let checkUp = false;
   for (const name of Object.keys(cand.checks)) {
     const b = base.checks[name];
     const a = cand.checks[name];
     if (b === undefined || a === b) continue;
     details.push(`${name} ${b ? "pass" : "fail"}→${a ? "pass" : "fail"}`);
-    if (!a) down++;
-    else up++;
+    if (!a) checkDown = true;
+    else checkUp = true;
   }
 
-  const change = down > 0 ? "regressed" : up > 0 ? "improved" : judgeComparable ? "same" : "changed";
+  const change: ItemChange =
+    checkDown || judgeDirection < 0
+      ? "regressed"
+      : judgeDirection > 0 || checkUp
+        ? "improved"
+        : judgeComparable
+          ? "same"
+          : "changed";
   return { id: cand.id, change, baseline: base, candidate: cand, details };
 }
 

@@ -932,8 +932,10 @@ Codex는 프로젝트 파일을 근거로 삼지 않아야 하므로, 판단에 
 
 ### 16.5 Regression 판정
 
-- 아이템별: judge 점수 중 하나라도 하락하거나 validator가 pass → fail이면 **regressed**,
-  반대면 **improved**, 그 외 **same**. 출력이 같으면 항상 same.
+- 아이템별: 출력이 같으면 항상 same. validator가 pass → fail이면 **regressed**. judge 점수는 항목
+  우선순위(Identity > Representative > Compact) 순서로 비교해 처음으로 달라진 항목이 떨어지면 **regressed**,
+  오르면 **improved** (2026-11-11 수정 — 처음엔 "하나라도 떨어지면 regressed"였는데, s4 딸기 케이크처럼
+  Identity 1→3 / Compact 3→2인 개선이 회귀로 잡혔다). 그 외 **same**, baseline judge가 없어 판단할 수 없으면 **changed**.
 - 전체: 10장 기준 — 모든 지표가 baseline 이상이고 regressed가 기준 개수 이하면 PASS,
   지표는 개선됐지만 regressed가 있으면 WARNING, 지표가 하락하면 FAIL.
 

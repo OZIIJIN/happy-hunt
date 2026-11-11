@@ -74,6 +74,7 @@ export interface JudgeSpec {
   version: string;
   /** JUDGE.md 템플릿 (ai-evaluation 기준 상대 경로) */
   promptFile: string;
+  /** 순서 = 우선순위. 아이템 비교는 앞 항목부터 본다 (comparator.ts). */
   criteria: JudgeCriterion[];
   minScore: number;
   maxScore: number;

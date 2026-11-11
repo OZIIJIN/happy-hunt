@@ -92,6 +92,7 @@ export const iconSubjectSuite: Suite = {
   judge: {
     version: "icon-subject-judge-v1",
     promptFile: "prompts/judges/icon-subject-judge-v1.md",
+    // 순서 = 우선순위 (Identity > Representative > Compact)
     criteria: [
       { key: "identity_match", label: "Identity Match" },
       { key: "representative_motif", label: "Representative Motif" },

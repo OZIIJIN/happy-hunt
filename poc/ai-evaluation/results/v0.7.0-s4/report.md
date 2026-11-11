@@ -5,13 +5,13 @@
 - Candidate: v0.7.0-s4
 - 모델: gemma3:4b-it-q8_0 (temperature 0), 평가셋: datasets/icon-subject-5.json (5개)
 - Judge: icon-subject-judge-v1, 모델 GPT-6.1-Sol
-- 생성: 2026-11-11T03:58:59.239Z (자동 생성 — 채택 판단은 개발자가 한다)
+- 생성: 2026-11-11T04:02:26.847Z (자동 생성 — 채택 판단은 개발자가 한다)
 
-## Result: WARNING
+## Result: PASS
 
-지표는 baseline 이상이지만 1개 아이템에서 회귀 발생.
+지표가 baseline 이상이고 회귀 아이템이 기준(0개) 이하.
 
-Improved 0 / Same 4 / Regressed 1
+Improved 1 / Same 4 / Regressed 0
 
 ## 바뀐 변수
 
@@ -20,24 +20,9 @@ Improved 0 / Same 4 / Regressed 1
 | prompt | "prompts/icon-subject/v0.7.0-s3.txt" | "prompts/icon-subject/v0.7.0-s4.txt" |
 | system prompt 내용 | sha 29a20da3 | sha 3be531c4 |
 
-## Regressed (1 / 5)
+## Regressed (0 / 5)
 
-| id | 아이템 | baseline 출력 | candidate 출력 | 변화 |
-|---|---|---|---|---|
-| icon-001 | 딸기 케이크 (FOOD) | Strawberry | Strawberry Cake | identity_match 1→3, representative_motif 1→3, compact_motif 3→2 |
-
-judge 근거:
-
-- icon-001 딸기 케이크 (FOOD)
-  - Identity Match 1→3
-    - baseline: A strawberry is an ingredient of strawberry cake rather than the cake itself.
-    - candidate: Strawberry cake names the original item itself without changing its meaning.
-  - Representative Motif 1→3
-    - baseline: A strawberry alone suggests the fruit and needs explanation to represent strawberry cake.
-    - candidate: A strawberry cake directly and immediately represents the named food.
-  - Compact Motif 3→2
-    - baseline: A strawberry is one simple object suitable for a small icon.
-    - candidate: A strawberry cake forms one main object with a few small strawberry toppings.
+없음.
 
 ## Summary
 
@@ -63,15 +48,17 @@ judge 근거:
 
 ✅/⚠️는 PASS/FAIL 판정에 쓰는 지표에만 붙는다.
 
-## Improved (0 / 5)
+## Improved (1 / 5)
 
-없음.
+| id | 아이템 | baseline 출력 | candidate 출력 | 변화 |
+|---|---|---|---|---|
+| icon-001 | 딸기 케이크 (FOOD) | Strawberry | Strawberry Cake | identity_match 1→3, representative_motif 1→3, compact_motif 3→2 |
 
 ## 전체 아이템
 
 | id | 아이템 | 출력 | 실패 check | judge (Identity Match / Representative Motif / Compact Motif) | 변화 |
 |---|---|---|---|---|---|
-| icon-001 | 딸기 케이크 (FOOD) | Strawberry Cake | — | 3 / 3 / 2 | regressed |
+| icon-001 | 딸기 케이크 (FOOD) | Strawberry Cake | — | 3 / 3 / 2 | improved |
 | icon-002 | 책 (OBJECT) | Book | — | 3 / 3 / 3 | same |
 | icon-003 | 강아지 (ANIMAL) | Dog head | — | 3 / 3 / 3 | same |
 | icon-004 | 노을 (NATURE) | Sun | — | 1 / 1 / 3 | same |
