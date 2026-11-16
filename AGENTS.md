@@ -247,6 +247,8 @@ mflux로 돌린다. 같은 klein 계열이라도 9B는 비상업 라이선스이
   - `poc/icon-generation-pipeline/`: 로컬 FLUX.2 [klein] 4B(mflux)로 참조 스타일의 아이콘을
     만드는지 검증. 버전별 결과는 `eval-results-*.md`.
   - `poc/icon-subject-template/`: 아이템(name + category)으로 `icon_subject`를 만드는 단계 (v0.7.x).
+    **v0.7.0-s11에서 동결**했다 — 개별 항목 개선은 재개 조건이 될 때까지 보류하고, 다음은 v0.7.1 아이콘 Style Spec이다
+    (`poc/icon-subject-template/known-issues.md`).
   - `poc/ai-evaluation/`: **모든 POC 공통 Prompt / Model Regression Runner**. 프롬프트·모델을
     바꾼 실험은 이 도구로 실행하고 이전 버전과 비교한다. 사용법·규칙·현재 상태는
     `poc/ai-evaluation/README.md`를 먼저 읽는다. 요점:

@@ -201,6 +201,9 @@ poc/ai-evaluation/
   | v0.7.0-s10 | 40 / v4 | FOOD / OBJECT만 split (`split_categories`), NATURE는 s8 방식. 모든 지표 s8 이상, Representative 95%. 다른 카테고리 흔들림 확인. 딸기 케이크 canary는 디테일 ✅ / 형태(둥근 2단) ❌ | WARNING → **채택, 새 baseline** |
   | v0.7.0-s11 | 40 / v4 | 카테고리별 프롬프트 완전 분리 (RULE 블록). 지표는 s10과 비슷, prompt 토큰 −39%. 수영 `Pool`(레인 라인 있으면 더 직관적), 고드름 회귀, 딸기 케이크는 조각이 더 나음 | FAIL → **채택 (구조), 새 baseline** |
 
+  - **icon-subject는 v0.7.0-s11에서 동결** (결정: 2026-11-16). 40장 이미지 평가 후 개별 항목 최적화는 보류하고 v0.7.1 Style Spec으로 넘어간다.
+    Known Issues와 재개 조건: [`poc/icon-subject-template/known-issues.md`](../icon-subject-template/known-issues.md)
+
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은
   좋아졌는지 판단할 수 없으므로 same으로 숨기지 않고 `changed`(판단 불가)로 따로 보여준다.
