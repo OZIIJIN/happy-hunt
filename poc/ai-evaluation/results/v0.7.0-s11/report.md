@@ -5,7 +5,7 @@
 - Candidate: v0.7.0-s11
 - 모델: gemma3:4b-it-q8_0 (temperature 0), 평가셋: datasets/icon-subject-40.json (40개)
 - Judge: icon-subject-judge-v4, 모델 GPT-6.1-Sol
-- 생성: 2026-11-16T05:29:24.366Z (자동 생성 — 채택 판단은 개발자가 한다)
+- 생성: 2026-11-16T07:55:56.542Z (자동 생성 — 채택 판단은 개발자가 한다)
 
 ## Result: FAIL
 
@@ -124,12 +124,54 @@ judge 근거:
 
 판단은 개발자가 직접 한다 (도구는 이미지를 채점하지 않는다).
 
-| 아이템 | 책 (OBJECT) | 강아지 (ANIMAL) | 딸기 케이크 (FOOD) | 노을 (NATURE) | 수영 (ACTIVITY) | 카페 (PLACE) |
+| 아이템 | 딸기 케이크 (FOOD) | 책 (OBJECT) | 강아지 (ANIMAL) | 노을 (NATURE) | 수영 (ACTIVITY) | 김치찌개 (FOOD) |
 |---|---|---|---|---|---|---|
-| v0.7.0-s10 문구 | Book, open book | Dog head | Strawberry Cake, Layered cake with strawberry | Setting sun silhouette | Swimming cap | Coffee cup |
-| v0.7.0-s10 | <img src="../v0.7.0-s10/canary/icon-002.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-003.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-001.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-004.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-005.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-030.png" width="130"> |
-| v0.7.0-s11 문구 | Book, open book | Dog head | Strawberry Cake, Layered cake with strawberry slices | Setting sun silhouette | Pool | Coffee cup |
-| v0.7.0-s11 | <img src="canary/icon-002.png" width="130"> | <img src="canary/icon-003.png" width="130"> | <img src="canary/icon-001.png" width="130"> | <img src="canary/icon-004.png" width="130"> | <img src="canary/icon-005.png" width="130"> | <img src="canary/icon-030.png" width="130"> |
+| v0.7.0-s10 문구 | Strawberry Cake, Layered cake with strawberry | Book, open book | Dog head | Setting sun silhouette | Swimming cap | — |
+| v0.7.0-s10 | <img src="../v0.7.0-s10/canary/icon-001.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-002.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-003.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-004.png" width="130"> | <img src="../v0.7.0-s10/canary/icon-005.png" width="130"> | (출력 없음) |
+| v0.7.0-s11 문구 | Strawberry Cake, Layered cake with strawberry slices | Book, open book | Dog head | Setting sun silhouette | Pool | Kimchi Stew, Pot with bubbling stew |
+| v0.7.0-s11 | <img src="canary/icon-001.png" width="130"> | <img src="canary/icon-002.png" width="130"> | <img src="canary/icon-003.png" width="130"> | <img src="canary/icon-004.png" width="130"> | <img src="canary/icon-005.png" width="130"> | <img src="canary/icon-006.png" width="130"> |
+
+| 아이템 | 초코 아이스크림 (FOOD) | 팥빙수 (FOOD) | 크림 파스타 (FOOD) | 생일 케이크 (FOOD) | 꽃다발 (OBJECT) | 보름달 (NATURE) |
+|---|---|---|---|---|---|---|
+| v0.7.0-s10 문구 | — | — | — | — | — | — |
+| v0.7.0-s10 | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) |
+| v0.7.0-s11 문구 | Chocolate Ice Cream, Cone with scoop | Red Bean Ice, Bowl with ice and red beans | Cream Pasta, Pasta swirl with a cream sauce drip | Birthday Cake, Layered cake with candles | Bouquet, Hand with flowers | Circle with crescent moon arc |
+| v0.7.0-s11 | <img src="canary/icon-007.png" width="130"> | <img src="canary/icon-008.png" width="130"> | <img src="canary/icon-009.png" width="130"> | <img src="canary/icon-010.png" width="130"> | <img src="canary/icon-011.png" width="130"> | <img src="canary/icon-012.png" width="130"> |
+
+| 아이템 | 초승달 (NATURE) | 단풍 (NATURE) | 새싹 (NATURE) | 고드름 (NATURE) | 군고구마 (FOOD) | 일출 (NATURE) |
+|---|---|---|---|---|---|---|
+| v0.7.0-s10 문구 | — | — | — | — | — | — |
+| v0.7.0-s10 | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) |
+| v0.7.0-s11 문구 | Crescent Moon | Maple leaf silhouette | Tiny green shoot with two leaves | Frozen geometric shard | Sweet Potato, Round, halved | Rising sun silhouette |
+| v0.7.0-s11 | <img src="canary/icon-013.png" width="130"> | <img src="canary/icon-014.png" width="130"> | <img src="canary/icon-015.png" width="130"> | <img src="canary/icon-016.png" width="130"> | <img src="canary/icon-017.png" width="130"> | <img src="canary/icon-018.png" width="130"> |
+
+| 아이템 | 무지개 (NATURE) | 첫눈 (NATURE) | 별똥별 (NATURE) | 소나기 (NATURE) | 은하수 (NATURE) | 요가 (ACTIVITY) |
+|---|---|---|---|---|---|---|
+| v0.7.0-s10 문구 | — | — | — | — | — | — |
+| v0.7.0-s10 | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) |
+| v0.7.0-s11 문구 | Arched band of color | Falling Snowflake | Falling star streak | Cumulus cloud with raindrops | Spiral galaxy silhouette | yoga mat |
+| v0.7.0-s11 | <img src="canary/icon-019.png" width="130"> | <img src="canary/icon-020.png" width="130"> | <img src="canary/icon-021.png" width="130"> | <img src="canary/icon-022.png" width="130"> | <img src="canary/icon-023.png" width="130"> | <img src="canary/icon-024.png" width="130"> |
+
+| 아이템 | 자전거 타기 (ACTIVITY) | 낚시 (ACTIVITY) | 볼링 (ACTIVITY) | 그림 그리기 (ACTIVITY) | 스키 (ACTIVITY) | 카페 (PLACE) |
+|---|---|---|---|---|---|---|
+| v0.7.0-s10 문구 | — | — | — | — | — | Coffee cup |
+| v0.7.0-s10 | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | <img src="../v0.7.0-s10/canary/icon-030.png" width="130"> |
+| v0.7.0-s11 문구 | bicycle wheel | Fishing rod | Bowling ball | Pencil | Ski boot | Coffee cup |
+| v0.7.0-s11 | <img src="canary/icon-025.png" width="130"> | <img src="canary/icon-026.png" width="130"> | <img src="canary/icon-027.png" width="130"> | <img src="canary/icon-028.png" width="130"> | <img src="canary/icon-029.png" width="130"> | <img src="canary/icon-030.png" width="130"> |
+
+| 아이템 | 바다 (PLACE) | 놀이공원 (PLACE) | 도서관 (PLACE) | 영화관 (PLACE) | 고양이 (ANIMAL) | 햄스터 (ANIMAL) |
+|---|---|---|---|---|---|---|
+| v0.7.0-s10 문구 | — | — | — | — | — | — |
+| v0.7.0-s10 | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) |
+| v0.7.0-s11 문구 | Wave | Ferris wheel | Open Book | Cinema screen | Cat head | Hamster head |
+| v0.7.0-s11 | <img src="canary/icon-031.png" width="130"> | <img src="canary/icon-032.png" width="130"> | <img src="canary/icon-033.png" width="130"> | <img src="canary/icon-034.png" width="130"> | <img src="canary/icon-035.png" width="130"> | <img src="canary/icon-036.png" width="130"> |
+
+| 아이템 | 우산 (OBJECT) | 운동화 (OBJECT) | 커피 (FOOD) | 사과 (FOOD) |
+|---|---|---|---|---|
+| v0.7.0-s10 문구 | — | — | — | — |
+| v0.7.0-s10 | (출력 없음) | (출력 없음) | (출력 없음) | (출력 없음) |
+| v0.7.0-s11 문구 | Umbrella, Closed umbrella shape | Sneakers, Shoe outline | Coffee, cup | Apple, Round fruit |
+| v0.7.0-s11 | <img src="canary/icon-037.png" width="130"> | <img src="canary/icon-038.png" width="130"> | <img src="canary/icon-039.png" width="130"> | <img src="canary/icon-040.png" width="130"> |
 
 ## 전체 아이템
 
