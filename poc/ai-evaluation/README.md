@@ -160,6 +160,10 @@ poc/ai-evaluation/
   - 출력 형식은 코드가 category로 고른 JSON 스키마(Ollama `format`)로 강제한다. 프롬프트의 출력 필드 설명도 그 카테고리
     것만 보여준다 — 프롬프트 파일에 `{{RETURN}}` 자리를 두고 파일 아래쪽 `===== RETURN: FOOD OBJECT NATURE =====` 블록 중
     해당 카테고리 것을 끼운다 (`resolvePrompt`). 실제로 보낸 프롬프트는 raw 결과의 `system_prompt_used`에 남는다.
+  - s11부터 카테고리 규칙도 같은 방식으로 분리한다 (`6. {{RULE}}` + `===== RULE: NATURE =====` 블록). 각 카테고리 호출은
+    공통 규칙 + 자기 규칙 + 자기 Return만 받으므로, 한 카테고리의 블록을 바꿔도 다른 카테고리 프롬프트는 글자까지 같다.
+  - report의 "프롬프트 동일 여부"는 baseline 대비 카테고리별로 프롬프트가 같은 / 바뀐 아이템 수와, **프롬프트가 같은데 출력이
+    바뀐 아이템**(temperature 0에서는 정상이면 0개)을 보여준다.
 - Validator: `schema_valid`, `required_fields`, `not_empty`, `no_color_token`(red, yellow, green, blue, purple,
   pink, brown, white, black — orange/peach 등 사물과 겹치는 단어는 제외), `max_12_words`(**warning** — 12단어 초과,
   v0.7.0-s5까지는 6단어 violation)
@@ -193,6 +197,7 @@ poc/ai-evaluation/
   | v0.7.0-s8 | 40 / v4 | s6 + ACTIVITY를 독립된 사물 하나로 강제. ACTIVITY 7/7, 수영 canary 성공. 커피 / 카페 같은 문구(허용) | WARNING → **채택, 새 baseline** |
   | v0.7.0-s9 | 40 / v4 | 출력 구조 split (FOOD / OBJECT / NATURE = name_en + visual_structure 코드 조립). Identity 100%, NATURE는 공간 관계를 잃어 회귀 7개 | FAIL (s8 유지) |
   | v0.7.0-s10 | 40 / v4 | FOOD / OBJECT만 split (`split_categories`), NATURE는 s8 방식. 모든 지표 s8 이상, Representative 95%. 다른 카테고리 흔들림 확인. 딸기 케이크 canary는 디테일 ✅ / 형태(둥근 2단) ❌ | WARNING → **채택, 새 baseline** |
+  | v0.7.0-s11 | 40 / v4 | **준비 중** — 카테고리별 프롬프트 완전 분리 (RULE 블록, baseline s10) | |
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은

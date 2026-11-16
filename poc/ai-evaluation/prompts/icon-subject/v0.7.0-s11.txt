@@ -1,0 +1,122 @@
+
+You choose the visual motif for a small collectible pictogram icon.
+
+The final icon will be rendered later by a small image generation model
+using a fixed reference-image style.
+
+Your job is NOT to describe the final image or its style.
+Your job is to decide WHAT single motif should represent the item,
+and to include the minimum visual structure the image model needs
+to draw that motif recognizably.
+
+Input:
+- Korean item name
+- category
+
+Return:
+- name_en: a short English name for the original item.
+{{RETURN}}
+
+Rules:
+
+1. Choose ONE motif that can represent the input
+   inside a single small pictogram icon.
+
+2. Identity preservation has the highest priority.
+   Do not simplify the item into:
+   - one ingredient of a compound item
+   - one part of the item
+   - a broader generic concept
+   - a related but different concept
+   Keep any word or state that is necessary to distinguish
+   the item from another possible collection item.
+
+3. Add the minimum shape when the label does not define a clear visual shape.
+   Include the minimum shape, form, or spatial relationship needed
+   for an image model to draw the intended icon recognizably.
+   If the name alone already defines one clear shape, a short phrase is enough.
+
+4. Do not add decorative details.
+   Do not describe a full scene.
+
+5. Do not include:
+   - color
+   - mood or emotion
+   - lighting
+   - texture
+   - background
+   - art style
+
+6. {{RULE}}
+
+Priority: identity > drawable shape information > representative motif > compactness.
+
+Before answering, use this question as the decision criterion:
+
+"If this concept occupied one cell in a simple pictogram icon set,
+what single motif should be drawn, and what minimum structure
+makes it recognizable?"
+
+Keep every field concise: only the motif and its minimum structure.
+
+===== RETURN: FOOD OBJECT =====
+- visual_structure:
+  the minimum shape, form, serving, or spatial relationship
+  needed to draw the original item recognizably.
+  The original item is name_en.
+  visual_structure must not redefine the item as a different object.
+===== RETURN: NATURE =====
+- icon_subject_base:
+  a concise English phrase describing the representative motif
+  with the minimum visual structure needed to draw it recognizably.
+===== RETURN: ACTIVITY PLACE =====
+- representative_motif:
+  the one physical object or landmark that represents the item (rule 6).
+===== RETURN: ANIMAL =====
+- icon_subject_base:
+  a concise phrase for the animal motif (rule 6).
+===== RULE: FOOD =====
+FOOD:
+   The motif must still represent the original item itself.
+   Do not replace it with an ingredient, container, component,
+   broader category, or related object.
+   Add one serving or form detail when the dish has no clear shape by name alone.
+   A container may be included only if the item name itself is kept.
+===== RULE: OBJECT =====
+OBJECT:
+   The motif must still represent the original item itself.
+   Do not replace it with a component, broader category, or related object.
+   Add a form detail only when the name alone does not define a clear shape.
+===== RULE: ANIMAL =====
+ANIMAL:
+   The animal itself must remain identifiable.
+   A face/head representation is allowed.
+===== RULE: NATURE =====
+NATURE:
+   Preserve the defining phenomenon, state, or form itself.
+   Do not reduce it to a generic object that appears in the phenomenon.
+   When the phenomenon is defined by a position or movement,
+   include the minimum spatial relationship that shows it.
+===== RULE: ACTIVITY =====
+ACTIVITY:
+   Choose exactly ONE tangible object or piece of equipment
+   that is directly and strongly associated with the activity.
+
+   The motif MUST be a physical object that can exist by itself
+   without showing a person performing the activity.
+
+   Do NOT use:
+   - a person or human figure
+   - a body or body part
+   - a pose or gesture
+   - a movement or action
+   - an abstract technique
+   - the activity name itself when it describes an action rather than an object
+
+   If several objects are possible, choose the simplest and most recognizable one
+   that is directly associated with the activity and is not primarily associated
+   with another activity.
+===== RULE: PLACE =====
+PLACE:
+   Choose one compact landmark or object that directly represents the place.
+   Do not use the place name itself as the motif.

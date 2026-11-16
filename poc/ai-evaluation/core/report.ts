@@ -182,6 +182,55 @@ function canarySection(input: ReportInput): string[] {
   return out;
 }
 
+/**
+ * 프롬프트 동일 여부 (baseline 대비, 아이템별). temperature 0이면 같은 모델 + 같은 프롬프트 + 같은 입력은 같은 출력이다
+ * (v0.7.0-s2 재실행으로 확인). 그래서 "프롬프트가 같은데 출력이 바뀐 아이템"은 정상이면 0개여야 하고, 있으면 따로 본다.
+ * 카테고리별로 프롬프트를 분리한 뒤(s11~)에는 어떤 카테고리가 실제로 바뀐 실험인지도 여기서 보인다.
+ */
+function promptSection(input: ReportInput): string[] {
+  const { suite, candidate, baseline } = input;
+  if (!baseline) return [];
+  const promptOf = (raw: RawResultsFile, id: string) => {
+    const r = raw.results.find((x) => x.id === id);
+    return r ? (r.system_prompt_used ?? raw.system_prompt) : null;
+  };
+  const sameModel =
+    baseline.raw.config.model === candidate.raw.config.model &&
+    baseline.raw.config.temperature === candidate.raw.config.temperature;
+
+  const byCategory = new Map<string, { same: number; changed: number }>();
+  const unexpected: string[] = [];
+  for (const item of candidate.items) {
+    const base = baseline.items.find((b) => b.id === item.id);
+    if (!base) continue;
+    const category = String(item.input.category);
+    const row = byCategory.get(category) ?? { same: 0, changed: 0 };
+    const same = promptOf(baseline.raw, item.id) === promptOf(candidate.raw, item.id);
+    if (same) row.same++;
+    else row.changed++;
+    byCategory.set(category, row);
+    if (same && suite.outputKey(base.output) !== suite.outputKey(item.output)) {
+      unexpected.push(`| ${item.id} | ${itemLabel(item, suite)} | ${outputLabel(base, suite)} | ${outputLabel(item, suite)} |`);
+    }
+  }
+
+  const out = ["## 프롬프트 동일 여부 (baseline 대비)", ""];
+  if (!sameModel) out.push("모델 / temperature가 baseline과 달라 프롬프트가 같아도 출력이 같다는 보장이 없다.", "");
+  out.push("| 카테고리 | 프롬프트 같음 | 프롬프트 바뀜 |", "|---|---|---|");
+  for (const [category, row] of [...byCategory].sort()) out.push(`| ${category} | ${row.same} | ${row.changed} |`);
+  out.push("");
+  if (sameModel) {
+    if (unexpected.length === 0) {
+      out.push("프롬프트가 같은데 출력이 바뀐 아이템: 없음.");
+    } else {
+      out.push(`**프롬프트가 같은데 출력이 바뀐 아이템: ${unexpected.length}개** (temperature 0에서는 정상이면 없어야 한다)`, "");
+      out.push("| id | 아이템 | baseline 출력 | candidate 출력 |", "|---|---|---|---|", ...unexpected);
+    }
+    out.push("");
+  }
+  return out;
+}
+
 export function buildReport(input: ReportInput): string {
   const { suite, candidate, baseline, baselineJudged, comparison } = input;
   const cfg = candidate.raw.config;
@@ -228,6 +277,7 @@ export function buildReport(input: ReportInput): string {
     if (vars.length === 0) out.push("baseline과 실행 조건이 같다 (재현 확인용 실행).");
     else out.push("| 항목 | baseline | candidate |", "|---|---|---|", ...vars);
     out.push("");
+    out.push(...promptSection(input));
 
     const regressed = comparison.items.filter((i) => i.change === "regressed");
     out.push(`## Regressed (${regressed.length} / ${total})`, "");

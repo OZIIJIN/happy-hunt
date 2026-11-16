@@ -216,21 +216,27 @@ async function callOllama(
 }
 
 /**
- * 카테고리별 Return 블록 (v0.7.0-s9). 프롬프트에 `{{RETURN}}` 자리가 있으면, 파일 아래쪽의
- * `===== RETURN: FOOD OBJECT NATURE =====` 같은 블록 중 그 카테고리 것만 끼워 넣는다.
- * 4B는 다른 카테고리의 설명(예: ACTIVITY / PLACE의 "대표 사물로 치환")도 따라가므로 (s5), 출력 필드 설명은
- * 그 카테고리 것만 보여준다. 출력 형식 자체는 schemaFor()가 Ollama format으로 강제한다.
+ * 카테고리별 블록 (v0.7.0-s9 RETURN, s11 RULE). 프롬프트에 `{{RETURN}}`, `{{RULE}}` 같은 자리가 있으면, 파일 아래쪽의
+ * `===== RETURN: FOOD OBJECT =====`, `===== RULE: NATURE =====` 같은 블록 중 그 카테고리 것만 끼워 넣는다.
+ * 4B는 다른 카테고리의 설명(예: ACTIVITY / PLACE의 "대표 사물로 치환")도 따라가고 (s5), 프롬프트 한 곳만 바꿔도
+ * 다른 카테고리 출력이 흔들린다 (s8, s10). 카테고리별로 프롬프트를 분리하면 바꾸지 않은 카테고리의 프롬프트는
+ * 글자까지 같아서 temperature 0에서 출력도 같다. 출력 형식 자체는 schemaFor()가 Ollama format으로 강제한다.
  * 자리가 없는 프롬프트(s2~s8)는 그대로 쓴다.
  */
 export function resolvePrompt(prompt: string, category: string): string {
-  if (!prompt.includes("{{RETURN}}")) return prompt;
-  const [main, ...blocks] = prompt.split(/^===== RETURN: (.+?) =====\n/m);
-  for (let i = 0; i < blocks.length; i += 2) {
-    if (blocks[i].split(/\s+/).includes(category)) {
-      return main.replace("{{RETURN}}", blocks[i + 1].trimEnd()).trimEnd() + "\n";
+  if (!/\{\{[A-Z_]+\}\}/.test(prompt)) return prompt;
+  // split 결과: [main, key, categories, body, key, categories, body, ...]
+  const [main, ...rest] = prompt.split(/^===== ([A-Z_]+): (.+?) =====\n/m);
+  let resolved = main;
+  for (const key of new Set([...main.matchAll(/\{\{([A-Z_]+)\}\}/g)].map((m) => m[1]))) {
+    let body: string | null = null;
+    for (let i = 0; i < rest.length; i += 3) {
+      if (rest[i] === key && rest[i + 1].split(/\s+/).includes(category)) body = rest[i + 2];
     }
+    if (body === null) throw new Error(`프롬프트에 ${category}의 ${key} 블록이 없다`);
+    resolved = resolved.replace(`{{${key}}}`, body.trimEnd());
   }
-  throw new Error(`프롬프트에 ${category}의 RETURN 블록이 없다`);
+  return resolved.trimEnd() + "\n";
 }
 
 const clean = (s: string) => s.trim().replace(/\s+/g, " ");
