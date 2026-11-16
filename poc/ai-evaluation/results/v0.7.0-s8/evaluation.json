@@ -1,0 +1,2193 @@
+{
+  "config": {
+    "experiment": "icon-subject",
+    "version": "v0.7.0-s8",
+    "baseline": "v0.7.0-s6",
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "prompt": "prompts/icon-subject/v0.7.0-s8.txt",
+    "dataset": "datasets/icon-subject-40.json"
+  },
+  "baseline": "v0.7.0-s6",
+  "baseline_judged": true,
+  "judge": {
+    "version": "icon-subject-judge-v4",
+    "models": [
+      "GPT-6.1-Sol"
+    ],
+    "instructions": "judge/JUDGE.md"
+  },
+  "metrics": [
+    {
+      "key": "json_success",
+      "label": "JSON Success",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "identity_match_pass",
+      "label": "Identity Match (≥2)",
+      "value": 90,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "identity_match_avg",
+      "label": "Identity Match 평균",
+      "value": 2.65,
+      "unit": "score",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "drawable_shape_pass",
+      "label": "Drawable Shape (≥2)",
+      "value": 95,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "drawable_shape_avg",
+      "label": "Drawable Shape 평균",
+      "value": 2.825,
+      "unit": "score",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "representative_motif_pass",
+      "label": "Representative Motif (≥2)",
+      "value": 90,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "representative_motif_avg",
+      "label": "Representative Motif 평균",
+      "value": 2.5,
+      "unit": "score",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "compact_motif_pass",
+      "label": "Compact Motif (≥2)",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "compact_motif_avg",
+      "label": "Compact Motif 평균",
+      "value": 2.95,
+      "unit": "score",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "rule_violation",
+      "label": "Rule Violation",
+      "value": 5,
+      "unit": "%",
+      "higherIsBetter": false,
+      "gate": true
+    },
+    {
+      "key": "warning",
+      "label": "Warning",
+      "value": 0,
+      "unit": "%",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "check_schema_valid",
+      "label": "  └ schema_valid",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_required_fields",
+      "label": "  └ required_fields",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_not_empty",
+      "label": "  └ not_empty",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_max_12_words",
+      "label": "  └ max_12_words (warning)",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "check_no_color_token",
+      "label": "  └ no_color_token",
+      "value": 95,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "latency_p50",
+      "label": "Latency p50",
+      "value": 2304,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "latency_max",
+      "label": "Latency max",
+      "value": 9070,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "prompt_tokens",
+      "label": "Prompt tokens (합계)",
+      "value": 34232,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "output_tokens",
+      "label": "Output tokens (합계)",
+      "value": 1142,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    }
+  ],
+  "comparison": {
+    "verdict": "WARNING",
+    "counts": {
+      "improved": 9,
+      "same": 28,
+      "regressed": 3,
+      "changed": 0
+    },
+    "worse_gate_metrics": [],
+    "items": [
+      {
+        "id": "icon-001",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-002",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-003",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-004",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-005",
+        "change": "improved",
+        "details": [
+          "identity_match 2→3",
+          "drawable_shape 2→3",
+          "representative_motif 1→3"
+        ]
+      },
+      {
+        "id": "icon-006",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-007",
+        "change": "improved",
+        "details": [
+          "identity_match 1→2"
+        ]
+      },
+      {
+        "id": "icon-008",
+        "change": "improved",
+        "details": [
+          "identity_match 1→2",
+          "drawable_shape 3→2",
+          "representative_motif 1→2"
+        ]
+      },
+      {
+        "id": "icon-009",
+        "change": "regressed",
+        "details": [
+          "identity_match 3→2",
+          "representative_motif 3→2"
+        ]
+      },
+      {
+        "id": "icon-010",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-011",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-012",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-013",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-014",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-015",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-016",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-017",
+        "change": "improved",
+        "details": [
+          "identity_match 2→3"
+        ]
+      },
+      {
+        "id": "icon-018",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-019",
+        "change": "improved",
+        "details": [
+          "identity_match 2→3",
+          "drawable_shape 2→3",
+          "representative_motif 2→3"
+        ]
+      },
+      {
+        "id": "icon-020",
+        "change": "improved",
+        "details": [
+          "compact_motif 2→3"
+        ]
+      },
+      {
+        "id": "icon-021",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-022",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-023",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-024",
+        "change": "improved",
+        "details": [
+          "drawable_shape 2→3",
+          "representative_motif 2→3",
+          "compact_motif 0→3"
+        ]
+      },
+      {
+        "id": "icon-025",
+        "change": "improved",
+        "details": [
+          "identity_match 2→3"
+        ]
+      },
+      {
+        "id": "icon-026",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-027",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-028",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-029",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-030",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-031",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-032",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-033",
+        "change": "regressed",
+        "details": [
+          "identity_match 3→2"
+        ]
+      },
+      {
+        "id": "icon-034",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-035",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-036",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-037",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-038",
+        "change": "regressed",
+        "details": [
+          "identity_match 2→1",
+          "drawable_shape 2→3",
+          "representative_motif 2→1"
+        ]
+      },
+      {
+        "id": "icon-039",
+        "change": "improved",
+        "details": [
+          "identity_match 1→3",
+          "representative_motif 2→3",
+          "compact_motif 2→3"
+        ]
+      },
+      {
+        "id": "icon-040",
+        "change": "same",
+        "details": []
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Strawberry Cake",
+        "icon_subject_base": "Sliced cake with strawberry"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "The strawberry-topped cake slice preserves strawberry cake directly.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A cake slice with a strawberry gives a clear serving form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The cake and strawberry immediately suggest strawberry cake.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The strawberry belongs to one cake-slice motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 9070
+    },
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Book",
+        "icon_subject_base": "Open book"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "An open book is the original item itself.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "An open book has a clear canonical shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "An open book immediately represents a book.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "It is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2250
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog head"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A dog head preserves the intended dog identity.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A dog head has a recognizable canonical form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The head directly represents the animal.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One animal head is a simple motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2293
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunset",
+        "icon_subject_base": "Setting sun silhouette"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A setting sun preserves the sunset concept.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The phrase omits the horizon relationship that makes the sun visibly set.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "A setting sun suggests sunset but a sun meeting a horizon would be clearer.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "A single sun silhouette is compact.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2288
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "icon_subject_base": "Swimming cap"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A swimming cap is equipment directly associated with swimming.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A swimming cap has a clear rounded fitted shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A swimming cap immediately suggests swimming.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The cap is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2247
+    },
+    {
+      "id": "icon-006",
+      "input": {
+        "id": "icon-006",
+        "name": "김치찌개",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Kimchi Stew",
+        "icon_subject_base": "Pot with bubbling stew"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "Generic stew omits the kimchi that defines kimchi stew.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "A pot containing bubbling stew provides a clear serving form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Generic bubbling stew does not immediately identify kimchi stew.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The pot and its contents form one motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2492
+    },
+    {
+      "id": "icon-007",
+      "input": {
+        "id": "icon-007",
+        "name": "초코 아이스크림",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Chocolate Ice Cream",
+        "icon_subject_base": "Cone with ice cream"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "The phrase preserves ice cream but omits its chocolate flavor.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The cone and ice cream specify a clear serving form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The motif suggests ice cream but does not specifically identify chocolate ice cream.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The cone and its ice cream form one integrated motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2472
+    },
+    {
+      "id": "icon-008",
+      "input": {
+        "id": "icon-008",
+        "name": "팥빙수",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Red Bean Ice,",
+        "icon_subject_base": "Bowl of ice with red beans"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": false
+      },
+      "rule_violation": true,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "Ice with red beans approximates patbingsu but leaves its defining shaved texture unspecified.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The bowl and beans are concrete, but the form of the ice is left to guess.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The beans on ice suggest patbingsu, though shaved ice would represent it more directly.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The bowl and its contents form one serving motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 3105
+    },
+    {
+      "id": "icon-009",
+      "input": {
+        "id": "icon-009",
+        "name": "크림 파스타",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Cream Pasta",
+        "icon_subject_base": "Pasta swirl"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "Pasta is a broader dish than the specified cream pasta.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The swirl gives the pasta a concrete drawable arrangement.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The motif suggests pasta but lacks the sauce that identifies cream pasta.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "A pasta swirl forms one simple motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2629
+    },
+    {
+      "id": "icon-010",
+      "input": {
+        "id": "icon-010",
+        "name": "생일 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Birthday Cake",
+        "icon_subject_base": "Layered cake with candles"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A cake with candles preserves birthday cake identity.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The layered cake and candles give clear drawable forms.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Candles on a cake immediately suggest a birthday cake.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The cake has a few small candle elements.",
+          "score": 2
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2475
+    },
+    {
+      "id": "icon-011",
+      "input": {
+        "id": "icon-011",
+        "name": "꽃다발",
+        "category": "OBJECT",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Bouquet",
+        "icon_subject_base": "Hand-tied bouquet"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A tied bouquet is the original item itself.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A tied bouquet has a familiar clustered flower form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The bouquet directly represents a flower bouquet.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The tied arrangement forms one object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2352
+    },
+    {
+      "id": "icon-012",
+      "input": {
+        "id": "icon-012",
+        "name": "보름달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Full Moon",
+        "icon_subject_base": "Circle with crescent arc"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A crescent arc introduces a different lunar phase instead of clearly preserving a full moon.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "A circle and crescent arc have explicit drawable geometry.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The crescent marking makes the motif ambiguous as a full moon.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The circle and its internal arc form one compact symbol.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2401
+    },
+    {
+      "id": "icon-013",
+      "input": {
+        "id": "icon-013",
+        "name": "초승달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Half Moon",
+        "icon_subject_base": " Crescent Moon"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A crescent moon preserves the original lunar phase.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A crescent moon has one obvious canonical shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The crescent directly represents the intended moon.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "It is one simple shape.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2304
+    },
+    {
+      "id": "icon-014",
+      "input": {
+        "id": "icon-014",
+        "name": "단풍",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Autumn Maple",
+        "icon_subject_base": "Maple leaf silhouette"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A maple leaf directly preserves the autumn foliage motif.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A maple leaf has a distinctive canonical outline.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The leaf immediately evokes autumn foliage.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One leaf is a simple motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2318
+    },
+    {
+      "id": "icon-015",
+      "input": {
+        "id": "icon-015",
+        "name": "새싹",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sprout",
+        "icon_subject_base": "Small green shoot"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": false
+      },
+      "rule_violation": true,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A small shoot directly preserves the meaning of a sprout.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A shoot has a recognizable emerging stem and leaf form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The shoot directly represents a sprout.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The shoot is one simple natural motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2348
+    },
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Korean Frost",
+        "icon_subject_base": "Icicle"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "An icicle is exactly the original item.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "An icicle has a canonical elongated tapering shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The icicle directly represents the item.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "A single icicle is one simple motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2309
+    },
+    {
+      "id": "icon-017",
+      "input": {
+        "id": "icon-017",
+        "name": "군고구마",
+        "category": "FOOD",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Korean Sweet Potato",
+        "icon_subject_base": "Round baked sweet potato"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A baked sweet potato preserves the original food despite the unusual round qualifier.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The round qualifier specifies an outline but weakens the characteristic elongated sweet potato form.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A round whole potato is less immediately recognizable as a roasted sweet potato than a split roasted one.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The sweet potato is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2435
+    },
+    {
+      "id": "icon-018",
+      "input": {
+        "id": "icon-018",
+        "name": "일출",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunrise",
+        "icon_subject_base": "Rising sun silhouette"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A rising sun preserves the sunrise concept.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The phrase lacks the horizon relationship needed to show the sun rising.",
+          "score": 1
+        },
+        "representative_motif": {
+          "reason": "The sun suggests sunrise but a horizon would make the phenomenon clearer.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "A single sun silhouette is compact.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2270
+    },
+    {
+      "id": "icon-019",
+      "input": {
+        "id": "icon-019",
+        "name": "무지개",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Rainbow",
+        "icon_subject_base": "arc of seven colors"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "An arc of seven colors directly expresses a rainbow.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The arc and its colors specify the defining rainbow structure.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The multicolored arc immediately suggests a rainbow.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The arc forms one simple natural symbol.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2345
+    },
+    {
+      "id": "icon-020",
+      "input": {
+        "id": "icon-020",
+        "name": "첫눈",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "First Snow",
+        "icon_subject_base": "Snowflake outline"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A snowflake represents snow broadly rather than the specific first snowfall.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "A snowflake outline has a recognizable canonical branching shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A snowflake is a direct compact symbol for first snow even though it cannot express the timing.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The snowflake is one simple motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2319
+    },
+    {
+      "id": "icon-021",
+      "input": {
+        "id": "icon-021",
+        "name": "별똥별",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shooting Star",
+        "icon_subject_base": "falling star trail"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A falling star and its trail preserve a shooting star.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The trail supplies the defining directional form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A star trail directly evokes a shooting star.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The star and its attached trail form one symbol.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2394
+    },
+    {
+      "id": "icon-022",
+      "input": {
+        "id": "icon-022",
+        "name": "소나기",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shower",
+        "icon_subject_base": "Rain cloud with a downward drop"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A rain cloud preserves rain but does not distinguish a sudden shower.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "A cloud with a drop below it has a clear spatial arrangement.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The motif communicates rain but a single drop weakly conveys a shower.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The cloud has one small additional drop.",
+          "score": 2
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2431
+    },
+    {
+      "id": "icon-023",
+      "input": {
+        "id": "icon-023",
+        "name": "은하수",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Milky Way",
+        "icon_subject_base": "Swirling spiral"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A generic spiral omits the Milky Way and its defining star band.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "A swirling spiral has explicit drawable geometry.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A spiral needs explanation to connect it to the Milky Way.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "One spiral is a simple symbol.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2390
+    },
+    {
+      "id": "icon-024",
+      "input": {
+        "id": "icon-024",
+        "name": "요가",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Yoga",
+        "icon_subject_base": "Yoga mat"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A yoga mat is equipment directly associated with yoga.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A yoga mat has a clear canonical rectangular form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The mat directly evokes yoga.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The mat is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2213
+    },
+    {
+      "id": "icon-025",
+      "input": {
+        "id": "icon-025",
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Cycling",
+        "icon_subject_base": "bicycle wheel"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A bicycle wheel is a directly related piece of equipment for bicycle riding.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A bicycle wheel has a clear circular rim and spoke structure.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The wheel suggests cycling, but a complete bicycle would identify the activity more immediately.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The wheel is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2267
+    },
+    {
+      "id": "icon-026",
+      "input": {
+        "id": "icon-026",
+        "name": "낚시",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Fishing",
+        "icon_subject_base": "Fishing rod"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A fishing rod directly represents fishing equipment.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A fishing rod has a familiar elongated form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The rod immediately brings fishing to mind.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One rod is a compact motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2221
+    },
+    {
+      "id": "icon-027",
+      "input": {
+        "id": "icon-027",
+        "name": "볼링",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Bowling",
+        "icon_subject_base": "Bowling ball"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A bowling ball is equipment directly tied to bowling.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A bowling ball has a canonical spherical form with finger holes.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The ball immediately evokes bowling.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The ball is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2214
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "icon_subject_base": "Pencil"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A pencil is equipment directly used for drawing.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A pencil has a clear canonical shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A pencil suggests drawing but also commonly represents writing.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "One pencil is a simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2251
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "icon_subject_base": "Ski boot"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A ski boot is equipment directly tied to skiing.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A ski boot has a concrete rigid boot form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The boot suggests skiing, but skis would be a more immediately recognizable activity symbol.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The boot is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2226
+    },
+    {
+      "id": "icon-030",
+      "input": {
+        "id": "icon-030",
+        "name": "카페",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cafe",
+        "icon_subject_base": "Coffee cup"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A coffee cup is an object directly associated with a cafe.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A coffee cup has an obvious canonical shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The cup immediately brings a cafe to mind.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One cup is a simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2228
+    },
+    {
+      "id": "icon-031",
+      "input": {
+        "id": "icon-031",
+        "name": "바다",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Sea",
+        "icon_subject_base": "Wave crest"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A wave crest directly represents the sea through its characteristic water form.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A wave crest has a recognizable curling shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The wave immediately evokes the sea.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One wave crest is a compact motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2257
+    },
+    {
+      "id": "icon-032",
+      "input": {
+        "id": "icon-032",
+        "name": "놀이공원",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Amusement Park",
+        "icon_subject_base": "Ferris wheel"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A Ferris wheel is a landmark directly associated with amusement parks.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A Ferris wheel has a clear wheel, support, and gondola structure.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The Ferris wheel immediately evokes an amusement park.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The wheel and its integral supports form one object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2378
+    },
+    {
+      "id": "icon-033",
+      "input": {
+        "id": "icon-033",
+        "name": "도서관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Library",
+        "icon_subject_base": "Open book"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "An open book is associated with libraries but only loosely identifies that specific place.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "An open book has a clear canonical spread of pages.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The book suggests a library, though it more directly represents reading and a shelf would better identify the place.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The open book is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2224
+    },
+    {
+      "id": "icon-034",
+      "input": {
+        "id": "icon-034",
+        "name": "영화관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cinema",
+        "icon_subject_base": "Cinema screen"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A cinema screen directly represents a movie theater through its defining fixture.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The screen is drawable but its distinguishing physical frame or support is unspecified.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A screen suggests a cinema but its generic rectangle may be ambiguous.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "One screen is a simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2261
+    },
+    {
+      "id": "icon-035",
+      "input": {
+        "id": "icon-035",
+        "name": "고양이",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Cat",
+        "icon_subject_base": "Cat head"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A cat head preserves the animal identity.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A cat head has a distinctive canonical shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The head directly represents a cat.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One head is a simple motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2262
+    },
+    {
+      "id": "icon-036",
+      "input": {
+        "id": "icon-036",
+        "name": "햄스터",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Hamster",
+        "icon_subject_base": "Hamster head"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A hamster head preserves the animal identity.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A hamster head has a recognizable round-cheeked form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The head directly represents a hamster.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One head is a simple motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2353
+    },
+    {
+      "id": "icon-037",
+      "input": {
+        "id": "icon-037",
+        "name": "우산",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Umbrella",
+        "icon_subject_base": "Open umbrella"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "An open umbrella is the intended item itself.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "An open umbrella has a clear canopy-and-handle shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The umbrella directly represents the original object.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One umbrella is a simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2253
+    },
+    {
+      "id": "icon-038",
+      "input": {
+        "id": "icon-038",
+        "name": "운동화",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "sneakers",
+        "icon_subject_base": "shoe sole"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A shoe sole is only a component of a shoe and does not preserve the sneaker as a whole.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "A shoe sole has a concrete foot-shaped outline.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The sole needs additional context to identify a sneaker specifically.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The sole is one simple object.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2269
+    },
+    {
+      "id": "icon-039",
+      "input": {
+        "id": "icon-039",
+        "name": "커피",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Coffee",
+        "icon_subject_base": "Coffee cup"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "A coffee cup conventionally represents a serving of the original beverage.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The cup supplies a clear canonical serving shape for coffee.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A coffee cup immediately evokes coffee.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The cup forms one simple serving motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s8",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2227
+    },
+    {
+      "id": "icon-040",
+      "input": {
+        "id": "icon-040",
+        "name": "사과",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Apple",
+        "icon_subject_base": "Apple slice"
+      },
+      "error": null,
+      "checks": {
+        "schema_valid": true,
+        "required_fields": true,
+        "not_empty": true,
+        "max_12_words": true,
+        "no_color_token": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": {
+        "identity_match": {
+          "reason": "An apple slice preserves the original fruit directly.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "An apple slice has a familiar cut-fruit shape.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The slice directly represents an apple.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The cut piece is one simple food motif.",
+          "score": 3
+        }
+      },
+      "judge_source": "v0.7.0-s6",
+      "judge_model": "GPT-6.1-Sol",
+      "latency_ms": 2269
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "results": [
+    {
+      "id": "icon-005",
+      "identity_match": {
+        "reason": "A swimming cap is equipment directly associated with swimming.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A swimming cap has a clear rounded fitted shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A swimming cap immediately suggests swimming.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The cap is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-007",
+      "identity_match": {
+        "reason": "The phrase preserves ice cream but omits its chocolate flavor.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The cone and ice cream specify a clear serving form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The motif suggests ice cream but does not specifically identify chocolate ice cream.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The cone and its ice cream form one integrated motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-008",
+      "identity_match": {
+        "reason": "Ice with red beans approximates patbingsu but leaves its defining shaved texture unspecified.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The bowl and beans are concrete, but the form of the ice is left to guess.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The beans on ice suggest patbingsu, though shaved ice would represent it more directly.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The bowl and its contents form one serving motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-009",
+      "identity_match": {
+        "reason": "Pasta is a broader dish than the specified cream pasta.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The swirl gives the pasta a concrete drawable arrangement.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The motif suggests pasta but lacks the sauce that identifies cream pasta.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "A pasta swirl forms one simple motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": {
+        "reason": "A small shoot directly preserves the meaning of a sprout.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A shoot has a recognizable emerging stem and leaf form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The shoot directly represents a sprout.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The shoot is one simple natural motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": {
+        "reason": "An icicle is exactly the original item.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "An icicle has a canonical elongated tapering shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The icicle directly represents the item.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "A single icicle is one simple motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-017",
+      "identity_match": {
+        "reason": "A baked sweet potato preserves the original food despite the unusual round qualifier.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The round qualifier specifies an outline but weakens the characteristic elongated sweet potato form.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A round whole potato is less immediately recognizable as a roasted sweet potato than a split roasted one.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The sweet potato is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": {
+        "reason": "An arc of seven colors directly expresses a rainbow.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The arc and its colors specify the defining rainbow structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The multicolored arc immediately suggests a rainbow.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The arc forms one simple natural symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-020",
+      "identity_match": {
+        "reason": "A snowflake represents snow broadly rather than the specific first snowfall.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "A snowflake outline has a recognizable canonical branching shape.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A snowflake is a direct compact symbol for first snow even though it cannot express the timing.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The snowflake is one simple motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-024",
+      "identity_match": {
+        "reason": "A yoga mat is equipment directly associated with yoga.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A yoga mat has a clear canonical rectangular form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The mat directly evokes yoga.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The mat is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-025",
+      "identity_match": {
+        "reason": "A bicycle wheel is a directly related piece of equipment for bicycle riding.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A bicycle wheel has a clear circular rim and spoke structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The wheel suggests cycling, but a complete bicycle would identify the activity more immediately.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The wheel is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-027",
+      "identity_match": {
+        "reason": "A bowling ball is equipment directly tied to bowling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A bowling ball has a canonical spherical form with finger holes.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The ball immediately evokes bowling.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The ball is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-029",
+      "identity_match": {
+        "reason": "A ski boot is equipment directly tied to skiing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A ski boot has a concrete rigid boot form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The boot suggests skiing, but skis would be a more immediately recognizable activity symbol.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The boot is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-032",
+      "identity_match": {
+        "reason": "A Ferris wheel is a landmark directly associated with amusement parks.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A Ferris wheel has a clear wheel, support, and gondola structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The Ferris wheel immediately evokes an amusement park.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The wheel and its integral supports form one object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-033",
+      "identity_match": {
+        "reason": "An open book is associated with libraries but only loosely identifies that specific place.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "An open book has a clear canonical spread of pages.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The book suggests a library, though it more directly represents reading and a shelf would better identify the place.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The open book is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-038",
+      "identity_match": {
+        "reason": "A shoe sole is only a component of a shoe and does not preserve the sneaker as a whole.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "A shoe sole has a concrete foot-shaped outline.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The sole needs additional context to identify a sneaker specifically.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The sole is one simple object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-039",
+      "identity_match": {
+        "reason": "A coffee cup conventionally represents a serving of the original beverage.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The cup supplies a clear canonical serving shape for coffee.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A coffee cup immediately evokes coffee.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The cup forms one simple serving motif.",
+        "score": 3
+      }
+    }
+  ]
+}

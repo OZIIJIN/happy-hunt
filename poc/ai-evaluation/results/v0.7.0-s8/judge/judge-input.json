@@ -1,0 +1,104 @@
+[
+  {
+    "id": "icon-005",
+    "name": "수영",
+    "category": "ACTIVITY",
+    "output": "Swimming cap"
+  },
+  {
+    "id": "icon-007",
+    "name": "초코 아이스크림",
+    "category": "FOOD",
+    "output": "Cone with ice cream"
+  },
+  {
+    "id": "icon-008",
+    "name": "팥빙수",
+    "category": "FOOD",
+    "output": "Bowl of ice with red beans"
+  },
+  {
+    "id": "icon-009",
+    "name": "크림 파스타",
+    "category": "FOOD",
+    "output": "Pasta swirl"
+  },
+  {
+    "id": "icon-015",
+    "name": "새싹",
+    "category": "NATURE",
+    "output": "Small green shoot"
+  },
+  {
+    "id": "icon-016",
+    "name": "고드름",
+    "category": "NATURE",
+    "output": "Icicle"
+  },
+  {
+    "id": "icon-017",
+    "name": "군고구마",
+    "category": "FOOD",
+    "output": "Round baked sweet potato"
+  },
+  {
+    "id": "icon-019",
+    "name": "무지개",
+    "category": "NATURE",
+    "output": "arc of seven colors"
+  },
+  {
+    "id": "icon-020",
+    "name": "첫눈",
+    "category": "NATURE",
+    "output": "Snowflake outline"
+  },
+  {
+    "id": "icon-024",
+    "name": "요가",
+    "category": "ACTIVITY",
+    "output": "Yoga mat"
+  },
+  {
+    "id": "icon-025",
+    "name": "자전거 타기",
+    "category": "ACTIVITY",
+    "output": "bicycle wheel"
+  },
+  {
+    "id": "icon-027",
+    "name": "볼링",
+    "category": "ACTIVITY",
+    "output": "Bowling ball"
+  },
+  {
+    "id": "icon-029",
+    "name": "스키",
+    "category": "ACTIVITY",
+    "output": "Ski boot"
+  },
+  {
+    "id": "icon-032",
+    "name": "놀이공원",
+    "category": "PLACE",
+    "output": "Ferris wheel"
+  },
+  {
+    "id": "icon-033",
+    "name": "도서관",
+    "category": "PLACE",
+    "output": "Open book"
+  },
+  {
+    "id": "icon-038",
+    "name": "운동화",
+    "category": "OBJECT",
+    "output": "shoe sole"
+  },
+  {
+    "id": "icon-039",
+    "name": "커피",
+    "category": "FOOD",
+    "output": "Coffee cup"
+  }
+]
