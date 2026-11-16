@@ -1,0 +1,74 @@
+{
+  "results": [
+    {
+      "id": "icon-001",
+      "identity_match": { "reason": "The phrase explicitly depicts strawberry cake itself.", "score": 3 },
+      "drawable_shape": { "reason": "The cake layers and strawberry provide concrete structure for a recognizable cake icon.", "score": 3 },
+      "representative_motif": { "reason": "A layered cake with a strawberry immediately represents strawberry cake.", "score": 3 },
+      "compact_motif": { "reason": "The layers and strawberry belong to one simple cake motif.", "score": 3 }
+    },
+    {
+      "id": "icon-006",
+      "identity_match": { "reason": "The phrase explicitly names kimchi stew and presents it in a cooking pot.", "score": 3 },
+      "drawable_shape": { "reason": "The pot supplies a clear serving form, but the unspecified contents leave the stew's visible structure to guess.", "score": 2 },
+      "representative_motif": { "reason": "A bubbling stew pot suggests kimchi stew, but visible kimchi pieces would make the motif more distinctive.", "score": 2 },
+      "compact_motif": { "reason": "The pot and its bubbling contents form one simple food motif.", "score": 3 }
+    },
+    {
+      "id": "icon-009",
+      "identity_match": { "reason": "The phrase explicitly preserves cream pasta as its subject.", "score": 3 },
+      "drawable_shape": { "reason": "The pasta swirl specifies a concrete arrangement of noodles that can be drawn as a small icon.", "score": 3 },
+      "representative_motif": { "reason": "A pasta swirl represents pasta directly, but an explicit coating of cream sauce would better distinguish cream pasta.", "score": 2 },
+      "compact_motif": { "reason": "A single swirl of pasta forms one simple motif.", "score": 3 }
+    },
+    {
+      "id": "icon-012",
+      "identity_match": { "reason": "The crescent moon describes a different lunar phase from the original full moon.", "score": 1 },
+      "drawable_shape": { "reason": "The circle and crescent are concrete shapes, but their spatial relationship is unspecified.", "score": 2 },
+      "representative_motif": { "reason": "A crescent inside or beside a circle needs explanation to represent a full moon.", "score": 1 },
+      "compact_motif": { "reason": "The circle and crescent can form one motif with a small additional element.", "score": 2 }
+    },
+    {
+      "id": "icon-017",
+      "identity_match": { "reason": "The phrase depicts sweet potato but broadens the original roasted sweet potato by omitting its preparation.", "score": 2 },
+      "drawable_shape": { "reason": "The halved form is drawable, but the round shape leaves the sweet potato's characteristic contour unclear.", "score": 2 },
+      "representative_motif": { "reason": "A halved sweet potato suggests the item, but a split roasted skin would represent roasted sweet potato more directly.", "score": 2 },
+      "compact_motif": { "reason": "The halved sweet potato remains one simple food motif.", "score": 3 }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": { "reason": "An arc of seven colors directly describes a rainbow itself.", "score": 3 },
+      "drawable_shape": { "reason": "The arc arrangement gives the defining curved structure needed to draw a rainbow.", "score": 3 },
+      "representative_motif": { "reason": "A multicolored arc immediately evokes a rainbow.", "score": 3 },
+      "compact_motif": { "reason": "The arc forms one simple natural symbol.", "score": 3 }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": { "reason": "A falling streak omits the meteor or celestial concept and describes only a generic visual trace.", "score": 1 },
+      "drawable_shape": { "reason": "A streak supplies a drawable elongated mark, but its head and trailing structure remain unspecified.", "score": 2 },
+      "representative_motif": { "reason": "A generic falling streak needs explanation to distinguish a shooting star from other moving traces.", "score": 1 },
+      "compact_motif": { "reason": "A single streak is one simple motif.", "score": 3 }
+    },
+    {
+      "id": "icon-031",
+      "identity_match": { "reason": "A wave directly evokes the sea as a representative feature of that place.", "score": 3 },
+      "drawable_shape": { "reason": "A wave has an obvious canonical cresting shape suitable for a small icon.", "score": 3 },
+      "representative_motif": { "reason": "A wave immediately brings the sea to mind.", "score": 3 },
+      "compact_motif": { "reason": "One wave is a single simple motif.", "score": 3 }
+    },
+    {
+      "id": "icon-034",
+      "identity_match": { "reason": "A cinema screen is a representative object directly tied to a movie theater.", "score": 3 },
+      "drawable_shape": { "reason": "The screen provides a drawable rectangular form, but its cinema-specific mounting or proportions are left to guess.", "score": 2 },
+      "representative_motif": { "reason": "A cinema screen suggests a movie theater, but its plain silhouette can resemble a generic display.", "score": 2 },
+      "compact_motif": { "reason": "A cinema screen is one simple object.", "score": 3 }
+    },
+    {
+      "id": "icon-037",
+      "identity_match": { "reason": "The phrase depicts the umbrella itself in its closed state.", "score": 3 },
+      "drawable_shape": { "reason": "A closed umbrella has a recognizable folded canopy and handle silhouette.", "score": 3 },
+      "representative_motif": { "reason": "A closed umbrella is recognizable, but an open canopy would communicate umbrella more immediately at small size.", "score": 2 },
+      "compact_motif": { "reason": "The closed umbrella is one simple object.", "score": 3 }
+    }
+  ]
+}

@@ -192,6 +192,7 @@ poc/ai-evaluation/
   | v0.7.0-s7 | 40 / v4 | 원래 아이템 명사 보존 규칙 하나 추가. 효과 작음(초코 아이스크림 부분, 군고구마), 부작용 회귀 3개 | FAIL (s6 유지) |
   | v0.7.0-s8 | 40 / v4 | s6 + ACTIVITY를 독립된 사물 하나로 강제. ACTIVITY 7/7, 수영 canary 성공. 커피 / 카페 같은 문구(허용) | WARNING → **채택, 새 baseline** |
   | v0.7.0-s9 | 40 / v4 | 출력 구조 split (FOOD / OBJECT / NATURE = name_en + visual_structure 코드 조립). Identity 100%, NATURE는 공간 관계를 잃어 회귀 7개 | FAIL (s8 유지) |
+  | v0.7.0-s10 | 40 / v4 | FOOD / OBJECT만 split (`split_categories`), NATURE는 s8 방식. 모든 지표 s8 이상, Representative 95%. 다른 카테고리 흔들림 확인. 딸기 케이크 canary는 디테일 ✅ / 형태(둥근 2단) ❌ | WARNING → **채택, 새 baseline** |
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은

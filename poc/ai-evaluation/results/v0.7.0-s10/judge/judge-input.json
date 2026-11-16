@@ -1,0 +1,62 @@
+[
+  {
+    "id": "icon-001",
+    "name": "딸기 케이크",
+    "category": "FOOD",
+    "output": "Strawberry Cake, Layered cake with strawberry"
+  },
+  {
+    "id": "icon-006",
+    "name": "김치찌개",
+    "category": "FOOD",
+    "output": "Kimchi Stew, Pot with bubbling contents"
+  },
+  {
+    "id": "icon-009",
+    "name": "크림 파스타",
+    "category": "FOOD",
+    "output": "Cream Pasta, Pasta swirl"
+  },
+  {
+    "id": "icon-012",
+    "name": "보름달",
+    "category": "NATURE",
+    "output": "Circle with a crescent moon"
+  },
+  {
+    "id": "icon-017",
+    "name": "군고구마",
+    "category": "FOOD",
+    "output": "Sweet Potato, Round, halved"
+  },
+  {
+    "id": "icon-019",
+    "name": "무지개",
+    "category": "NATURE",
+    "output": "Arc of seven colors"
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Falling streak"
+  },
+  {
+    "id": "icon-031",
+    "name": "바다",
+    "category": "PLACE",
+    "output": "Wave"
+  },
+  {
+    "id": "icon-034",
+    "name": "영화관",
+    "category": "PLACE",
+    "output": "Cinema Screen"
+  },
+  {
+    "id": "icon-037",
+    "name": "우산",
+    "category": "OBJECT",
+    "output": "Umbrella, Closed umbrella shape"
+  }
+]
