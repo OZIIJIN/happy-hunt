@@ -56,6 +56,7 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
 - 결과: `results/<version>/canary/<id>.png`. report.md의 "Canary 이미지"에 baseline과 나란히 나온다.
 - **판단은 개발자가 직접 한다.** 도구는 이미지를 채점하지 않는다.
 - 캐시: `results/_canary-cache/` — 같은 프롬프트 + seed + 생성 조건이면 이미지가 같으므로 다시 그리지 않는다.
+- 이미지 judge(이미지를 보고 알아볼 수 있는지 + 레퍼런스 그림체와 같은지 판단)는 **계획만** 있다: [`image-judge-plan.md`](image-judge-plan.md) (미구현).
 
 ## 새 실험(버전) 추가하는 법
 
