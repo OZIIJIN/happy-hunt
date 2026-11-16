@@ -1,0 +1,12 @@
+{
+  "experiment": "icon-subject",
+  "version": "v0.7.0-s9",
+  "baseline": "v0.7.0-s8",
+  "model": "gemma3:4b-it-q8_0",
+  "temperature": 0,
+  "prompt": "prompts/icon-subject/v0.7.0-s9.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "output_structure": "split"
+  }
+}

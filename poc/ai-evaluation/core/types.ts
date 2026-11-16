@@ -20,6 +20,8 @@ export interface ExperimentConfig {
   dataset: string;
   /** PASS로 볼 수 있는 최대 regressed 아이템 수 (기본 0). */
   max_regressed?: number;
+  /** suite가 파이프라인에 넘기는 실험 옵션 (예: icon-subject의 output_structure). 바뀐 변수로 report에 표시된다. */
+  options?: Record<string, unknown>;
 }
 
 export interface DatasetItem {
@@ -32,6 +34,8 @@ export interface RunOptions {
   temperature: number;
   /** null이면 suite가 파이프라인 기본 프롬프트를 쓴다. */
   systemPrompt: string | null;
+  /** config.options 그대로 */
+  options: Record<string, unknown>;
 }
 
 /** suite.run()이 아이템 하나에 대해 돌려주는 것. output은 suite가 정의한 형태(파싱 실패 시 null). */
@@ -42,6 +46,8 @@ export interface RunOutput {
   latency_ms: number;
   prompt_tokens: number;
   output_tokens: number;
+  /** 아이템마다 프롬프트가 달라지는 경우(예: 카테고리별 블록) 실제로 보낸 프롬프트 */
+  system_prompt_used?: string;
 }
 
 export interface RawResult extends RunOutput {

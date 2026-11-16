@@ -9,6 +9,7 @@ import {
   planSubject,
   SYSTEM_PROMPT,
   type InputItem,
+  type OutputStructure,
   type SubjectPlan,
 } from "../../icon-subject-template/generate-templates.ts";
 import {
@@ -45,10 +46,17 @@ const validators: Validator[] = [
   },
   {
     name: "required_fields",
-    description: "name_en, icon_subject_base가 문자열로 있음",
-    check: (o) => {
-      const p = asPlan(o);
-      return !!p && typeof p.name_en === "string" && typeof p.icon_subject_base === "string";
+    description:
+      "name_en + 카테고리별 필드가 문자열로 있음 (single: icon_subject_base / split: FOOD·OBJECT·NATURE visual_structure, " +
+      "ACTIVITY·PLACE representative_motif, ANIMAL icon_subject_base). 조립된 icon_subject_base도 있어야 함",
+    check: (o, input) => {
+      const p = asPlan(o) as (SubjectPlan & { output_structure?: OutputStructure }) | null;
+      if (!p || typeof p.name_en !== "string" || typeof p.icon_subject_base !== "string") return false;
+      if (p.output_structure !== "split") return true;
+      const category = String(input.category);
+      if (["FOOD", "OBJECT", "NATURE"].includes(category)) return typeof p.visual_structure === "string";
+      if (["ACTIVITY", "PLACE"].includes(category)) return typeof p.representative_motif === "string";
+      return true;
     },
   },
   {
@@ -94,18 +102,33 @@ export const iconSubjectSuite: Suite = {
   defaultSystemPrompt: SYSTEM_PROMPT,
 
   async run(input, opts) {
+    const structure = (opts.options.output_structure ?? "single") as OutputStructure;
     const r = await planSubject(input as unknown as InputItem, {
       model: opts.model,
       temperature: opts.temperature,
       systemPrompt: opts.systemPrompt ?? undefined,
+      outputStructure: structure,
     });
+    // 평가 대상은 파이프라인이 조립한 최종 문구다 (split이면 "<name_en>, <visual_structure>" 등).
+    // icon_subject_base 자리에 넣어 validator / judge / canary가 그대로 쓰게 하고,
+    // Gemma가 낸 원래 필드(visual_structure / representative_motif)는 raw 결과에 같이 남긴다.
+    const output = r.plan
+      ? {
+          ...r.plan,
+          icon_subject_base: r.icon_subject_template ?? undefined,
+          output_structure: structure,
+        }
+      : null;
     return {
-      output: r.plan,
+      output,
       error: r.error,
       raw_output: r.raw_output,
       latency_ms: r.latency_ms,
       prompt_tokens: r.prompt_tokens,
       output_tokens: r.output_tokens,
+      // 기본 프롬프트(카테고리별 블록 없음)와 같으면 raw 결과를 키우지 않게 남기지 않는다.
+      system_prompt_used:
+        r.system_prompt_used === (opts.systemPrompt ?? SYSTEM_PROMPT) ? undefined : r.system_prompt_used,
     };
   },
 

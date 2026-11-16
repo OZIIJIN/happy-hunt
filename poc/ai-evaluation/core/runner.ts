@@ -16,7 +16,8 @@ export async function runExperiment(
 
   console.log(
     `[run]       ${config.version}: ${config.model} (temp ${config.temperature}), ` +
-      `prompt ${config.prompt ?? "파이프라인 기본"}, 평가셋 ${dataset.length}개`,
+      `prompt ${config.prompt ?? "파이프라인 기본"}, 평가셋 ${dataset.length}개` +
+      (config.options && Object.keys(config.options).length ? `, options ${JSON.stringify(config.options)}` : ""),
   );
 
   const results: RawResult[] = [];
@@ -27,6 +28,7 @@ export async function runExperiment(
         model: config.model,
         temperature: config.temperature,
         systemPrompt,
+        options: config.options ?? {},
       });
       r = { id: input.id, input, ...out };
     } catch (e) {

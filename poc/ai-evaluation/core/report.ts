@@ -82,7 +82,7 @@ const promptHash = (s: string) => createHash("sha256").update(s).digest("hex").s
 
 function changedVariables(base: RawResultsFile, cand: RawResultsFile): string[] {
   const rows: string[] = [];
-  const fields = ["model", "temperature", "prompt", "dataset"] as const;
+  const fields = ["model", "temperature", "prompt", "dataset", "options"] as const;
   for (const f of fields) {
     const b = JSON.stringify(base.config[f]);
     const a = JSON.stringify(cand.config[f]);

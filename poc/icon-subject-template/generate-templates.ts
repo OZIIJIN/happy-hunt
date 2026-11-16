@@ -15,6 +15,7 @@
  *   - 코드: default_color가 있으면 `prefix {color} core`, 없으면 `prefix core`로 템플릿을 만들고,
  *     기본색을 채워 icon_subject를 만든다.
  *   - 색 변형 여부는 템플릿에 {color}가 있는지로 알 수 있으므로 별도 상태 필드를 두지 않는다.
+ *   - v0.7.0-s9: outputStructure "split"이면 카테고리별 필드를 받아 코드가 최종 문구를 조립한다 (OutputStructure 참고).
  *   (v0.7.0에서 Gemma에게 {color} 문법까지 맡겼더니 5개 중 3개가 {color}를 빠뜨렸다 —
  *    generated-templates/template-v0.7.0/v0.7.0 수정 방향.md 참고.)
  *
@@ -70,8 +71,28 @@ export interface InputItem {
 
 export interface SubjectPlan {
   name_en: string;
-  icon_subject_base: string;
+  /** single 모드, split 모드의 ANIMAL */
+  icon_subject_base?: string;
+  /** split 모드의 FOOD / OBJECT / NATURE: 최소 형태 / 서빙 / 공간 관계만 (정체성은 name_en) */
+  visual_structure?: string;
+  /** split 모드의 ACTIVITY / PLACE: 대표 사물 / 랜드마크 하나 */
+  representative_motif?: string;
 }
+
+/**
+ * 출력 구조 (v0.7.0-s9).
+ *   single: 모든 카테고리가 icon_subject_base 한 문장을 만든다 (s2~s8, 기본값).
+ *   split:  카테고리별로 받는 필드를 나누고, 최종 icon_subject는 코드가 조립한다.
+ *     - FOOD / OBJECT / NATURE → name_en + visual_structure → "<name_en>, <visual_structure>"
+ *       (원래 아이템 정체성을 지켜야 하는 카테고리. s6~s7에서 형태를 붙이다 이름을 버려서
+ *        — Kimchi Stew → Pot with bubbling stew — 정체성은 코드가 name_en으로 보장한다)
+ *     - ACTIVITY / PLACE → representative_motif 그대로 (대표 사물로 치환하는 것이 목적)
+ *     - ANIMAL → icon_subject_base 그대로 (이미 안정적)
+ */
+export type OutputStructure = "single" | "split";
+
+const IDENTITY_CATEGORIES = new Set(["FOOD", "OBJECT", "NATURE"]);
+const MOTIF_CATEGORIES = new Set(["ACTIVITY", "PLACE"]);
 
 export const SYSTEM_PROMPT = `
 You define the visual subject for a small collectible icon in a happiness collection app.
@@ -125,6 +146,30 @@ const TEMPLATE_SCHEMA = {
   required: ["name_en", "icon_subject_base"],
 };
 
+const IDENTITY_SCHEMA = {
+  type: "object",
+  properties: {
+    name_en: { type: "string" },
+    visual_structure: { type: "string" },
+  },
+  required: ["name_en", "visual_structure"],
+};
+
+const MOTIF_SCHEMA = {
+  type: "object",
+  properties: {
+    name_en: { type: "string" },
+    representative_motif: { type: "string" },
+  },
+  required: ["name_en", "representative_motif"],
+};
+
+function schemaFor(category: string, structure: OutputStructure) {
+  if (structure === "split" && IDENTITY_CATEGORIES.has(category)) return IDENTITY_SCHEMA;
+  if (structure === "split" && MOTIF_CATEGORIES.has(category)) return MOTIF_SCHEMA;
+  return TEMPLATE_SCHEMA;
+}
+
 interface OllamaChatResponse {
   message: { content: string };
   prompt_eval_count?: number;
@@ -135,11 +180,15 @@ export interface PlanOptions {
   model?: string;
   temperature?: number;
   systemPrompt?: string;
+  /** 기본 single */
+  outputStructure?: OutputStructure;
 }
 
 async function callOllama(
   userContent: string,
+  systemPrompt: string,
   opts: PlanOptions = {},
+  format: object = TEMPLATE_SCHEMA,
 ): Promise<OllamaChatResponse> {
   const res = await fetch(`${OLLAMA_HOST}/api/chat`, {
     method: "POST",
@@ -148,9 +197,9 @@ async function callOllama(
       model: opts.model ?? CONFIG.model,
       stream: false,
       options: { temperature: opts.temperature ?? CONFIG.temperature },
-      format: TEMPLATE_SCHEMA,
+      format,
       messages: [
-        { role: "system", content: opts.systemPrompt ?? SYSTEM_PROMPT },
+        { role: "system", content: systemPrompt },
         { role: "user", content: userContent },
       ],
     }),
@@ -163,14 +212,48 @@ async function callOllama(
   return res.json() as Promise<OllamaChatResponse>;
 }
 
-// Stage 3(코드 조립) 자리. s2는 Stage 1만 돌리므로 아직 {color}를 넣지 않고 base를 그대로 쓴다.
-function buildTemplate(plan: SubjectPlan): string {
-  return plan.icon_subject_base.trim().replace(/\s+/g, " ");
+/**
+ * 카테고리별 Return 블록 (v0.7.0-s9). 프롬프트에 `{{RETURN}}` 자리가 있으면, 파일 아래쪽의
+ * `===== RETURN: FOOD OBJECT NATURE =====` 같은 블록 중 그 카테고리 것만 끼워 넣는다.
+ * 4B는 다른 카테고리의 설명(예: ACTIVITY / PLACE의 "대표 사물로 치환")도 따라가므로 (s5), 출력 필드 설명은
+ * 그 카테고리 것만 보여준다. 출력 형식 자체는 schemaFor()가 Ollama format으로 강제한다.
+ * 자리가 없는 프롬프트(s2~s8)는 그대로 쓴다.
+ */
+export function resolvePrompt(prompt: string, category: string): string {
+  if (!prompt.includes("{{RETURN}}")) return prompt;
+  const [main, ...blocks] = prompt.split(/^===== RETURN: (.+?) =====\n/m);
+  for (let i = 0; i < blocks.length; i += 2) {
+    if (blocks[i].split(/\s+/).includes(category)) {
+      return main.replace("{{RETURN}}", blocks[i + 1].trimEnd()).trimEnd() + "\n";
+    }
+  }
+  throw new Error(`프롬프트에 ${category}의 RETURN 블록이 없다`);
+}
+
+const clean = (s: string) => s.trim().replace(/\s+/g, " ");
+
+// Stage 3(코드 조립) 자리. 아직 {color}는 넣지 않는다 (Stage 2 색 판단 전).
+// 필요한 필드가 없으면 null.
+function buildTemplate(plan: SubjectPlan, category: string, structure: OutputStructure): string | null {
+  if (structure === "split" && IDENTITY_CATEGORIES.has(category)) {
+    if (typeof plan.name_en !== "string" || typeof plan.visual_structure !== "string") return null;
+    // name_en 끝의 구두점은 지운다 (예: 팥빙수 "Red Bean Ice,")
+    const name = clean(plan.name_en).replace(/[,.;:]+$/, "");
+    const shape = clean(plan.visual_structure);
+    // 이름만으로 형태가 분명하면 visual_structure가 빈 문자열이다 → name_en만 쓴다.
+    return shape ? `${name}, ${shape}` : name;
+  }
+  if (structure === "split" && MOTIF_CATEGORIES.has(category)) {
+    return typeof plan.representative_motif === "string" ? clean(plan.representative_motif) : null;
+  }
+  return typeof plan.icon_subject_base === "string" ? clean(plan.icon_subject_base) : null;
 }
 
 export interface TemplateRecord {
   name: string;
   category: string;
+  /** 실제로 보낸 시스템 프롬프트 (카테고리별 RETURN 블록을 끼운 결과) */
+  system_prompt_used: string;
   plan: SubjectPlan | null;
   icon_subject_template: string | null;
   icon_subject: string | null;
@@ -187,11 +270,14 @@ export async function planSubject(
 ): Promise<TemplateRecord> {
   const userContent = `Korean item name: ${item.name}\nCategory: ${item.category}`;
   const start = Date.now();
-  const res = await callOllama(userContent, opts);
+  const structure = opts.outputStructure ?? "single";
+  const systemPrompt = resolvePrompt(opts.systemPrompt ?? SYSTEM_PROMPT, item.category);
+  const res = await callOllama(userContent, systemPrompt, opts, schemaFor(item.category, structure));
 
   const record: TemplateRecord = {
     name: item.name,
     category: item.category,
+    system_prompt_used: systemPrompt,
     plan: null,
     icon_subject_template: null,
     icon_subject: null,
@@ -209,7 +295,11 @@ export async function planSubject(
     return record;
   }
 
-  record.icon_subject_template = buildTemplate(record.plan);
+  record.icon_subject_template = buildTemplate(record.plan, item.category, structure);
+  if (record.icon_subject_template === null) {
+    record.error = "필수 필드 없음";
+    return record;
+  }
   record.icon_subject = record.icon_subject_template;
 
   return record;

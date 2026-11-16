@@ -76,6 +76,8 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
    }
    ```
    `prompt: null`이면 파이프라인 코드의 기본 프롬프트. `max_regressed`(기본 0)는 PASS 허용 회귀 수.
+   `options`는 suite가 파이프라인에 넘기는 실험 옵션이다 (예: icon-subject `{"output_structure": "split"}`).
+   바뀌면 report의 "바뀐 변수"에 나온다.
 3. 위 실행 흐름대로 돌린다.
 
 ## 결과물 위치 — 두 군데로 나눈다
@@ -148,7 +150,14 @@ poc/ai-evaluation/
 
 ## icon-subject suite 기준 (설계 문서 16.7)
 
-- 평가 대상: Stage 1 출력 `icon_subject_base` (아이템을 대표하는 짧은 영어 noun phrase)
+- 평가 대상: Stage 1의 최종 문구 (`icon_subject_base` 자리)
+  - `output_structure: "single"`(기본, s2~s8): Gemma가 `icon_subject_base` 한 문장을 만든다.
+  - `output_structure: "split"`(s9~): FOOD / OBJECT / NATURE는 `name_en` + `visual_structure`를 받아 코드가
+    `"<name_en>, <visual_structure>"`로 조립 (visual_structure가 비면 name_en만), ACTIVITY / PLACE는 `representative_motif`,
+    ANIMAL은 `icon_subject_base` 그대로. 조립은 `generate-templates.ts`의 `buildTemplate`, raw 결과에 원래 필드도 남는다.
+  - 출력 형식은 코드가 category로 고른 JSON 스키마(Ollama `format`)로 강제한다. 프롬프트의 출력 필드 설명도 그 카테고리
+    것만 보여준다 — 프롬프트 파일에 `{{RETURN}}` 자리를 두고 파일 아래쪽 `===== RETURN: FOOD OBJECT NATURE =====` 블록 중
+    해당 카테고리 것을 끼운다 (`resolvePrompt`). 실제로 보낸 프롬프트는 raw 결과의 `system_prompt_used`에 남는다.
 - Validator: `schema_valid`, `required_fields`, `not_empty`, `no_color_token`(red, yellow, green, blue, purple,
   pink, brown, white, black — orange/peach 등 사물과 겹치는 단어는 제외), `max_12_words`(**warning** — 12단어 초과,
   v0.7.0-s5까지는 6단어 violation)
@@ -180,6 +189,7 @@ poc/ai-evaluation/
   | v0.7.0-s6 | 40 / v3 → v4 | 최소 시각 구조를 담은 icon_subject, 새 baseline. canary 6개 중 4개 좋음, 책은 색(Stage 2), 수영 실패 | baseline |
   | v0.7.0-s7 | 40 / v4 | 원래 아이템 명사 보존 규칙 하나 추가. 효과 작음(초코 아이스크림 부분, 군고구마), 부작용 회귀 3개 | FAIL (s6 유지) |
   | v0.7.0-s8 | 40 / v4 | s6 + ACTIVITY를 독립된 사물 하나로 강제. ACTIVITY 7/7, 수영 canary 성공. 커피 / 카페 같은 문구(허용) | WARNING → **채택, 새 baseline** |
+  | v0.7.0-s9 | 40 / v4 | **준비 중** — 출력 구조 split: FOOD / OBJECT / NATURE는 name_en + visual_structure를 코드가 조립 (baseline s8) | |
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은
