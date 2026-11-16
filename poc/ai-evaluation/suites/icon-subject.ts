@@ -168,7 +168,12 @@ export const iconSubjectSuite: Suite = {
 
   canary: {
     // 단순 OBJECT 책 / ANIMAL 강아지 / 복합 FOOD 딸기 케이크 / NATURE 노을 / ACTIVITY 수영 / PLACE 카페
-    ids: ["icon-002", "icon-003", "icon-001", "icon-004", "icon-005", "icon-030"],
+    // + v0.7.0-s12부터: 최근 반복된 문제 중 그림으로 봐야 판단되는 것
+    //   꽃다발(구조 Hand) / 우산(접힌 우산) / 김치찌개(split 구조 품질) / 별똥별(star 손실) / 보름달(초승달 섞임) / 고드름(icicle 손실)
+    ids: [
+      "icon-002", "icon-003", "icon-001", "icon-004", "icon-005", "icon-030",
+      "icon-011", "icon-037", "icon-006", "icon-021", "icon-012", "icon-016",
+    ],
     renderKey: (o, input) => {
       const item = canaryItem(o, input);
       return item ? iconRenderKey(item) : null;

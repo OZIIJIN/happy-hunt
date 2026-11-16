@@ -43,13 +43,14 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
 | `--force` | 이미 있는 `raw-results.json`을 덮어쓰고 모델 재실행 (없으면 덮어쓰기 거부) |
 | `--skip-canary` | canary 이미지 생성을 건너뜀 |
 | `--step canary` | 기존 raw로 canary 이미지만 생성 (예: baseline canary 준비) |
+| `--step canary --all` | 고정 canary가 아니라 평가셋 전체를 이미지로 생성 (전체 이미지 평가용, 이미지당 약 1분) |
 
 ### canary 이미지
 
 텍스트 judge만으로는 "그림이 되는가"를 못 본다 (v0.7.0-s5: judge 3/3/3인 `Strawberry Cake`가 이미지에서 덩어리로
 무너짐). 그래서 suite에 canary가 있으면 ①에서 고정 아이템 몇 개를 실제 산출물로 만든다.
 
-- icon-subject: 책 / 강아지 / 딸기 케이크 / 노을 / 수영 / 카페 6개를 `icon_subject_base` 그대로 아이콘 파이프라인
+- icon-subject: 책 / 강아지 / 딸기 케이크 / 노을 / 수영 / 카페 + (s12부터) 꽃다발 / 우산 / 김치찌개 / 별똥별 / 보름달 / 고드름 12개를 `icon_subject_base` 그대로 아이콘 파이프라인
   (`generate-icons.ts`의 `renderIcon`, 현재 CONFIG / Style Spec)으로 그린다. 이미지당 약 55초.
   Stage 2(색 판단)가 아직 없어 색은 넣지 않는다 — 고유색 없는 책은 색이 섞일 수 있다.
 - 결과: `results/<version>/canary/<id>.png`. report.md의 "Canary 이미지"에 baseline과 나란히 나온다.
@@ -197,7 +198,7 @@ poc/ai-evaluation/
   | v0.7.0-s8 | 40 / v4 | s6 + ACTIVITY를 독립된 사물 하나로 강제. ACTIVITY 7/7, 수영 canary 성공. 커피 / 카페 같은 문구(허용) | WARNING → **채택, 새 baseline** |
   | v0.7.0-s9 | 40 / v4 | 출력 구조 split (FOOD / OBJECT / NATURE = name_en + visual_structure 코드 조립). Identity 100%, NATURE는 공간 관계를 잃어 회귀 7개 | FAIL (s8 유지) |
   | v0.7.0-s10 | 40 / v4 | FOOD / OBJECT만 split (`split_categories`), NATURE는 s8 방식. 모든 지표 s8 이상, Representative 95%. 다른 카테고리 흔들림 확인. 딸기 케이크 canary는 디테일 ✅ / 형태(둥근 2단) ❌ | WARNING → **채택, 새 baseline** |
-  | v0.7.0-s11 | 40 / v4 | **준비 중** — 카테고리별 프롬프트 완전 분리 (RULE 블록, baseline s10) | |
+  | v0.7.0-s11 | 40 / v4 | 카테고리별 프롬프트 완전 분리 (RULE 블록). 지표는 s10과 비슷, prompt 토큰 −39%. 수영 `Pool`(레인 라인 있으면 더 직관적), 고드름 회귀, 딸기 케이크는 조각이 더 나음 | FAIL → **채택 (구조), 새 baseline** |
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은

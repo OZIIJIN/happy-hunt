@@ -170,15 +170,20 @@ function canarySection(input: ReportInput): string[] {
   const out: string[] = ["## Canary 이미지", "", "판단은 개발자가 직접 한다 (도구는 이미지를 채점하지 않는다).", ""];
   if (baseVersion && !base) out.push(`baseline ${baseVersion}의 canary 이미지가 없다 (\`--step canary\`로 만들 수 있다).`, "");
 
-  const header = ["아이템", ...cand.map((r) => cell(`${String(r.input.name)} (${String(r.input.category)})`))];
-  out.push(`| ${header.join(" | ")} |`, `|${"---|".repeat(header.length)}`);
-  if (base) {
-    out.push(`| ${baseVersion} 문구 | ${cand.map((r) => cell(base.get(r.id)?.output ?? "—")).join(" | ")} |`);
-    out.push(`| ${baseVersion} | ${cand.map((r) => img(base.get(r.id)?.image ?? null, `../${baseVersion}/`)).join(" | ")} |`);
+  // 한 표에 6개씩 (평가셋 전체를 그린 경우 40개가 한 줄로 너무 넓어지지 않게)
+  const PER_TABLE = 6;
+  for (let i = 0; i < cand.length; i += PER_TABLE) {
+    const chunk = cand.slice(i, i + PER_TABLE);
+    const header = ["아이템", ...chunk.map((r) => cell(`${String(r.input.name)} (${String(r.input.category)})`))];
+    out.push(`| ${header.join(" | ")} |`, `|${"---|".repeat(header.length)}`);
+    if (base) {
+      out.push(`| ${baseVersion} 문구 | ${chunk.map((r) => cell(base.get(r.id)?.output ?? "—")).join(" | ")} |`);
+      out.push(`| ${baseVersion} | ${chunk.map((r) => img(base.get(r.id)?.image ?? null, `../${baseVersion}/`)).join(" | ")} |`);
+    }
+    out.push(`| ${version} 문구 | ${chunk.map((r) => cell(r.output)).join(" | ")} |`);
+    out.push(`| ${version} | ${chunk.map((r) => img(r.image)).join(" | ")} |`);
+    out.push("");
   }
-  out.push(`| ${version} 문구 | ${cand.map((r) => cell(r.output)).join(" | ")} |`);
-  out.push(`| ${version} | ${cand.map((r) => img(r.image)).join(" | ")} |`);
-  out.push("");
   return out;
 }
 

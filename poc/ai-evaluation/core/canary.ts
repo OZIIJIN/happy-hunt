@@ -25,7 +25,8 @@ export interface CanaryRecord {
   cached: boolean;
 }
 
-export async function runCanary(raw: RawResultsFile, suite: Suite): Promise<CanaryRecord[]> {
+/** ids를 주면 suite의 고정 canary 대신 그 아이템들을 그린다 (예: `--step canary --all`로 평가셋 전체). */
+export async function runCanary(raw: RawResultsFile, suite: Suite, ids?: string[]): Promise<CanaryRecord[]> {
   const canary = suite.canary;
   if (!canary) return [];
 
@@ -38,7 +39,7 @@ export async function runCanary(raw: RawResultsFile, suite: Suite): Promise<Cana
   const byId = new Map(raw.results.map((r) => [r.id, r]));
   const records: CanaryRecord[] = [];
 
-  for (const id of canary.ids) {
+  for (const id of ids ?? canary.ids) {
     const r = byId.get(id);
     if (!r) {
       console.log(`            ${id}: 평가셋에 없음 — 건너뜀`);
@@ -72,6 +73,8 @@ export async function runCanary(raw: RawResultsFile, suite: Suite): Promise<Cana
     copyFileSync(cachePath, join(dir, `${id}.png`));
     record.image = `${CANARY_DIR}/${id}.png`;
     records.push(record);
+    // 아이템마다 갱신한다 — 오래 걸리는 실행(--all)이 중간에 끊겨도 그린 만큼은 report에 남는다.
+    writeJson(join(dir, "canary.json"), records);
   }
 
   writeJson(join(dir, "canary.json"), records);

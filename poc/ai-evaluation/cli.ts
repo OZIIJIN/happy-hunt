@@ -15,6 +15,7 @@
  * --force        이미 있는 raw-results.json을 덮어쓰고 다시 실행한다
  * --skip-canary  canary 이미지 생성을 건너뛴다 (suite에 canary가 있을 때, 이미지당 약 55초)
  * --step canary  기존 raw-results.json으로 canary 이미지만 만든다 (예: baseline canary 준비)
+ * --all          (--step canary와 함께) 고정 canary가 아니라 평가셋 전체를 그린다 (이미지당 약 1분)
  */
 
 import { existsSync } from "node:fs";
@@ -49,10 +50,11 @@ interface Args {
   judgeModel: string | null;
   force: boolean;
   skipCanary: boolean;
+  all: boolean;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { config: "", step: "run", skipRun: false, noBaseline: false, judgeModel: null, force: false, skipCanary: false };
+  const args: Args = { config: "", step: "run", skipRun: false, noBaseline: false, judgeModel: null, force: false, skipCanary: false, all: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--config") args.config = argv[++i] ?? "";
@@ -65,6 +67,7 @@ function parseArgs(argv: string[]): Args {
     else if (a === "--judge-model") args.judgeModel = argv[++i] ?? null;
     else if (a === "--force") args.force = true;
     else if (a === "--skip-canary") args.skipCanary = true;
+    else if (a === "--all") args.all = true;
     else throw new Error(`알 수 없는 옵션: ${a}`);
   }
   if (!args.config) throw new Error("--config가 필요하다 (예: --config icon-subject-v0.7.0-s3)");
@@ -240,9 +243,15 @@ async function main() {
   const config = loadConfig(args.config);
   const suite = getSuite(config.experiment);
 
+  if (args.all && args.step !== "canary") throw new Error("--all은 --step canary와 함께 쓴다");
   if (args.step === "canary") {
-    console.log(`[canary]    ${config.version}: 기존 raw-results.json으로 canary 이미지 생성`);
-    await runCanary(loadRawResults(config.version), suite);
+    const raw = loadRawResults(config.version);
+    const ids = args.all ? raw.results.map((r) => r.id) : undefined;
+    console.log(
+      `[canary]    ${config.version}: 기존 raw-results.json으로 canary 이미지 생성` +
+        (ids ? ` (평가셋 전체 ${ids.length}개, 같은 문구는 캐시 재사용)` : ""),
+    );
+    await runCanary(raw, suite, ids);
     return;
   }
 
