@@ -1,0 +1,164 @@
+[
+  {
+    "id": "icon-001",
+    "name": "딸기 케이크",
+    "category": "FOOD",
+    "output": "Strawberry Cake, Sliced cake with visible strawberries"
+  },
+  {
+    "id": "icon-002",
+    "name": "책",
+    "category": "OBJECT",
+    "output": "Book, open book"
+  },
+  {
+    "id": "icon-004",
+    "name": "노을",
+    "category": "NATURE",
+    "output": "Sunset, Horizontal arc"
+  },
+  {
+    "id": "icon-006",
+    "name": "김치찌개",
+    "category": "FOOD",
+    "output": "Kimchi Stew, Bowl"
+  },
+  {
+    "id": "icon-007",
+    "name": "초코 아이스크림",
+    "category": "FOOD",
+    "output": "Chocolate Ice Cream, Cone"
+  },
+  {
+    "id": "icon-008",
+    "name": "팥빙수",
+    "category": "FOOD",
+    "output": "Red Bean Ice, bowl"
+  },
+  {
+    "id": "icon-009",
+    "name": "크림 파스타",
+    "category": "FOOD",
+    "output": "Cream Pasta, Bowl"
+  },
+  {
+    "id": "icon-010",
+    "name": "생일 케이크",
+    "category": "FOOD",
+    "output": "Birthday Cake, Layered cake with candles"
+  },
+  {
+    "id": "icon-011",
+    "name": "꽃다발",
+    "category": "OBJECT",
+    "output": "Bouquet, Hand"
+  },
+  {
+    "id": "icon-012",
+    "name": "보름달",
+    "category": "NATURE",
+    "output": "Full Moon, Circle"
+  },
+  {
+    "id": "icon-013",
+    "name": "초승달",
+    "category": "NATURE",
+    "output": "Half Moon, Crescent shape"
+  },
+  {
+    "id": "icon-014",
+    "name": "단풍",
+    "category": "NATURE",
+    "output": "Autumn Leaves, Falling leaf"
+  },
+  {
+    "id": "icon-015",
+    "name": "새싹",
+    "category": "NATURE",
+    "output": "Sprout, Curved line with a small bud at the top"
+  },
+  {
+    "id": "icon-016",
+    "name": "고드름",
+    "category": "NATURE",
+    "output": "Icicle, Sharp, pointed cone"
+  },
+  {
+    "id": "icon-017",
+    "name": "군고구마",
+    "category": "FOOD",
+    "output": "Sweet Potato, Round mound"
+  },
+  {
+    "id": "icon-018",
+    "name": "일출",
+    "category": "NATURE",
+    "output": "Sunrise, Rising arc"
+  },
+  {
+    "id": "icon-019",
+    "name": "무지개",
+    "category": "NATURE",
+    "output": "Rainbow, arc"
+  },
+  {
+    "id": "icon-020",
+    "name": "첫눈",
+    "category": "NATURE",
+    "output": "First Snow, falling snowflake"
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Shooting Star, falling streak"
+  },
+  {
+    "id": "icon-022",
+    "name": "소나기",
+    "category": "NATURE",
+    "output": "Shower, Droplet"
+  },
+  {
+    "id": "icon-023",
+    "name": "은하수",
+    "category": "NATURE",
+    "output": "Milky Way, Swirling spiral"
+  },
+  {
+    "id": "icon-024",
+    "name": "요가",
+    "category": "ACTIVITY",
+    "output": "yoga mat"
+  },
+  {
+    "id": "icon-025",
+    "name": "자전거 타기",
+    "category": "ACTIVITY",
+    "output": "bicycle"
+  },
+  {
+    "id": "icon-037",
+    "name": "우산",
+    "category": "OBJECT",
+    "output": "Umbrella, Closed canopy"
+  },
+  {
+    "id": "icon-038",
+    "name": "운동화",
+    "category": "OBJECT",
+    "output": "Sneakers, Shoe outline"
+  },
+  {
+    "id": "icon-039",
+    "name": "커피",
+    "category": "FOOD",
+    "output": "Coffee, cup"
+  },
+  {
+    "id": "icon-040",
+    "name": "사과",
+    "category": "FOOD",
+    "output": "Apple, Round fruit"
+  }
+]

@@ -84,8 +84,9 @@ function changedVariables(base: RawResultsFile, cand: RawResultsFile): string[] 
   const rows: string[] = [];
   const fields = ["model", "temperature", "prompt", "dataset", "options"] as const;
   for (const f of fields) {
-    const b = JSON.stringify(base.config[f]);
-    const a = JSON.stringify(cand.config[f]);
+    // 없는 항목(예: 이전 버전 config에 없는 options)은 null로 본다.
+    const b = JSON.stringify(base.config[f] ?? null);
+    const a = JSON.stringify(cand.config[f] ?? null);
     if (b !== a) rows.push(`| ${f} | ${cell(b)} | ${cell(a)} |`);
   }
   if (base.system_prompt !== cand.system_prompt) {
