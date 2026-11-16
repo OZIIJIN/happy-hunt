@@ -83,7 +83,7 @@ export interface SubjectPlan {
  * 출력 구조 (v0.7.0-s9).
  *   single: 모든 카테고리가 icon_subject_base 한 문장을 만든다 (s2~s8, 기본값).
  *   split:  카테고리별로 받는 필드를 나누고, 최종 icon_subject는 코드가 조립한다.
- *     - FOOD / OBJECT / NATURE → name_en + visual_structure → "<name_en>, <visual_structure>"
+ *     - FOOD / OBJECT / NATURE(기본, splitCategories로 변경) → name_en + visual_structure → "<name_en>, <visual_structure>"
  *       (원래 아이템 정체성을 지켜야 하는 카테고리. s6~s7에서 형태를 붙이다 이름을 버려서
  *        — Kimchi Stew → Pot with bubbling stew — 정체성은 코드가 name_en으로 보장한다)
  *     - ACTIVITY / PLACE → representative_motif 그대로 (대표 사물로 치환하는 것이 목적)
@@ -91,7 +91,8 @@ export interface SubjectPlan {
  */
 export type OutputStructure = "single" | "split";
 
-const IDENTITY_CATEGORIES = new Set(["FOOD", "OBJECT", "NATURE"]);
+// split에서 name_en + visual_structure로 나누는 카테고리의 기본값 (s9). PlanOptions.splitCategories로 바꾼다 (s10: FOOD / OBJECT).
+export const DEFAULT_SPLIT_CATEGORIES = ["FOOD", "OBJECT", "NATURE"];
 const MOTIF_CATEGORIES = new Set(["ACTIVITY", "PLACE"]);
 
 export const SYSTEM_PROMPT = `
@@ -164,8 +165,8 @@ const MOTIF_SCHEMA = {
   required: ["name_en", "representative_motif"],
 };
 
-function schemaFor(category: string, structure: OutputStructure) {
-  if (structure === "split" && IDENTITY_CATEGORIES.has(category)) return IDENTITY_SCHEMA;
+function schemaFor(category: string, structure: OutputStructure, splitCategories: string[]) {
+  if (structure === "split" && splitCategories.includes(category)) return IDENTITY_SCHEMA;
   if (structure === "split" && MOTIF_CATEGORIES.has(category)) return MOTIF_SCHEMA;
   return TEMPLATE_SCHEMA;
 }
@@ -182,6 +183,8 @@ export interface PlanOptions {
   systemPrompt?: string;
   /** 기본 single */
   outputStructure?: OutputStructure;
+  /** split에서 name_en + visual_structure로 나눌 카테고리. 기본 DEFAULT_SPLIT_CATEGORIES */
+  splitCategories?: string[];
 }
 
 async function callOllama(
@@ -234,8 +237,13 @@ const clean = (s: string) => s.trim().replace(/\s+/g, " ");
 
 // Stage 3(코드 조립) 자리. 아직 {color}는 넣지 않는다 (Stage 2 색 판단 전).
 // 필요한 필드가 없으면 null.
-function buildTemplate(plan: SubjectPlan, category: string, structure: OutputStructure): string | null {
-  if (structure === "split" && IDENTITY_CATEGORIES.has(category)) {
+function buildTemplate(
+  plan: SubjectPlan,
+  category: string,
+  structure: OutputStructure,
+  splitCategories: string[],
+): string | null {
+  if (structure === "split" && splitCategories.includes(category)) {
     if (typeof plan.name_en !== "string" || typeof plan.visual_structure !== "string") return null;
     // name_en 끝의 구두점은 지운다 (예: 팥빙수 "Red Bean Ice,")
     const name = clean(plan.name_en).replace(/[,.;:]+$/, "");
@@ -271,8 +279,9 @@ export async function planSubject(
   const userContent = `Korean item name: ${item.name}\nCategory: ${item.category}`;
   const start = Date.now();
   const structure = opts.outputStructure ?? "single";
+  const splitCategories = opts.splitCategories ?? DEFAULT_SPLIT_CATEGORIES;
   const systemPrompt = resolvePrompt(opts.systemPrompt ?? SYSTEM_PROMPT, item.category);
-  const res = await callOllama(userContent, systemPrompt, opts, schemaFor(item.category, structure));
+  const res = await callOllama(userContent, systemPrompt, opts, schemaFor(item.category, structure, splitCategories));
 
   const record: TemplateRecord = {
     name: item.name,
@@ -295,7 +304,7 @@ export async function planSubject(
     return record;
   }
 
-  record.icon_subject_template = buildTemplate(record.plan, item.category, structure);
+  record.icon_subject_template = buildTemplate(record.plan, item.category, structure, splitCategories);
   if (record.icon_subject_template === null) {
     record.error = "필수 필드 없음";
     return record;

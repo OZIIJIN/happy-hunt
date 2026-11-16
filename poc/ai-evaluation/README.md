@@ -155,6 +155,8 @@ poc/ai-evaluation/
   - `output_structure: "split"`(s9~): FOOD / OBJECT / NATURE는 `name_en` + `visual_structure`를 받아 코드가
     `"<name_en>, <visual_structure>"`로 조립 (visual_structure가 비면 name_en만), ACTIVITY / PLACE는 `representative_motif`,
     ANIMAL은 `icon_subject_base` 그대로. 조립은 `generate-templates.ts`의 `buildTemplate`, raw 결과에 원래 필드도 남는다.
+  - split으로 나누는 카테고리는 `options.split_categories`로 정한다 (없으면 FOOD / OBJECT / NATURE — s9). 실험 조건을 코드가
+    아니라 config에 두어야 각 버전을 다시 돌려도 같은 실험이 되고, report "바뀐 변수"에 남는다.
   - 출력 형식은 코드가 category로 고른 JSON 스키마(Ollama `format`)로 강제한다. 프롬프트의 출력 필드 설명도 그 카테고리
     것만 보여준다 — 프롬프트 파일에 `{{RETURN}}` 자리를 두고 파일 아래쪽 `===== RETURN: FOOD OBJECT NATURE =====` 블록 중
     해당 카테고리 것을 끼운다 (`resolvePrompt`). 실제로 보낸 프롬프트는 raw 결과의 `system_prompt_used`에 남는다.
