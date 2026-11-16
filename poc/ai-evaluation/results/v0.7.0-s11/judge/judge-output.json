@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "id": "icon-001",
+      "identity_match": { "reason": "The phrase directly names strawberry cake and preserves its defining topping.", "score": 3 },
+      "drawable_shape": { "reason": "The layers and strawberry slices provide a clear cake form to draw.", "score": 3 },
+      "representative_motif": { "reason": "A layered cake with strawberries immediately represents strawberry cake.", "score": 3 },
+      "compact_motif": { "reason": "The cake layers and strawberry slices belong to one simple food motif.", "score": 3 }
+    },
+    {
+      "id": "icon-005",
+      "identity_match": { "reason": "A swimming pool directly evokes swimming as its characteristic facility.", "score": 3 },
+      "drawable_shape": { "reason": "The word pool suggests a drawable basin but leaves its outline and distinguishing features unspecified.", "score": 2 },
+      "representative_motif": { "reason": "A pool evokes swimming, although swimming equipment would make a more immediate small pictogram.", "score": 2 },
+      "compact_motif": { "reason": "A pool can be reduced to one simple basin without surrounding scenery.", "score": 3 }
+    },
+    {
+      "id": "icon-006",
+      "identity_match": { "reason": "The phrase explicitly identifies kimchi stew rather than only describing a generic pot.", "score": 3 },
+      "drawable_shape": { "reason": "The pot and bubbling contents establish a concrete serving form for the stew.", "score": 3 },
+      "representative_motif": { "reason": "A pot of stew evokes the dish, but visible kimchi would distinguish it more directly from other stews.", "score": 2 },
+      "compact_motif": { "reason": "The pot and its bubbling contents form one contained food motif.", "score": 3 }
+    },
+    {
+      "id": "icon-007",
+      "identity_match": { "reason": "The phrase explicitly preserves chocolate ice cream as the subject.", "score": 3 },
+      "drawable_shape": { "reason": "A scoop sitting in a cone supplies a clear and recognizable ice cream structure.", "score": 3 },
+      "representative_motif": { "reason": "A cone with a chocolate ice cream scoop directly represents the item.", "score": 3 },
+      "compact_motif": { "reason": "The cone and scoop constitute one simple food motif.", "score": 3 }
+    },
+    {
+      "id": "icon-008",
+      "identity_match": { "reason": "Red beans over ice in a bowl preserve the main concept of patbingsu.", "score": 3 },
+      "drawable_shape": { "reason": "The bowl provides a serving form, but the phrase leaves the ice texture ambiguous between cubes and shaved ice.", "score": 2 },
+      "representative_motif": { "reason": "The red beans and ice suggest patbingsu, although a shaved ice mound would represent it more immediately.", "score": 2 },
+      "compact_motif": { "reason": "The bowl and its contents form one contained dessert motif.", "score": 3 }
+    },
+    {
+      "id": "icon-009",
+      "identity_match": { "reason": "The phrase directly names cream pasta and retains its sauce.", "score": 3 },
+      "drawable_shape": { "reason": "The pasta swirl and sauce drip provide a concrete noodle arrangement and sauce placement.", "score": 3 },
+      "representative_motif": { "reason": "A pasta swirl with cream sauce directly represents cream pasta.", "score": 3 },
+      "compact_motif": { "reason": "The sauce is part of one compact pasta motif.", "score": 3 }
+    },
+    {
+      "id": "icon-011",
+      "identity_match": { "reason": "The phrase explicitly names a bouquet and keeps flowers as the subject.", "score": 3 },
+      "drawable_shape": { "reason": "The hand and flowers are concrete, but their arrangement as a gathered bouquet is left partly unspecified.", "score": 2 },
+      "representative_motif": { "reason": "Flowers held in a hand suggest a bouquet, although a tied bunch would identify it more directly.", "score": 2 },
+      "compact_motif": { "reason": "The hand is an additional element attached to the flower motif.", "score": 2 }
+    },
+    {
+      "id": "icon-012",
+      "identity_match": { "reason": "The crescent moon arc introduces a different lunar phase instead of clearly preserving a full moon.", "score": 1 },
+      "drawable_shape": { "reason": "The circle and arc are drawable, but their spatial relationship is ambiguous.", "score": 2 },
+      "representative_motif": { "reason": "The crescent feature makes the motif a weak representation of a full moon.", "score": 1 },
+      "compact_motif": { "reason": "The circle and internal arc can form one simple lunar symbol.", "score": 3 }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": { "reason": "A tiny shoot with two leaves directly preserves the meaning of a sprout.", "score": 3 },
+      "drawable_shape": { "reason": "The shoot and two leaves define a clear canonical sprout shape.", "score": 3 },
+      "representative_motif": { "reason": "A two-leaf shoot immediately represents a sprout.", "score": 3 },
+      "compact_motif": { "reason": "The stem and leaves form one simple plant motif.", "score": 3 }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": { "reason": "A frozen shard is related to ice but does not preserve the defining hanging formation of an icicle.", "score": 1 },
+      "drawable_shape": { "reason": "A geometric shard is drawable, but its outline and taper are left to guess.", "score": 2 },
+      "representative_motif": { "reason": "A generic frozen shard needs explanation to be recognized specifically as an icicle.", "score": 1 },
+      "compact_motif": { "reason": "The shard is one simple object.", "score": 3 }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": { "reason": "An arched band of color preserves the core visual concept of a rainbow.", "score": 3 },
+      "drawable_shape": { "reason": "The arched band gives the phenomenon a clear spatial form.", "score": 3 },
+      "representative_motif": { "reason": "A colored arch directly evokes a rainbow.", "score": 3 },
+      "compact_motif": { "reason": "The arch is one simple natural symbol without scenery.", "score": 3 }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": { "reason": "A falling star streak directly preserves the concept of a shooting star.", "score": 3 },
+      "drawable_shape": { "reason": "The star and its streak establish the characteristic visible trail of the phenomenon.", "score": 3 },
+      "representative_motif": { "reason": "A star streak immediately evokes a shooting star.", "score": 3 },
+      "compact_motif": { "reason": "The star and its attached trail constitute one simple natural symbol.", "score": 3 }
+    },
+    {
+      "id": "icon-022",
+      "identity_match": { "reason": "A rain cloud depicts rain generally, which is a close broader concept than a sudden shower.", "score": 2 },
+      "drawable_shape": { "reason": "The cloud with raindrops supplies a clear shape and spatial relationship.", "score": 3 },
+      "representative_motif": { "reason": "A cloud releasing raindrops directly evokes a rain shower.", "score": 3 },
+      "compact_motif": { "reason": "The cloud has a few small raindrop elements beneath it.", "score": 2 }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": { "reason": "A spiral galaxy is a close broader astronomical concept but loses the Milky Way's distinctive appearance as a band across the sky.", "score": 2 },
+      "drawable_shape": { "reason": "A spiral galaxy silhouette specifies a clear canonical spiral form.", "score": 3 },
+      "representative_motif": { "reason": "A generic spiral galaxy needs explanation to connect specifically to the visible Milky Way.", "score": 1 },
+      "compact_motif": { "reason": "The galaxy silhouette can be rendered as one simple spiral symbol.", "score": 3 }
+    },
+    {
+      "id": "icon-033",
+      "identity_match": { "reason": "An open book is a representative object directly associated with a library.", "score": 3 },
+      "drawable_shape": { "reason": "An open book has a clear canonical shape with two facing pages.", "score": 3 },
+      "representative_motif": { "reason": "An open book suggests a library, although a bookshelf would distinguish the place more directly from reading generally.", "score": 2 },
+      "compact_motif": { "reason": "The open book is one simple object.", "score": 3 }
+    }
+  ]
+}

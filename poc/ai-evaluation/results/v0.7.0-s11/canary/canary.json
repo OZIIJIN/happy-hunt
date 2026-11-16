@@ -1,0 +1,74 @@
+[
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book, open book",
+    "image": "canary/icon-002.png",
+    "cached": true
+  },
+  {
+    "id": "icon-003",
+    "input": {
+      "id": "icon-003",
+      "name": "강아지",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Dog head",
+    "image": "canary/icon-003.png",
+    "cached": true
+  },
+  {
+    "id": "icon-001",
+    "input": {
+      "id": "icon-001",
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Strawberry Cake, Layered cake with strawberry slices",
+    "image": "canary/icon-001.png",
+    "cached": false
+  },
+  {
+    "id": "icon-004",
+    "input": {
+      "id": "icon-004",
+      "name": "노을",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Setting sun silhouette",
+    "image": "canary/icon-004.png",
+    "cached": true
+  },
+  {
+    "id": "icon-005",
+    "input": {
+      "id": "icon-005",
+      "name": "수영",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Pool",
+    "image": "canary/icon-005.png",
+    "cached": false
+  },
+  {
+    "id": "icon-030",
+    "input": {
+      "id": "icon-030",
+      "name": "카페",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Coffee cup",
+    "image": "canary/icon-030.png",
+    "cached": true
+  }
+]

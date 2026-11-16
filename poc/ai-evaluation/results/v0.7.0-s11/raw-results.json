@@ -1,0 +1,1007 @@
+{
+  "config": {
+    "experiment": "icon-subject",
+    "version": "v0.7.0-s11",
+    "baseline": "v0.7.0-s10",
+    "model": "gemma3:4b-it-q8_0",
+    "temperature": 0,
+    "prompt": "prompts/icon-subject/v0.7.0-s11.txt",
+    "dataset": "datasets/icon-subject-40.json",
+    "options": {
+      "output_structure": "split",
+      "split_categories": [
+        "FOOD",
+        "OBJECT"
+      ]
+    }
+  },
+  "system_prompt": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n{{RETURN}}\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. {{RULE}}\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n\n===== RETURN: FOOD OBJECT =====\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n===== RETURN: NATURE =====\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n===== RETURN: ACTIVITY PLACE =====\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n===== RETURN: ANIMAL =====\n- icon_subject_base:\n  a concise phrase for the animal motif (rule 6).\n===== RULE: FOOD =====\nFOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n===== RULE: OBJECT =====\nOBJECT:\n   The motif must still represent the original item itself.\n   Do not replace it with a component, broader category, or related object.\n   Add a form detail only when the name alone does not define a clear shape.\n===== RULE: ANIMAL =====\nANIMAL:\n   The animal itself must remain identifiable.\n   A face/head representation is allowed.\n===== RULE: NATURE =====\nNATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n===== RULE: ACTIVITY =====\nACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n===== RULE: PLACE =====\nPLACE:\n   Choose one compact landmark or object that directly represents the place.\n   Do not use the place name itself as the motif.\n",
+  "started_at": "2026-11-16T05:18:45.031Z",
+  "results": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Strawberry Cake",
+        "visual_structure": "Layered cake with strawberry slices",
+        "icon_subject_base": "Strawberry Cake, Layered cake with strawberry slices",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Strawberry Cake\",\n  \"visual_structure\": \"Layered cake with strawberry slices\"\n}",
+      "latency_ms": 7924,
+      "prompt_tokens": 558,
+      "output_tokens": 30,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Book",
+        "visual_structure": "open book",
+        "icon_subject_base": "Book, open book",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Book\",\n  \"visual_structure\": \"open book\"\n}",
+      "latency_ms": 2118,
+      "prompt_tokens": 531,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. OBJECT:\n   The motif must still represent the original item itself.\n   Do not replace it with a component, broader category, or related object.\n   Add a form detail only when the name alone does not define a clear shape.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Dog\",\n  \"icon_subject_base\": \"Dog head\"\n}",
+      "latency_ms": 2088,
+      "prompt_tokens": 473,
+      "output_tokens": 27,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise phrase for the animal motif (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ANIMAL:\n   The animal itself must remain identifiable.\n   A face/head representation is allowed.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunset",
+        "icon_subject_base": "Setting sun silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sunset\",\n  \"icon_subject_base\": \"Setting sun silhouette\"\n}",
+      "latency_ms": 2195,
+      "prompt_tokens": 516,
+      "output_tokens": 28,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "representative_motif": "Pool",
+        "icon_subject_base": "Pool",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Swimming\",\n  \"representative_motif\": \"Pool\"\n}",
+      "latency_ms": 2249,
+      "prompt_tokens": 592,
+      "output_tokens": 24,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-006",
+      "input": {
+        "id": "icon-006",
+        "name": "김치찌개",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Kimchi Stew",
+        "visual_structure": "Pot with bubbling stew",
+        "icon_subject_base": "Kimchi Stew, Pot with bubbling stew",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Kimchi Stew\",\n  \"visual_structure\": \"Pot with bubbling stew\"\n}",
+      "latency_ms": 2358,
+      "prompt_tokens": 558,
+      "output_tokens": 29,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-007",
+      "input": {
+        "id": "icon-007",
+        "name": "초코 아이스크림",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Chocolate Ice Cream",
+        "visual_structure": "Cone with scoop",
+        "icon_subject_base": "Chocolate Ice Cream, Cone with scoop",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Chocolate Ice Cream\",\n  \"visual_structure\": \"Cone with scoop\"\n}",
+      "latency_ms": 2286,
+      "prompt_tokens": 559,
+      "output_tokens": 28,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-008",
+      "input": {
+        "id": "icon-008",
+        "name": "팥빙수",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Red Bean Ice",
+        "visual_structure": "Bowl with ice and red beans",
+        "icon_subject_base": "Red Bean Ice, Bowl with ice and red beans",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Red Bean Ice\",\n  \"visual_structure\": \"Bowl with ice and red beans\"\n}",
+      "latency_ms": 2371,
+      "prompt_tokens": 558,
+      "output_tokens": 31,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-009",
+      "input": {
+        "id": "icon-009",
+        "name": "크림 파스타",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Cream Pasta",
+        "visual_structure": "Pasta swirl with a cream sauce drip",
+        "icon_subject_base": "Cream Pasta, Pasta swirl with a cream sauce drip",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cream Pasta\",\n  \"visual_structure\": \"Pasta swirl with a cream sauce drip\"\n}",
+      "latency_ms": 2407,
+      "prompt_tokens": 558,
+      "output_tokens": 31,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-010",
+      "input": {
+        "id": "icon-010",
+        "name": "생일 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Birthday Cake",
+        "visual_structure": "Layered cake with candles",
+        "icon_subject_base": "Birthday Cake, Layered cake with candles",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Birthday Cake\",\n  \"visual_structure\": \"Layered cake with candles\"\n}",
+      "latency_ms": 2331,
+      "prompt_tokens": 558,
+      "output_tokens": 29,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-011",
+      "input": {
+        "id": "icon-011",
+        "name": "꽃다발",
+        "category": "OBJECT",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Bouquet",
+        "visual_structure": "Hand with flowers",
+        "icon_subject_base": "Bouquet, Hand with flowers",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Bouquet\",\n  \"visual_structure\": \"Hand with flowers\"\n}",
+      "latency_ms": 2213,
+      "prompt_tokens": 533,
+      "output_tokens": 27,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. OBJECT:\n   The motif must still represent the original item itself.\n   Do not replace it with a component, broader category, or related object.\n   Add a form detail only when the name alone does not define a clear shape.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-012",
+      "input": {
+        "id": "icon-012",
+        "name": "보름달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Full Moon",
+        "icon_subject_base": "Circle with crescent moon arc",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Full Moon\",\n  \"icon_subject_base\": \"Circle with crescent moon arc\"\n}",
+      "latency_ms": 2331,
+      "prompt_tokens": 517,
+      "output_tokens": 31,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-013",
+      "input": {
+        "id": "icon-013",
+        "name": "초승달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Half Moon",
+        "icon_subject_base": "Crescent Moon",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Half Moon\",\n  \"icon_subject_base\": \"Crescent Moon\"\n}",
+      "latency_ms": 2217,
+      "prompt_tokens": 517,
+      "output_tokens": 29,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-014",
+      "input": {
+        "id": "icon-014",
+        "name": "단풍",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Autumn Maple",
+        "icon_subject_base": "Maple leaf silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Autumn Maple\",\n  \"icon_subject_base\": \"Maple leaf silhouette\"\n}",
+      "latency_ms": 2216,
+      "prompt_tokens": 516,
+      "output_tokens": 29,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-015",
+      "input": {
+        "id": "icon-015",
+        "name": "새싹",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sprout",
+        "icon_subject_base": "Tiny green shoot with two leaves",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sprout\",\n  \"icon_subject_base\": \"Tiny green shoot with two leaves\"\n}",
+      "latency_ms": 2339,
+      "prompt_tokens": 516,
+      "output_tokens": 32,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Ice Crystal",
+        "icon_subject_base": "Frozen geometric shard",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Ice Crystal\",\n  \"icon_subject_base\": \"Frozen geometric shard\"\n}",
+      "latency_ms": 2220,
+      "prompt_tokens": 517,
+      "output_tokens": 29,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-017",
+      "input": {
+        "id": "icon-017",
+        "name": "군고구마",
+        "category": "FOOD",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sweet Potato",
+        "visual_structure": "Round, halved",
+        "icon_subject_base": "Sweet Potato, Round, halved",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sweet Potato\",\n  \"visual_structure\": \"Round, halved\"\n}",
+      "latency_ms": 2250,
+      "prompt_tokens": 558,
+      "output_tokens": 27,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-018",
+      "input": {
+        "id": "icon-018",
+        "name": "일출",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunrise",
+        "icon_subject_base": "Rising sun silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sunrise\",\n  \"icon_subject_base\": \"Rising sun silhouette\"\n}",
+      "latency_ms": 2181,
+      "prompt_tokens": 516,
+      "output_tokens": 28,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-019",
+      "input": {
+        "id": "icon-019",
+        "name": "무지개",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Rainbow",
+        "icon_subject_base": "Arched band of color",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Rainbow\",\n  \"icon_subject_base\": \"Arched band of color\"\n}",
+      "latency_ms": 2265,
+      "prompt_tokens": 517,
+      "output_tokens": 30,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-020",
+      "input": {
+        "id": "icon-020",
+        "name": "첫눈",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "First Snow",
+        "icon_subject_base": "Falling Snowflake",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"First Snow\",\n  \"icon_subject_base\": \"Falling Snowflake\"\n}",
+      "latency_ms": 2192,
+      "prompt_tokens": 516,
+      "output_tokens": 28,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-021",
+      "input": {
+        "id": "icon-021",
+        "name": "별똥별",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shooting Star",
+        "icon_subject_base": "Falling star streak",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Shooting Star\",\n  \"icon_subject_base\": \"Falling star streak\"\n}",
+      "latency_ms": 2260,
+      "prompt_tokens": 517,
+      "output_tokens": 30,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-022",
+      "input": {
+        "id": "icon-022",
+        "name": "소나기",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shower Cloud",
+        "icon_subject_base": "Cumulus cloud with raindrops",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Shower Cloud\",\n  \"icon_subject_base\": \"Cumulus cloud with raindrops\"\n}",
+      "latency_ms": 2299,
+      "prompt_tokens": 517,
+      "output_tokens": 31,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-023",
+      "input": {
+        "id": "icon-023",
+        "name": "은하수",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Milky Way",
+        "icon_subject_base": "Spiral galaxy silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Milky Way\",\n  \"icon_subject_base\": \"Spiral galaxy silhouette\"\n}",
+      "latency_ms": 2324,
+      "prompt_tokens": 517,
+      "output_tokens": 30,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise English phrase describing the representative motif\n  with the minimum visual structure needed to draw it recognizably.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. NATURE:\n   Preserve the defining phenomenon, state, or form itself.\n   Do not reduce it to a generic object that appears in the phenomenon.\n   When the phenomenon is defined by a position or movement,\n   include the minimum spatial relationship that shows it.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-024",
+      "input": {
+        "id": "icon-024",
+        "name": "요가",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Yoga",
+        "representative_motif": "yoga mat",
+        "icon_subject_base": "yoga mat",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Yoga\",\n  \"representative_motif\": \"yoga mat\"\n}",
+      "latency_ms": 2190,
+      "prompt_tokens": 592,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-025",
+      "input": {
+        "id": "icon-025",
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Cycling",
+        "representative_motif": "bicycle wheel",
+        "icon_subject_base": "bicycle wheel",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cycling\",\n  \"representative_motif\": \"bicycle wheel\"\n}",
+      "latency_ms": 2201,
+      "prompt_tokens": 594,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-026",
+      "input": {
+        "id": "icon-026",
+        "name": "낚시",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Fishing",
+        "representative_motif": "Fishing rod",
+        "icon_subject_base": "Fishing rod",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Fishing\",\n  \"representative_motif\": \"Fishing rod\"\n}",
+      "latency_ms": 2126,
+      "prompt_tokens": 593,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-027",
+      "input": {
+        "id": "icon-027",
+        "name": "볼링",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Bowling",
+        "representative_motif": "Bowling ball",
+        "icon_subject_base": "Bowling ball",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Bowling\",\n  \"representative_motif\": \"Bowling ball\"\n}",
+      "latency_ms": 2138,
+      "prompt_tokens": 592,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "representative_motif": "Pencil",
+        "icon_subject_base": "Pencil",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Drawing\",\n  \"representative_motif\": \"Pencil\"\n}",
+      "latency_ms": 2161,
+      "prompt_tokens": 593,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "representative_motif": "Ski boot",
+        "icon_subject_base": "Ski boot",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Ski\",\n  \"representative_motif\": \"Ski boot\"\n}",
+      "latency_ms": 2125,
+      "prompt_tokens": 592,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ACTIVITY:\n   Choose exactly ONE tangible object or piece of equipment\n   that is directly and strongly associated with the activity.\n\n   The motif MUST be a physical object that can exist by itself\n   without showing a person performing the activity.\n\n   Do NOT use:\n   - a person or human figure\n   - a body or body part\n   - a pose or gesture\n   - a movement or action\n   - an abstract technique\n   - the activity name itself when it describes an action rather than an object\n\n   If several objects are possible, choose the simplest and most recognizable one\n   that is directly associated with the activity and is not primarily associated\n   with another activity.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-030",
+      "input": {
+        "id": "icon-030",
+        "name": "카페",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cafe",
+        "representative_motif": "Coffee cup",
+        "icon_subject_base": "Coffee cup",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cafe\",\n  \"representative_motif\": \"Coffee cup\"\n}",
+      "latency_ms": 1916,
+      "prompt_tokens": 478,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. PLACE:\n   Choose one compact landmark or object that directly represents the place.\n   Do not use the place name itself as the motif.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-031",
+      "input": {
+        "id": "icon-031",
+        "name": "바다",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Sea",
+        "representative_motif": "Wave",
+        "icon_subject_base": "Wave",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sea\",\n  \"representative_motif\": \"Wave\"\n}",
+      "latency_ms": 1875,
+      "prompt_tokens": 479,
+      "output_tokens": 24,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. PLACE:\n   Choose one compact landmark or object that directly represents the place.\n   Do not use the place name itself as the motif.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-032",
+      "input": {
+        "id": "icon-032",
+        "name": "놀이공원",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Amusement Park",
+        "representative_motif": "Ferris wheel",
+        "icon_subject_base": "Ferris wheel",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Amusement Park\",\n  \"representative_motif\": \"Ferris wheel\"\n}",
+      "latency_ms": 2042,
+      "prompt_tokens": 481,
+      "output_tokens": 28,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. PLACE:\n   Choose one compact landmark or object that directly represents the place.\n   Do not use the place name itself as the motif.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-033",
+      "input": {
+        "id": "icon-033",
+        "name": "도서관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Library",
+        "representative_motif": "Open Book",
+        "icon_subject_base": "Open Book",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Library\",\n  \"representative_motif\": \"Open Book\"\n}",
+      "latency_ms": 1918,
+      "prompt_tokens": 480,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. PLACE:\n   Choose one compact landmark or object that directly represents the place.\n   Do not use the place name itself as the motif.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-034",
+      "input": {
+        "id": "icon-034",
+        "name": "영화관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cinema",
+        "representative_motif": "Cinema screen",
+        "icon_subject_base": "Cinema screen",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cinema\",\n  \"representative_motif\": \"Cinema screen\"\n}",
+      "latency_ms": 1918,
+      "prompt_tokens": 479,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- representative_motif:\n  the one physical object or landmark that represents the item (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. PLACE:\n   Choose one compact landmark or object that directly represents the place.\n   Do not use the place name itself as the motif.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-035",
+      "input": {
+        "id": "icon-035",
+        "name": "고양이",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Cat",
+        "icon_subject_base": "Cat head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Cat\",\n  \"icon_subject_base\": \"Cat head\"\n}",
+      "latency_ms": 2069,
+      "prompt_tokens": 472,
+      "output_tokens": 27,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise phrase for the animal motif (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ANIMAL:\n   The animal itself must remain identifiable.\n   A face/head representation is allowed.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-036",
+      "input": {
+        "id": "icon-036",
+        "name": "햄스터",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Hamster",
+        "icon_subject_base": "Hamster head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Hamster\",\n  \"icon_subject_base\": \"Hamster head\"\n}",
+      "latency_ms": 2145,
+      "prompt_tokens": 473,
+      "output_tokens": 29,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- icon_subject_base:\n  a concise phrase for the animal motif (rule 6).\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. ANIMAL:\n   The animal itself must remain identifiable.\n   A face/head representation is allowed.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-037",
+      "input": {
+        "id": "icon-037",
+        "name": "우산",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Umbrella",
+        "visual_structure": "Closed umbrella shape",
+        "icon_subject_base": "Umbrella, Closed umbrella shape",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Umbrella\",\n  \"visual_structure\": \"Closed umbrella shape\"\n}",
+      "latency_ms": 2202,
+      "prompt_tokens": 532,
+      "output_tokens": 27,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. OBJECT:\n   The motif must still represent the original item itself.\n   Do not replace it with a component, broader category, or related object.\n   Add a form detail only when the name alone does not define a clear shape.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-038",
+      "input": {
+        "id": "icon-038",
+        "name": "운동화",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Sneakers",
+        "visual_structure": "Shoe outline",
+        "icon_subject_base": "Sneakers, Shoe outline",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Sneakers\",\n  \"visual_structure\": \"Shoe outline\"\n}",
+      "latency_ms": 2200,
+      "prompt_tokens": 532,
+      "output_tokens": 27,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. OBJECT:\n   The motif must still represent the original item itself.\n   Do not replace it with a component, broader category, or related object.\n   Add a form detail only when the name alone does not define a clear shape.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-039",
+      "input": {
+        "id": "icon-039",
+        "name": "커피",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Coffee",
+        "visual_structure": "cup",
+        "icon_subject_base": "Coffee, cup",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Coffee\",\n  \"visual_structure\": \"cup\"\n}",
+      "latency_ms": 2082,
+      "prompt_tokens": 555,
+      "output_tokens": 24,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    },
+    {
+      "id": "icon-040",
+      "input": {
+        "id": "icon-040",
+        "name": "사과",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Apple",
+        "visual_structure": "Round fruit",
+        "icon_subject_base": "Apple, Round fruit",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"name_en\": \"Apple\",\n  \"visual_structure\": \"Round fruit\"\n}",
+      "latency_ms": 2162,
+      "prompt_tokens": 556,
+      "output_tokens": 25,
+      "system_prompt_used": "\nYou choose the visual motif for a small collectible pictogram icon.\n\nThe final icon will be rendered later by a small image generation model\nusing a fixed reference-image style.\n\nYour job is NOT to describe the final image or its style.\nYour job is to decide WHAT single motif should represent the item,\nand to include the minimum visual structure the image model needs\nto draw that motif recognizably.\n\nInput:\n- Korean item name\n- category\n\nReturn:\n- name_en: a short English name for the original item.\n- visual_structure:\n  the minimum shape, form, serving, or spatial relationship\n  needed to draw the original item recognizably.\n  The original item is name_en.\n  visual_structure must not redefine the item as a different object.\n\nRules:\n\n1. Choose ONE motif that can represent the input\n   inside a single small pictogram icon.\n\n2. Identity preservation has the highest priority.\n   Do not simplify the item into:\n   - one ingredient of a compound item\n   - one part of the item\n   - a broader generic concept\n   - a related but different concept\n   Keep any word or state that is necessary to distinguish\n   the item from another possible collection item.\n\n3. Add the minimum shape when the label does not define a clear visual shape.\n   Include the minimum shape, form, or spatial relationship needed\n   for an image model to draw the intended icon recognizably.\n   If the name alone already defines one clear shape, a short phrase is enough.\n\n4. Do not add decorative details.\n   Do not describe a full scene.\n\n5. Do not include:\n   - color\n   - mood or emotion\n   - lighting\n   - texture\n   - background\n   - art style\n\n6. FOOD:\n   The motif must still represent the original item itself.\n   Do not replace it with an ingredient, container, component,\n   broader category, or related object.\n   Add one serving or form detail when the dish has no clear shape by name alone.\n   A container may be included only if the item name itself is kept.\n\nPriority: identity > drawable shape information > representative motif > compactness.\n\nBefore answering, use this question as the decision criterion:\n\n\"If this concept occupied one cell in a simple pictogram icon set,\nwhat single motif should be drawn, and what minimum structure\nmakes it recognizable?\"\n\nKeep every field concise: only the motif and its minimum structure.\n"
+    }
+  ]
+}

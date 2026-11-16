@@ -1,0 +1,92 @@
+[
+  {
+    "id": "icon-001",
+    "name": "딸기 케이크",
+    "category": "FOOD",
+    "output": "Strawberry Cake, Layered cake with strawberry slices"
+  },
+  {
+    "id": "icon-005",
+    "name": "수영",
+    "category": "ACTIVITY",
+    "output": "Pool"
+  },
+  {
+    "id": "icon-006",
+    "name": "김치찌개",
+    "category": "FOOD",
+    "output": "Kimchi Stew, Pot with bubbling stew"
+  },
+  {
+    "id": "icon-007",
+    "name": "초코 아이스크림",
+    "category": "FOOD",
+    "output": "Chocolate Ice Cream, Cone with scoop"
+  },
+  {
+    "id": "icon-008",
+    "name": "팥빙수",
+    "category": "FOOD",
+    "output": "Red Bean Ice, Bowl with ice and red beans"
+  },
+  {
+    "id": "icon-009",
+    "name": "크림 파스타",
+    "category": "FOOD",
+    "output": "Cream Pasta, Pasta swirl with a cream sauce drip"
+  },
+  {
+    "id": "icon-011",
+    "name": "꽃다발",
+    "category": "OBJECT",
+    "output": "Bouquet, Hand with flowers"
+  },
+  {
+    "id": "icon-012",
+    "name": "보름달",
+    "category": "NATURE",
+    "output": "Circle with crescent moon arc"
+  },
+  {
+    "id": "icon-015",
+    "name": "새싹",
+    "category": "NATURE",
+    "output": "Tiny green shoot with two leaves"
+  },
+  {
+    "id": "icon-016",
+    "name": "고드름",
+    "category": "NATURE",
+    "output": "Frozen geometric shard"
+  },
+  {
+    "id": "icon-019",
+    "name": "무지개",
+    "category": "NATURE",
+    "output": "Arched band of color"
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Falling star streak"
+  },
+  {
+    "id": "icon-022",
+    "name": "소나기",
+    "category": "NATURE",
+    "output": "Cumulus cloud with raindrops"
+  },
+  {
+    "id": "icon-023",
+    "name": "은하수",
+    "category": "NATURE",
+    "output": "Spiral galaxy silhouette"
+  },
+  {
+    "id": "icon-033",
+    "name": "도서관",
+    "category": "PLACE",
+    "output": "Open Book"
+  }
+]
