@@ -1,0 +1,81 @@
+/**
+ * icon-style suite — v0.7.1 Style Spec 실험 (poc/icon-generation-pipeline/style-spec-v0.7.1.md).
+ *
+ * 모델(gemma)은 다시 돌리지 않는다. icon_subject는 동결된 버전(options.icon_subject_from, 예: v0.7.0-s11)의
+ * raw-results.json 출력을 그대로 쓰고, config.prompt의 Style Spec 파일(prompts/icon-style/<버전>.txt)로 canary만 그린다.
+ * 변수는 Style Spec 하나다 — 모델 / seed / 생성 조건은 generate-icons.ts CONFIG 그대로.
+ *
+ * judge 없음. 판단은 개발자가 canary / 비교 그리드를 보고 한다.
+ */
+
+import {
+  FIXED_STYLE_SPEC,
+  iconRenderKey,
+  parseStyleSpec,
+  renderIcon,
+} from "../../icon-generation-pipeline/generate-icons.ts";
+import { loadRawResults } from "../core/io.ts";
+import type { RawResult, Suite } from "../core/types.ts";
+import { base, CANARY_IDS, canaryItem, displayInput } from "./icon-subject.ts";
+
+const subjectCache = new Map<string, Map<string, RawResult>>();
+
+function frozenSubjects(version: string): Map<string, RawResult> {
+  let m = subjectCache.get(version);
+  if (!m) {
+    m = new Map(loadRawResults(version).results.map((r) => [r.id, r]));
+    subjectCache.set(version, m);
+  }
+  return m;
+}
+
+function styleOf(output: unknown | null): string {
+  const s = output && typeof output === "object" ? (output as { style_spec?: unknown }).style_spec : undefined;
+  // style_spec이 없는 출력(= icon-subject 결과를 baseline으로 볼 때)은 그때 쓴 FIXED_STYLE_SPEC으로 그린 것이다.
+  return typeof s === "string" ? s : FIXED_STYLE_SPEC;
+}
+
+export const iconStyleSuite: Suite = {
+  name: "icon-style",
+  defaultSystemPrompt: FIXED_STYLE_SPEC,
+
+  async run(input, opts) {
+    const from = opts.options.icon_subject_from;
+    if (typeof from !== "string") throw new Error("config.options.icon_subject_from이 필요하다 (예: \"v0.7.0-s11\")");
+    const src = frozenSubjects(from).get(input.id);
+    const style = parseStyleSpec(opts.systemPrompt ?? FIXED_STYLE_SPEC);
+    return {
+      output: src?.output ? { ...(src.output as object), style_spec: style } : null,
+      error: src ? src.error : `${from}에 ${input.id} 결과가 없음`,
+      raw_output: "",
+      latency_ms: 0,
+      prompt_tokens: 0,
+      output_tokens: 0,
+    };
+  },
+
+  validators: [
+    {
+      name: "has_icon_subject",
+      description: "동결된 icon_subject가 있음 (없으면 그리지 않는다)",
+      check: (o) => base(o) !== "",
+    },
+  ],
+
+  canary: {
+    ids: CANARY_IDS,
+    renderKey: (o, input) => {
+      const item = canaryItem(o, input);
+      return item ? iconRenderKey(item, styleOf(o)) : null;
+    },
+    render: (o, input, outPath) => {
+      const item = canaryItem(o, input)!;
+      renderIcon(item, outPath.replace(/\.png$/, ".raw.png"), outPath, outPath.replace(/\.png$/, ".64.png"), styleOf(o));
+    },
+  },
+
+  // 비교 단위는 icon_subject (모든 후보가 같은 문구) — 차이는 canary 이미지로만 본다.
+  outputKey: (o) => base(o).toLowerCase(),
+  displayOutput: (o) => base(o) || "(빈 출력)",
+  displayInput,
+};

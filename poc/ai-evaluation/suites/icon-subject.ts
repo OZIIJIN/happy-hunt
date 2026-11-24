@@ -32,7 +32,7 @@ function asPlan(output: unknown | null): SubjectPlan | null {
   return output !== null && typeof output === "object" ? (output as SubjectPlan) : null;
 }
 
-function base(output: unknown | null): string {
+export function base(output: unknown | null): string {
   const s = asPlan(output)?.icon_subject_base;
   return typeof s === "string" ? s.trim() : "";
 }
@@ -83,11 +83,11 @@ const validators: Validator[] = [
   },
 ];
 
-const displayInput = (input: DatasetItem) => `${input.name} (${input.category})`;
+export const displayInput = (input: DatasetItem) => `${input.name} (${input.category})`;
 
 // canary: icon_subject_base를 그대로 아이콘 파이프라인(현재 CONFIG / Style Spec)에 넣어 그린다.
 // Stage 2(색 판단)가 아직 없어 색은 넣지 않는다 — 고유색 없는 대상(책 등)은 색이 섞일 수 있다 (v0.6.3-s1).
-function canaryItem(output: unknown | null, input: DatasetItem): FinalItem | null {
+export function canaryItem(output: unknown | null, input: DatasetItem): FinalItem | null {
   const b = base(output);
   if (!b) return null;
   return {
@@ -99,6 +99,14 @@ function canaryItem(output: unknown | null, input: DatasetItem): FinalItem | nul
     icon_subject: b,
   };
 }
+
+// 단순 OBJECT 책 / ANIMAL 강아지 / 복합 FOOD 딸기 케이크 / NATURE 노을 / ACTIVITY 수영 / PLACE 카페
+// + v0.7.0-s12부터: 최근 반복된 문제 중 그림으로 봐야 판단되는 것
+//   꽃다발(구조 Hand) / 우산(접힌 우산) / 김치찌개(split 구조 품질) / 별똥별(star 손실) / 보름달(초승달 섞임) / 고드름(icicle 손실)
+export const CANARY_IDS = [
+  "icon-002", "icon-003", "icon-001", "icon-004", "icon-005", "icon-030",
+  "icon-011", "icon-037", "icon-006", "icon-021", "icon-012", "icon-016",
+];
 
 export const iconSubjectSuite: Suite = {
   name: "icon-subject",
@@ -167,13 +175,7 @@ export const iconSubjectSuite: Suite = {
   },
 
   canary: {
-    // 단순 OBJECT 책 / ANIMAL 강아지 / 복합 FOOD 딸기 케이크 / NATURE 노을 / ACTIVITY 수영 / PLACE 카페
-    // + v0.7.0-s12부터: 최근 반복된 문제 중 그림으로 봐야 판단되는 것
-    //   꽃다발(구조 Hand) / 우산(접힌 우산) / 김치찌개(split 구조 품질) / 별똥별(star 손실) / 보름달(초승달 섞임) / 고드름(icicle 손실)
-    ids: [
-      "icon-002", "icon-003", "icon-001", "icon-004", "icon-005", "icon-030",
-      "icon-011", "icon-037", "icon-006", "icon-021", "icon-012", "icon-016",
-    ],
+    ids: CANARY_IDS,
     renderKey: (o, input) => {
       const item = canaryItem(o, input);
       return item ? iconRenderKey(item) : null;

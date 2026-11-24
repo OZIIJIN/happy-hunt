@@ -4,10 +4,12 @@
  */
 
 import type { Suite } from "../core/types.ts";
+import { iconStyleSuite } from "./icon-style.ts";
 import { iconSubjectSuite } from "./icon-subject.ts";
 
 const SUITES: Record<string, Suite> = {
   [iconSubjectSuite.name]: iconSubjectSuite,
+  [iconStyleSuite.name]: iconStyleSuite,
 };
 
 export function getSuite(name: string): Suite {

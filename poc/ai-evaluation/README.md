@@ -73,6 +73,12 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
 | `--step canary` | 기존 raw로 canary 이미지만 생성 (예: baseline canary 준비) |
 | `--step canary --all` | 고정 canary가 아니라 평가셋 전체를 이미지로 생성 (전체 이미지 평가용, 이미지당 약 1분) |
 
+### icon-style suite (v0.7.1~)
+
+Style Spec 실험용. gemma를 다시 돌리지 않고 `options.icon_subject_from`(예: `v0.7.0-s11`)의 icon_subject를 그대로 쓰고,
+`config.prompt`의 Style Spec 파일(`prompts/icon-style/<버전>.txt`, 한 줄에 구절 하나, `#` 주석)로 canary만 그린다. judge 없음 — 판단은 개발자.
+현재 Style Spec은 `prompts/icon-style/v0.6.3-s1.txt`(= `generate-icons.ts` `FIXED_STYLE_SPEC`). 개요: `poc/icon-generation-pipeline/style-spec-v0.7.1.md`.
+
 ### canary 이미지
 
 텍스트 judge만으로는 "그림이 되는가"를 못 본다 (v0.7.0-s5: judge 3/3/3인 `Strawberry Cake`가 이미지에서 덩어리로

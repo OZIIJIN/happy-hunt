@@ -1,0 +1,15 @@
+# 현재 Style Spec (generate-icons.ts FIXED_STYLE_SPEC, v0.6.3-s1부터 v0.7.0 canary까지 사용). 비교 / diff용 기준.
+# 한 줄에 구절 하나. 빈 줄과 # 줄은 무시하고 ", "로 이어 붙여 "Style: …."로 들어간다.
+simple hand-drawn doodle icon
+single object, drawn with 1 to 3 simple shapes
+thick black outline of even width
+slightly wobbly hand-drawn line
+each area filled with one solid flat color
+soft light natural colors that match the real object
+bright pastel tones
+no shading, no gradients, no highlights, no shadows
+very few internal lines
+food, objects and nature drawn as plain objects
+small subject centered with white margin
+plain white background
+clear and recognizable at 64x64 pixels
