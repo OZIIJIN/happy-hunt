@@ -1,0 +1,22 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.1-c-qwen",
+  "baseline": "v0.7.1-c",
+  "model": "qwen-image (mflux, q4, 30 steps)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.1-c.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-qwen",
+      "model": "qwen-image",
+      "quantization": 4,
+      "steps": 30,
+      "guidance": null,
+      "extraArgs": [
+        "--low-ram"
+      ]
+    }
+  }
+}

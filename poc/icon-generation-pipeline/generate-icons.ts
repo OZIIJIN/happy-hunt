@@ -447,6 +447,44 @@ function buildIconPrompt(
 }
 
 /**
+ * v0.7.1~: 이미지 모델 비교용. 주지 않으면 CONFIG(FLUX.2 klein 4B) 그대로.
+ * mflux 명령과 권장 step / guidance가 모델마다 다르다 (mflux models/<모델>/README.md).
+ * guidance가 null이면 --guidance를 넘기지 않는다 (turbo 모델은 guidance를 쓰지 않는다).
+ */
+export interface RenderModel {
+  /** mflux 명령 이름 (예: "mflux-generate-z-image-turbo") — .venv/bin 아래 */
+  command: string;
+  /** built-in 이름, HF repo, 또는 mflux-save로 저장한 로컬 경로 */
+  model: string;
+  /** null이면 --quantize를 넘기지 않는다 (mflux-save로 이미 양자화해 둔 모델 — 장마다 다시 양자화하지 않는다) */
+  quantization: number | null;
+  steps: number;
+  guidance: number | null;
+  /** 모델별 추가 인자 (예: ["--low-ram"]) */
+  extraArgs?: string[];
+}
+
+type RenderConfig = Omit<typeof CONFIG, "guidance" | "quantization"> & {
+  guidance: number | null;
+  quantization: number | null;
+  command?: string;
+  extraArgs?: string[];
+};
+
+function withModel(model?: RenderModel): RenderConfig {
+  if (!model) return CONFIG;
+  return {
+    ...CONFIG,
+    command: join(POC_DIR, ".venv", "bin", model.command),
+    model: model.model,
+    quantization: model.quantization,
+    steps: model.steps,
+    guidance: model.guidance,
+    extraArgs: model.extraArgs ?? [],
+  };
+}
+
+/**
  * 아이콘 한 장 생성 — poc/ai-evaluation의 canary가 호출한다 (평가 도구는 파이프라인 로직을 복사하지 않고 호출만 한다).
  * generateAll()과 같은 CONFIG / Style Spec / 후처리를 쓰고, 지표 계산과 metadata 저장은 하지 않는다.
  * rawPath(1024px)는 지우지 않고 남기며, assetPath(512px)를 돌려준다.
@@ -457,9 +495,10 @@ export function renderIcon(
   assetPath: string,
   previewPath: string,
   styleSpec?: string,
+  renderModel?: RenderModel,
 ): { prompt: string; latencyMs: number } {
   const { prompt } = buildIconPrompt(item, styleSpec);
-  const { latencyMs } = generateImage(prompt, rawPath, CONFIG);
+  const { latencyMs } = generateImage(prompt, rawPath, withModel(renderModel));
   postProcessImage(rawPath, assetPath, previewPath, CONFIG);
   return { prompt, latencyMs };
 }
@@ -468,11 +507,13 @@ export function renderIcon(
  * 같은 값이면 같은 이미지가 나온다 (같은 프롬프트 + seed + 생성 조건 — v0.6.3에서 확인).
  * canary 캐시 키로 쓴다. Style Spec / 모델 / seed가 바뀌면 키도 바뀐다.
  */
-export function iconRenderKey(item: FinalItem, styleSpec?: string): string {
+export function iconRenderKey(item: FinalItem, styleSpec?: string, renderModel?: RenderModel): string {
   const { prompt } = buildIconPrompt(item, styleSpec);
   const { model, quantization, seed, width, height, steps, guidance, referenceImages, outputSize, previewSize } =
-    CONFIG;
+    withModel(renderModel);
   return JSON.stringify({
+    // 기본 모델(klein 4B)은 키에 명령을 넣지 않는다 — 기존 canary 캐시 키를 유지한다.
+    ...(renderModel ? { command: renderModel.command, extraArgs: renderModel.extraArgs ?? [] } : {}),
     prompt,
     model,
     quantization,
@@ -503,7 +544,7 @@ interface GenerateResult {
 function generateImage(
   prompt: string,
   rawPath: string,
-  config: typeof CONFIG,
+  config: RenderConfig,
 ): GenerateResult {
   const start = Date.now();
 
@@ -528,7 +569,7 @@ function generateImage(
       "-l",
       referencePaths.length
         ? MFLUX_EDIT_BIN
-        : MFLUX_BIN,
+        : config.command ?? MFLUX_BIN,
 
       ...(
         referencePaths.length
@@ -538,8 +579,7 @@ function generateImage(
 
       "--model",
       config.model,
-      "--quantize",
-      String(config.quantization),
+      ...(config.quantization === null ? [] : ["--quantize", String(config.quantization)]),
       "--prompt",
       prompt,
       "--seed",
@@ -550,8 +590,8 @@ function generateImage(
       String(config.height),
       "--steps",
       String(config.steps),
-      "--guidance",
-      String(config.guidance),
+      ...(config.guidance === null ? [] : ["--guidance", String(config.guidance)]),
+      ...(config.extraArgs ?? []),
       "--output",
       rawPath,
     ],

@@ -1,0 +1,19 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.1-c-iris",
+  "baseline": "v0.7.1-c",
+  "model": "iris-3b (mflux, q8, 4 steps)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.1-c.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-iris",
+      "model": "iris-3b",
+      "quantization": 8,
+      "steps": 4,
+      "guidance": null
+    }
+  }
+}

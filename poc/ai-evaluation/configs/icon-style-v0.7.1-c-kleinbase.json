@@ -1,0 +1,23 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.1-c-kleinbase",
+  "baseline": "v0.7.1-c",
+  "model": "flux2-klein-base-4b (mflux-save q8 ~/models/flux2-klein-base-4b-q8, 50 steps, guidance 4.0)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.1-c.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-flux2",
+      "model": "/Users/seoyejin/models/flux2-klein-base-4b-q8",
+      "quantization": null,
+      "steps": 50,
+      "guidance": 4.0,
+      "extraArgs": [
+        "--base-model",
+        "flux2-klein-base-4b"
+      ]
+    }
+  }
+}
