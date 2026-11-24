@@ -1,6 +1,7 @@
 # icon_subject — v0.7.0-s11 동결과 Known Issues
 
-> 결정: 2026-11-16. icon_subject 프롬프트 개선은 **v0.7.0-s11에서 동결**하고, 다음은 v0.7.1 아이콘 Style Spec으로 넘어간다.
+> 결정: 2026-11-16. icon_subject 프롬프트 개선은 **v0.7.0-s11에서 동결**하고, 다음은 v0.7.1 아이콘 Style Spec으로 넘어간다
+> ([`style-spec-v0.7.1.md`](../icon-generation-pipeline/style-spec-v0.7.1.md)).
 > 근거 실험: [`eval-results-template-v0.7.0-s11.md`](generated-templates/template-v0.7.0-s11/eval-results-template-v0.7.0-s11.md),
 > [`eval-results-template-v0.7.0-s11-image-40.md`](generated-templates/template-v0.7.0-s11/eval-results-template-v0.7.0-s11-image-40.md)
 
