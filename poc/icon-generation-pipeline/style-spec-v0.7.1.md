@@ -93,15 +93,18 @@ v0.7.1에서 주의할 점: Style Spec 결과를 볼 때 위 항목(보름달 / 
 
 방향: **손그림 강화** (픽셀 스타일은 이후 비교 후보)
 
-후보안
+후보 (결정: 2026-11-24 — 두 개를 순차로 돌린다. 이름은 `v0.7.1-a` / `v0.7.1-b`)
 
-| 후보 | 외곽선 굵고 부드럽게 | 둥글고 통통하게 | 색 대비 높임 | 피사체 크게 |
-|---|---|---|---|---|
-| v0.7.1-s1 (전체) | ✅ | ✅ | ✅ | ✅ |
-| v0.7.1-s2 (색은 현재 유지) | ✅ | ✅ | — | ✅ |
-| v0.7.1-s3 (형태만) | ✅ | ✅ | — | — |
+| 후보 | Style Spec 파일 | 내용 |
+|---|---|---|
+| 기준 | `poc/ai-evaluation/prompts/icon-style/v0.6.3-s1.txt` | 현재 `FIXED_STYLE_SPEC` (v0.7.0-s11 canary에 쓴 것) |
+| v0.7.1-a | `poc/ai-evaluation/prompts/icon-style/v0.7.1-a.txt` | 손그림 강화 전체안 (아래 초안) |
+| v0.7.1-b | `poc/ai-evaluation/prompts/icon-style/v0.7.1-b.txt` | 개발자 초안 |
 
-Style Spec 문구 초안 (현재 `FIXED_STYLE_SPEC` → 강화)
+실행: `npm run ai-eval -- --configs icon-style-v0.7.1-a,icon-style-v0.7.1-b --batch v0.7.1-a-b`
+(suite `icon-style`: s11 icon_subject를 그대로 쓰고 Style Spec 파일로 canary 12개만 그린다. 순차 실행, gemma는 돌리지 않는다.)
+
+v0.7.1-a Style Spec (현재 `FIXED_STYLE_SPEC` → 강화)
 
 | 방향 | 현재 | 강화안 |
 |---|---|---|
@@ -112,11 +115,13 @@ Style Spec 문구 초안 (현재 `FIXED_STYLE_SPEC` → 강화)
 | 디테일 | `very few internal lines` | 유지 |
 | 의인화 방지 | `food, objects and nature drawn as plain objects` | 유지 |
 
-결과 보기: `npm run ai-eval -- --configs …`의 비교 그리드(행 = s11 + 후보, 열 = 12개 아이템, 512px + 64px). 이미지 36장, 약 40분.
+`slightly wobbly hand-drawn line`은 a에서 뺐다 (둥근 선 끝과 충돌).
+
+결과 보기: `results/_batch/v0.7.1-a-b/summary.md` 비교 그리드(행 = s11 + a + b, 열 = 12개 아이템, 512px + 64px). 새 이미지 24장, 약 25~30분.
 
 ## 6. 남은 일
 
-1. v0.7.1-s1 계획 확정 (GPT 계획 또는 위 초안) → 후보 / 문구 확정
-2. 구현: `generate-icons.ts`의 Style Spec을 파일로 받기(`prompts/icon-style/v0.7.1-sN.txt`), s11 icon_subject로 canary를 그리는 style suite
-3. 실행 → 그리드 → 개발자 판단 → `eval-results-v0.7.1-s1-*.md`
+1. `v0.7.1-b.txt` 작성 (개발자) → a / b 문구 확정
+2. ~~구현: Style Spec 파일화, style suite~~ → 완료 (`generate-icons.ts` `styleSpec` 인자 / `parseStyleSpec`, `suites/icon-style.ts`, `configs/icon-style-v0.7.1-a/b.json`)
+3. 실행 → 그리드 → 개발자 판단 → `eval-results-v0.7.1-a-b.md`
 4. 이후: 실제 도감 화면(여러 아이콘이 쌓인 그리드)에서 매력 검증
