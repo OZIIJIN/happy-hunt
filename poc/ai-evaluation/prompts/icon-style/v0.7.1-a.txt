@@ -1,0 +1,18 @@
+# v0.7.1-a — 손그림 강화 전체안 (기준: v0.6.3-s1.txt)
+# 근본 질문: 얼굴 없이 실루엣만으로 귀엽고 수집하고 싶은 아이콘이 되는가
+# 바꾼 것: 형태(통통·둥글게) 추가 / 외곽선(굵고 부드러운 끝) / 색(파스텔보다 조금 진하게, 배경과 대비) / 피사체 크기(크게)
+# 뺀 것: slightly wobbly hand-drawn line (둥근 선 끝과 충돌), bright pastel tones
+# 쓰지 않는 단어: cute / adorable (v0.6.1-s4에서 사물에 얼굴이 생김), clear + 색 (무지갯빛 그라데이션)
+simple hand-drawn doodle icon
+single object, drawn with 1 to 3 simple shapes
+chubby rounded silhouette, soft rounded corners, slightly plump proportions
+bold black outline of even width with soft rounded line ends
+each area filled with one solid flat color
+warm natural colors that match the real object
+a little deeper than pastel, clearly distinct from the white background
+no shading, no gradients, no highlights, no shadows
+very few internal lines
+food, objects and nature drawn as plain objects
+large subject filling most of the canvas with a small white margin
+plain white background
+clear and recognizable at 64x64 pixels

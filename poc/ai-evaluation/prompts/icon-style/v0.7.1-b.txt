@@ -1,0 +1,18 @@
+cute collectible hand-drawn doodle icon
+single object or compact subject only
+rounded and slightly chubby silhouette
+simple recognizable form with only the most important visual features
+thick dark outline with soft rounded corners
+slightly wobbly hand-drawn line of mostly even width
+each area filled with one solid flat color
+warm, cheerful, moderately saturated colors
+clear contrast between outline and fill colors
+no gradients, no realistic lighting, no glossy highlights, no cast shadows
+very few internal lines and details
+avoid thin, flat, or overly geometric shapes
+food, objects, and nature should feel soft and toy-like without adding faces
+no eyes or expressions unless the subject is an animal
+subject fills more of the canvas while keeping a clean white margin
+plain white background
+clear, cute, and recognizable at 64x64 pixels
+should feel like a collectible game item, not a UI symbol or interface icon

@@ -1,0 +1,12 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.1-a",
+  "baseline": "v0.7.0-s11",
+  "model": "flux2-klein-4b (mflux, generate-icons.ts CONFIG)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.1-a.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11"
+  }
+}
