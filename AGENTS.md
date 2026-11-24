@@ -252,8 +252,13 @@ mflux로 돌린다. 같은 klein 계열이라도 9B는 비상업 라이선스이
   - `poc/ai-evaluation/`: **모든 POC 공통 Prompt / Model Regression Runner**. 프롬프트·모델을
     바꾼 실험은 이 도구로 실행하고 이전 버전과 비교한다. 사용법·규칙·현재 상태는
     `poc/ai-evaluation/README.md`를 먼저 읽는다. 요점:
-    - `npm run ai-eval -- --config <name>` → judge 요청 생성 → **Codex judge는 사용자가 직접
-      실행한다(에이전트가 대신 실행하지 않는다)** → `--step report`로 report.md 생성.
+    - 실험 한 회차의 절차는 skill `ai-eval-experiment`(`.claude/skills/`)를 따른다: plan 파일
+      (`poc/ai-evaluation/plans/`) → 초안 → **최종 변경을 보여주고 확인** → 실행 → report / 결과 md → 보고.
+    - `npm run ai-eval -- --config <name> --auto-judge` → judge는 runner가 저장소 밖 격리 폴더에서
+      `codex exec`로 돌린다 (개발자가 확인한 실행에서만). 개발자가 직접 돌리겠다고 하면 `--auto-judge` 없이
+      judge 요청에서 멈춘다. 후보 여러 개는 `--configs a,b,c --batch <이름>`.
+    - 계획은 Codex 계획 에이전트(`npm run ai-plan`, 지시서 `poc/ai-evaluation/PLANNER.md`)가 plan 파일로 쓰고
+      개발자가 검토한다. 계획 세션은 judge 지시서를 읽지 않는다.
     - 새 버전의 프롬프트는 `poc/ai-evaluation/prompts/<suite>/<version>.txt`에 두고, 채택이
       정해진 뒤에만 파이프라인 코드의 기본값으로 옮긴다.
     - 도구 결과(`poc/ai-evaluation/results/<version>/`)와 실험 기록 md(각 POC 디렉터리의
@@ -340,6 +345,23 @@ npm run format          # prettier
 - 워크트리와 원본 체크아웃 사이에서 파일을 `cp` 등으로 직접 복사하지 않는다. git이
   추적하는 파일과 충돌해 다음 `pull`이 깨질 수 있다. 동기화는 `main` 병합과
   원본 체크아웃에서의 `git pull`만으로 한다.
+
+### hook으로 강제하는 규칙 (agent-guard, 2026-11-24~)
+
+위 규칙 일부는 `tools/agent-guard/guard.mjs`가 Claude Code / Codex의 PreToolUse hook에서
+강제한다 (`.claude/settings.json`, `.codex/hooks.json`). 정책을 바꾸면 이 목록과
+`tools/agent-guard/guard.spec.ts`(`npx vitest run tools/agent-guard`)를 같이 고친다.
+
+| 처리 | 대상 |
+|---|---|
+| **확인 창 (ask)** | `git add` / `commit` / `push`(작업 브랜치) / `merge` / `rebase` / `reset` / `checkout` / `switch` / `branch` 생성·삭제 / `stash` / `tag` 등 상태를 바꾸는 git 명령, 이미 있는 `poc/ai-evaluation/configs/*.json` 수정 |
+| **차단 (deny)** | `main` 직접 push, 강제 / 삭제 / 일괄 push, `--no-verify`, git `core.*` 설정 변경, 이미 있는 `poc/ai-evaluation/results/<버전>/` 파일 덮어쓰기, `results/_judge-cache` / `_canary-cache` 쓰기, `poc/*/results`·`generated-*` 삭제 / 이동 |
+| **Codex 계획 세션** (`AGENT_ROLE=planner`) | `poc/ai-evaluation/plans/` 밖 쓰기 차단, judge 지시서(`prompts/judges/`) 읽기 차단 |
+
+- 커밋은 hook의 확인 창으로 묻는다 (결정: 2026-11-24). 확인 창 승인 = 그 커밋 하나에 대한 허락이다.
+- Codex는 확인 창을 보장할 수 없어서 ask 대상도 차단한다 — Codex 세션에서 git 상태 변경이 필요하면 사람이 직접 실행한다.
+- 보안 경계가 아니라 실수 방지 장치다. 사람이 터미널에서 실행하는 명령, 셸 안의 다른 스크립트, 변수로 만든
+  명령은 검사하지 못한다. hook이 허용한 것도 위 규칙(요청받지 않은 커밋 / push 금지)은 그대로 지킨다.
 
 ## 커밋 컨벤션
 

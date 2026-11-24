@@ -387,3 +387,58 @@ export function buildReport(input: ReportInput): string {
 
   return out.join("\n");
 }
+
+/**
+ * handoff.md — 다음 계획(Codex 계획 에이전트, plans/)이 읽을 요약 (agent-workflow-plan.md 2-3).
+ * report.md에서 계획에 필요한 것만 추린다. 이미지 판단 / 열린 질문 칸은 개발자가 채운다.
+ */
+export function buildHandoff(input: ReportInput): string {
+  const { suite, candidate, baseline, comparison } = input;
+  const cfg = candidate.raw.config;
+  const total = candidate.items.length;
+  const out: string[] = [`# ${cfg.version} handoff`, ""];
+  out.push(`- Experiment: ${cfg.experiment}, 평가셋 ${cfg.dataset} (${total}개)`);
+  out.push(`- Baseline: ${baseline ? baseline.raw.config.version : "없음"}`);
+  out.push(`- 판정: ${comparison ? comparison.verdict : "BASELINE"} — 상세는 report.md`, "");
+
+  out.push("## 무엇을 바꿨나", "");
+  const vars = baseline ? changedVariables(baseline.raw, candidate.raw) : [];
+  if (!baseline) out.push("첫 실행 (비교 없음).");
+  else if (vars.length === 0) out.push("baseline과 실행 조건이 같다.");
+  else out.push("| 항목 | baseline | candidate |", "|---|---|---|", ...vars);
+  out.push("");
+
+  out.push("## 지표 변화", "");
+  if (baseline) {
+    const baseMetric = new Map(baseline.metrics.map((m) => [m.key, m]));
+    out.push(`| Metric | ${baseline.raw.config.version} | ${cfg.version} | 변화 |`, "|---|---|---|---|");
+    for (const m of candidate.metrics) {
+      const b = baseMetric.get(m.key);
+      out.push(`| ${m.label} | ${b ? fmt(b) : "—"} | ${fmt(m)} | ${b ? fmtDelta(b, m) : "—"} |`);
+    }
+  } else {
+    out.push(`| Metric | ${cfg.version} |`, "|---|---|", ...candidate.metrics.map((m) => `| ${m.label} | ${fmt(m)} |`));
+  }
+  out.push("");
+
+  if (comparison) {
+    for (const [title, change] of [["회귀 아이템", "regressed"], ["개선 아이템", "improved"], ["판단 불가 (출력만 바뀜)", "changed"]] as const) {
+      const rows = comparison.items.filter((i) => i.change === change);
+      if (change === "changed" && rows.length === 0) continue;
+      out.push(`## ${title} (${rows.length} / ${total})`, "");
+      if (rows.length === 0) out.push("없음.");
+      for (const r of rows) {
+        out.push(
+          `- ${r.id} ${itemLabel(r.candidate, suite)}: ${outputLabel(r.baseline, suite)} → ${outputLabel(r.candidate, suite)}` +
+            (r.details.length ? ` (${cell(r.details.join(", "))})` : ""),
+        );
+      }
+      out.push("");
+    }
+  }
+
+  out.push("## 이미지 판단 (개발자가 채움)", "", "- ", "");
+  out.push("## known issues 변화 (개발자가 채움)", "", "- ", "");
+  out.push("## 열린 질문 (개발자가 채움)", "", "- ", "");
+  return out.join("\n");
+}

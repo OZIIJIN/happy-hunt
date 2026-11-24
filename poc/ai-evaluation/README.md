@@ -11,32 +11,60 @@
 
 ```
 명확한 규칙 (schema, 길이, 색 단어)  → 코드 (Deterministic Validator)
-의미 품질 (대표 motif로 적절한가)    → LLM Judge = 개발자가 직접 실행하는 Codex CLI
+의미 품질 (대표 motif로 적절한가)    → LLM Judge = Codex CLI (runner가 격리 실행 또는 개발자가 직접 실행)
 실제 산출물 (아이콘 그림이 되는가)   → canary 이미지 생성 = 코드, 판단 = 개발자 (눈으로)
 수치 계산 / 이전 버전 비교          → 코드 (Metric Aggregator, Regression Comparator)
 최종 채택                         → 개발자
 ```
 
-## 실행 흐름 (실험 하나 = 명령 2번 + Codex 1번)
+## 실행 흐름
+
+에이전트로 실험할 때의 전체 절차(계획 → 확인 → 실행 → 결과 md)는 skill
+[`ai-eval-experiment`](../../.claude/skills/ai-eval-experiment/SKILL.md)에 있다. 계획은
+[`PLANNER.md`](PLANNER.md) (`npm run ai-plan`)로 Codex가 `plans/<버전>-plan.md`에 쓴다
+(양식 [`plans/_template.md`](plans/_template.md)). 배경은 [`agent-workflow-plan.md`](agent-workflow-plan.md).
+
+### 자동 judge (명령 1번)
+
+```bash
+# 모델 실행 → validator → canary → judge 요청 → codex exec(격리 폴더) → report.md + handoff.md
+npm run ai-eval -- --config icon-subject-v0.7.0-s3 --auto-judge
+
+# 후보 여러 개를 순서대로 (이미지 생성은 메모리 때문에 병렬로 돌리지 않는다)
+npm run ai-eval -- --configs icon-subject-v0.7.0-s12,icon-subject-v0.7.0-s13 --batch v0.7.0-s12-s13 --auto-judge
+#   → results/_batch/<batch>/summary.md (후보별 판정 / 지표 + baseline과 후보의 canary 비교 그리드)
+```
+
+- judge 폴더의 요청 파일(JUDGE.md / judge-input.json / judge-schema.json)만 OS 임시 폴더에 복사해서 `codex exec -s workspace-write`로
+  돌린다 — 저장소의 다른 결과 / 프롬프트가 작업 폴더에 없다. 이벤트 로그는 그 임시 폴더의 `codex-events.jsonl`.
+- `--judge-model <m>`을 주면 그 모델로 실행하고, 없으면 Codex 기본 모델로 실행해 이벤트 / config에서 모델명을 기록한다.
+- 이미 만든 judge 요청만 돌리려면 `--step judge`.
+
+### 수동 judge (명령 2번 + Codex 1번)
 
 ```bash
 # ① 모델 실행 → validator → canary 이미지 → judge 요청 생성 후 멈춤
 npm run ai-eval -- --config icon-subject-v0.7.0-s3
 
-# ② 개발자가 Codex 실행 (에이전트가 대신 실행하지 않는다)
+# ② 개발자가 Codex 실행
 cd poc/ai-evaluation/results/v0.7.0-s3/judge
 codex   # → "JUDGE.md 읽고 판단해"  → judge-output.json
 
-# ③ judge 결과 검사 → 지표 집계 → baseline 비교 → report.md
+# ③ judge 결과 검사 → 지표 집계 → baseline 비교 → report.md + handoff.md
 npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <사용한 Codex 모델>
 ```
 
 - judge할 새 출력이 없으면(전부 캐시) ①에서 바로 ③까지 진행한다.
 - judge-output.json에 id 누락, 점수 범위 오류, 형식 오류가 있으면 ③이 거부하고 이유를 출력한다.
+- ③은 `report.md`와 함께 `handoff.md`(다음 계획용 요약: 바뀐 변수, 지표 변화, 회귀 / 개선 아이템, 개발자가 채울 이미지 판단 칸)를 쓴다.
+- 결과 / 캐시 보호와 git 확인은 agent-guard hook이 강제한다 (AGENTS.md "hook으로 강제하는 규칙").
 
 | 옵션 | 용도 |
 |---|---|
 | `--step report` | ③ 실행 |
+| `--auto-judge` | judge 요청이 생기면 runner가 `codex exec`(격리 폴더)로 judge → ③까지 진행 |
+| `--step judge` | 이미 만든 judge 요청으로 `codex exec` judge → ③ |
+| `--configs a,b,c` / `--batch <이름>` | 후보 일괄 실행 + `results/_batch/<이름>/summary.md` |
 | `--no-baseline` | 비교 없이 실행 (첫 baseline) |
 | `--skip-run` | 모델을 다시 돌리지 않고 기존 raw로 ①을 다시 (judge 프롬프트 변경 등) |
 | `--judge-model <m>` | judge에 쓴 Codex 모델 기록 |

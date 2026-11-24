@@ -21,7 +21,8 @@
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "poc:items": "node --experimental-strip-types poc/item-extraction-pipeline/extract-items.ts",
-    "ai-eval": "node --experimental-strip-types poc/ai-evaluation/cli.ts"
+    "ai-eval": "node --experimental-strip-types poc/ai-evaluation/cli.ts",
+    "ai-plan": "AGENT_ROLE=planner codex -s workspace-write \"poc/ai-evaluation/PLANNER.md를 읽고 지시대로 다음 실험 계획을 세워줘\""
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
