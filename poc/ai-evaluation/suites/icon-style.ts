@@ -5,6 +5,7 @@
  * raw-results.json 출력을 그대로 쓰고, config.prompt의 Style Spec 파일(prompts/icon-style/<버전>.txt)로 canary만 그린다.
  * 변수는 Style Spec — 모델 / seed / 생성 조건은 generate-icons.ts CONFIG 그대로.
  * 이미지 모델 비교(v0.7.1-c 모델 비교)는 options.render_model로 모델만 바꾼다 (없으면 FLUX.2 klein 4B).
+ * options.subject_source = "name_en"이면 icon_subject 대신 s11의 영어 이름(name_en)만 그린다.
  *
  * judge 없음. 판단은 개발자가 canary / 비교 그리드를 보고 한다.
  */
@@ -52,8 +53,12 @@ export const iconStyleSuite: Suite = {
     const src = frozenSubjects(from).get(input.id);
     const style = parseStyleSpec(opts.systemPrompt ?? FIXED_STYLE_SPEC);
     const renderModel = opts.options.render_model as RenderModel | undefined;
+    // subject_source "name_en": icon_subject 대신 영어 이름만 넣는다 (v0.7.1-d-zimage-name — icon_subject가 필요한지 확인).
+    const nameOnly = opts.options.subject_source === "name_en";
+    const out = src?.output as { name_en?: unknown } | null | undefined;
+    const subject = nameOnly && out ? { icon_subject_base: String(out.name_en ?? ""), subject_source: "name_en" } : {};
     return {
-      output: src?.output ? { ...(src.output as object), style_spec: style, ...(renderModel ? { render_model: renderModel } : {}) } : null,
+      output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}) } : null,
       error: src ? src.error : `${from}에 ${input.id} 결과가 없음`,
       raw_output: "",
       latency_ms: 0,
