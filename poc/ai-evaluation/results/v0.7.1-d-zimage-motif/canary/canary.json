@@ -1,0 +1,146 @@
+[
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book",
+    "image": "canary/icon-002.png",
+    "cached": true
+  },
+  {
+    "id": "icon-003",
+    "input": {
+      "id": "icon-003",
+      "name": "강아지",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Dog",
+    "image": "canary/icon-003.png",
+    "cached": true
+  },
+  {
+    "id": "icon-001",
+    "input": {
+      "id": "icon-001",
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Strawberry Cake",
+    "image": "canary/icon-001.png",
+    "cached": true
+  },
+  {
+    "id": "icon-004",
+    "input": {
+      "id": "icon-004",
+      "name": "노을",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Sunset",
+    "image": "canary/icon-004.png",
+    "cached": true
+  },
+  {
+    "id": "icon-005",
+    "input": {
+      "id": "icon-005",
+      "name": "수영",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Swimming, Pool",
+    "image": "canary/icon-005.png",
+    "cached": false
+  },
+  {
+    "id": "icon-030",
+    "input": {
+      "id": "icon-030",
+      "name": "카페",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Cafe, Coffee cup",
+    "image": "canary/icon-030.png",
+    "cached": false
+  },
+  {
+    "id": "icon-011",
+    "input": {
+      "id": "icon-011",
+      "name": "꽃다발",
+      "category": "OBJECT",
+      "group": "compound"
+    },
+    "output": "Bouquet",
+    "image": "canary/icon-011.png",
+    "cached": true
+  },
+  {
+    "id": "icon-037",
+    "input": {
+      "id": "icon-037",
+      "name": "우산",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Umbrella",
+    "image": "canary/icon-037.png",
+    "cached": true
+  },
+  {
+    "id": "icon-006",
+    "input": {
+      "id": "icon-006",
+      "name": "김치찌개",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Kimchi Stew",
+    "image": "canary/icon-006.png",
+    "cached": true
+  },
+  {
+    "id": "icon-021",
+    "input": {
+      "id": "icon-021",
+      "name": "별똥별",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Shooting Star",
+    "image": "canary/icon-021.png",
+    "cached": true
+  },
+  {
+    "id": "icon-012",
+    "input": {
+      "id": "icon-012",
+      "name": "보름달",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Full Moon",
+    "image": "canary/icon-012.png",
+    "cached": true
+  },
+  {
+    "id": "icon-016",
+    "input": {
+      "id": "icon-016",
+      "name": "고드름",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Ice Crystal",
+    "image": "canary/icon-016.png",
+    "cached": true
+  }
+]

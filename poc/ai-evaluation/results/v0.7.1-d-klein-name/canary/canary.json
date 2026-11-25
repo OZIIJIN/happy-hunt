@@ -1,0 +1,14 @@
+[
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book",
+    "image": "canary/icon-002.png",
+    "cached": false
+  }
+]

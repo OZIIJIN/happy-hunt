@@ -1,0 +1,13 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.1-d-klein-name",
+  "baseline": "v0.7.1-d-zimage-name",
+  "model": "flux2-klein-4b (mflux, q8, 4 steps, guidance 1.0)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.1-d.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "subject_source": "name_en"
+  }
+}
