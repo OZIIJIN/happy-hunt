@@ -6,6 +6,7 @@
  * 변수는 Style Spec — 모델 / seed / 생성 조건은 generate-icons.ts CONFIG 그대로.
  * 이미지 모델 비교(v0.7.1-c 모델 비교)는 options.render_model로 모델만 바꾼다 (없으면 FLUX.2 klein 4B).
  * options.subject_source = "name_en"이면 icon_subject 대신 s11의 영어 이름(name_en)만 그린다.
+ * 여기에 options.motif_categories(예: ["ACTIVITY", "PLACE"])를 더하면 그 카테고리만 "<이름>, <대표 오브젝트>"로 그린다.
  *
  * judge 없음. 판단은 개발자가 canary / 비교 그리드를 보고 한다.
  */
@@ -55,8 +56,12 @@ export const iconStyleSuite: Suite = {
     const renderModel = opts.options.render_model as RenderModel | undefined;
     // subject_source "name_en": icon_subject 대신 영어 이름만 넣는다 (v0.7.1-d-zimage-name — icon_subject가 필요한지 확인).
     const nameOnly = opts.options.subject_source === "name_en";
-    const out = src?.output as { name_en?: unknown } | null | undefined;
-    const subject = nameOnly && out ? { icon_subject_base: String(out.name_en ?? ""), subject_source: "name_en" } : {};
+    const out = src?.output as { name_en?: unknown; representative_motif?: unknown } | null | undefined;
+    // motif_categories: 그 카테고리만 "<이름>, <s11 대표 오브젝트>" (v0.7.1-d-zimage-motif — 이름만이면 수영은 캐릭터, 카페는 커피잔이 된다).
+    const motifCategories = Array.isArray(opts.options.motif_categories) ? (opts.options.motif_categories as unknown[]) : [];
+    const withMotif = motifCategories.includes(input.category) && typeof out?.representative_motif === "string";
+    const nameSubject = withMotif ? `${String(out?.name_en ?? "")}, ${String(out?.representative_motif)}` : String(out?.name_en ?? "");
+    const subject = nameOnly && out ? { icon_subject_base: nameSubject, subject_source: withMotif ? "name_en+motif" : "name_en" } : {};
     return {
       output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}) } : null,
       error: src ? src.error : `${from}에 ${input.id} 결과가 없음`,
