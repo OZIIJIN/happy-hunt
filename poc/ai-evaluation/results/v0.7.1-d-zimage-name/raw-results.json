@@ -1,0 +1,1495 @@
+{
+  "config": {
+    "experiment": "icon-style",
+    "version": "v0.7.1-d-zimage-name",
+    "baseline": "v0.7.1-d-zimage",
+    "model": "z-image-turbo (mflux-save q8 ~/models/z-image-turbo-q8, 9 steps)",
+    "temperature": 0,
+    "prompt": "prompts/icon-style/v0.7.1-d.txt",
+    "dataset": "datasets/icon-subject-40.json",
+    "options": {
+      "icon_subject_from": "v0.7.0-s11",
+      "subject_source": "name_en",
+      "render_model": {
+        "command": "mflux-generate-z-image-turbo",
+        "model": "/Users/seoyejin/models/z-image-turbo-q8",
+        "quantization": null,
+        "steps": 9,
+        "guidance": null,
+        "extraArgs": [
+          "--base-model",
+          "z-image-turbo"
+        ]
+      }
+    }
+  },
+  "system_prompt": "hand-drawn sticker illustration\n\nsingle clear subject centered on a plain white background\n\nrounded, soft, slightly chubby silhouette\n\nsimple overall shape while preserving the subject's defining features\n\nappealing proportions created by the rounded shape itself\n\nthick black hand-drawn outline\n\nsmooth rounded curves with a slightly organic hand-drawn feel\n\nconsistent outline weight\n\nsoft natural colors that match the real object, moderate saturation\n\nsmall harmonious color palette\n\ngentle color variation within each major shape\n\nvery subtle simple shading for depth\n\nno realistic lighting, no strong gradients, no cast shadows\n\nkeep a few recognizable details that define the item\n\navoid tiny decorative details and visual clutter\n\nfood, objects and nature drawn as plain objects\n\nonly the subject itself, no extra characters added to the scene\n\ncompact composition with the subject filling most of the icon area\n\nbalanced white margin around the subject\n\nsmall sticker-like illustration\n\nclear and recognizable at 64x64 pixels\n",
+  "started_at": "2026-11-25T04:51:36.625Z",
+  "results": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Strawberry Cake",
+        "visual_structure": "Layered cake with strawberry slices",
+        "icon_subject_base": "Strawberry Cake",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Book",
+        "visual_structure": "open book",
+        "icon_subject_base": "Book",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunset",
+        "icon_subject_base": "Sunset",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "representative_motif": "Pool",
+        "icon_subject_base": "Swimming",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-006",
+      "input": {
+        "id": "icon-006",
+        "name": "김치찌개",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Kimchi Stew",
+        "visual_structure": "Pot with bubbling stew",
+        "icon_subject_base": "Kimchi Stew",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-007",
+      "input": {
+        "id": "icon-007",
+        "name": "초코 아이스크림",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Chocolate Ice Cream",
+        "visual_structure": "Cone with scoop",
+        "icon_subject_base": "Chocolate Ice Cream",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-008",
+      "input": {
+        "id": "icon-008",
+        "name": "팥빙수",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Red Bean Ice",
+        "visual_structure": "Bowl with ice and red beans",
+        "icon_subject_base": "Red Bean Ice",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-009",
+      "input": {
+        "id": "icon-009",
+        "name": "크림 파스타",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Cream Pasta",
+        "visual_structure": "Pasta swirl with a cream sauce drip",
+        "icon_subject_base": "Cream Pasta",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-010",
+      "input": {
+        "id": "icon-010",
+        "name": "생일 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Birthday Cake",
+        "visual_structure": "Layered cake with candles",
+        "icon_subject_base": "Birthday Cake",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-011",
+      "input": {
+        "id": "icon-011",
+        "name": "꽃다발",
+        "category": "OBJECT",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Bouquet",
+        "visual_structure": "Hand with flowers",
+        "icon_subject_base": "Bouquet",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-012",
+      "input": {
+        "id": "icon-012",
+        "name": "보름달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Full Moon",
+        "icon_subject_base": "Full Moon",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-013",
+      "input": {
+        "id": "icon-013",
+        "name": "초승달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Half Moon",
+        "icon_subject_base": "Half Moon",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-014",
+      "input": {
+        "id": "icon-014",
+        "name": "단풍",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Autumn Maple",
+        "icon_subject_base": "Autumn Maple",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-015",
+      "input": {
+        "id": "icon-015",
+        "name": "새싹",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sprout",
+        "icon_subject_base": "Sprout",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Ice Crystal",
+        "icon_subject_base": "Ice Crystal",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-017",
+      "input": {
+        "id": "icon-017",
+        "name": "군고구마",
+        "category": "FOOD",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sweet Potato",
+        "visual_structure": "Round, halved",
+        "icon_subject_base": "Sweet Potato",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-018",
+      "input": {
+        "id": "icon-018",
+        "name": "일출",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunrise",
+        "icon_subject_base": "Sunrise",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-019",
+      "input": {
+        "id": "icon-019",
+        "name": "무지개",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Rainbow",
+        "icon_subject_base": "Rainbow",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-020",
+      "input": {
+        "id": "icon-020",
+        "name": "첫눈",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "First Snow",
+        "icon_subject_base": "First Snow",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-021",
+      "input": {
+        "id": "icon-021",
+        "name": "별똥별",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shooting Star",
+        "icon_subject_base": "Shooting Star",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-022",
+      "input": {
+        "id": "icon-022",
+        "name": "소나기",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shower Cloud",
+        "icon_subject_base": "Shower Cloud",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-023",
+      "input": {
+        "id": "icon-023",
+        "name": "은하수",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Milky Way",
+        "icon_subject_base": "Milky Way",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-024",
+      "input": {
+        "id": "icon-024",
+        "name": "요가",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Yoga",
+        "representative_motif": "yoga mat",
+        "icon_subject_base": "Yoga",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-025",
+      "input": {
+        "id": "icon-025",
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Cycling",
+        "representative_motif": "bicycle wheel",
+        "icon_subject_base": "Cycling",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-026",
+      "input": {
+        "id": "icon-026",
+        "name": "낚시",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Fishing",
+        "representative_motif": "Fishing rod",
+        "icon_subject_base": "Fishing",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-027",
+      "input": {
+        "id": "icon-027",
+        "name": "볼링",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Bowling",
+        "representative_motif": "Bowling ball",
+        "icon_subject_base": "Bowling",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "representative_motif": "Pencil",
+        "icon_subject_base": "Drawing",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "representative_motif": "Ski boot",
+        "icon_subject_base": "Ski",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-030",
+      "input": {
+        "id": "icon-030",
+        "name": "카페",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cafe",
+        "representative_motif": "Coffee cup",
+        "icon_subject_base": "Cafe",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-031",
+      "input": {
+        "id": "icon-031",
+        "name": "바다",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Sea",
+        "representative_motif": "Wave",
+        "icon_subject_base": "Sea",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-032",
+      "input": {
+        "id": "icon-032",
+        "name": "놀이공원",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Amusement Park",
+        "representative_motif": "Ferris wheel",
+        "icon_subject_base": "Amusement Park",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-033",
+      "input": {
+        "id": "icon-033",
+        "name": "도서관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Library",
+        "representative_motif": "Open Book",
+        "icon_subject_base": "Library",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-034",
+      "input": {
+        "id": "icon-034",
+        "name": "영화관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cinema",
+        "representative_motif": "Cinema screen",
+        "icon_subject_base": "Cinema",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-035",
+      "input": {
+        "id": "icon-035",
+        "name": "고양이",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Cat",
+        "icon_subject_base": "Cat",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-036",
+      "input": {
+        "id": "icon-036",
+        "name": "햄스터",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Hamster",
+        "icon_subject_base": "Hamster",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-037",
+      "input": {
+        "id": "icon-037",
+        "name": "우산",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Umbrella",
+        "visual_structure": "Closed umbrella shape",
+        "icon_subject_base": "Umbrella",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-038",
+      "input": {
+        "id": "icon-038",
+        "name": "운동화",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Sneakers",
+        "visual_structure": "Shoe outline",
+        "icon_subject_base": "Sneakers",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-039",
+      "input": {
+        "id": "icon-039",
+        "name": "커피",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Coffee",
+        "visual_structure": "cup",
+        "icon_subject_base": "Coffee",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-040",
+      "input": {
+        "id": "icon-040",
+        "name": "사과",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Apple",
+        "visual_structure": "Round fruit",
+        "icon_subject_base": "Apple",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "name_en",
+        "style_spec": "hand-drawn sticker illustration, single clear subject centered on a plain white background, rounded, soft, slightly chubby silhouette, simple overall shape while preserving the subject's defining features, appealing proportions created by the rounded shape itself, thick black hand-drawn outline, smooth rounded curves with a slightly organic hand-drawn feel, consistent outline weight, soft natural colors that match the real object, moderate saturation, small harmonious color palette, gentle color variation within each major shape, very subtle simple shading for depth, no realistic lighting, no strong gradients, no cast shadows, keep a few recognizable details that define the item, avoid tiny decorative details and visual clutter, food, objects and nature drawn as plain objects, only the subject itself, no extra characters added to the scene, compact composition with the subject filling most of the icon area, balanced white margin around the subject, small sticker-like illustration, clear and recognizable at 64x64 pixels",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}

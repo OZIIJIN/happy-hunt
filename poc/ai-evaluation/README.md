@@ -77,7 +77,11 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
 
 Style Spec 실험용. gemma를 다시 돌리지 않고 `options.icon_subject_from`(예: `v0.7.0-s11`)의 icon_subject를 그대로 쓰고,
 `config.prompt`의 Style Spec 파일(`prompts/icon-style/<버전>.txt`, 한 줄에 구절 하나, `#` 주석)로 canary만 그린다. judge 없음 — 판단은 개발자.
-현재 Style Spec은 `prompts/icon-style/v0.6.3-s1.txt`(= `generate-icons.ts` `FIXED_STYLE_SPEC`). 개요: `poc/icon-generation-pipeline/style-spec-v0.7.1.md`.
+파이프라인 기본 Style Spec은 아직 `prompts/icon-style/v0.6.3-s1.txt`(= `generate-icons.ts` `FIXED_STYLE_SPEC`). 개요: `poc/icon-generation-pipeline/style-spec-v0.7.1.md`.
+icon-style 실험의 baseline은 **v0.7.1-d-zimage-name** (Style Spec d + Z-Image Turbo + 이름만, 결정: 2026-11-25).
+
+- `options.render_model`: 이미지 모델 교체 (`{command, model, quantization, steps, guidance, extraArgs}`, 없으면 FLUX.2 klein 4B).
+- `options.subject_source: "name_en"`: icon_subject 대신 s11의 영어 이름만 그린다.
 
 ### canary 이미지
 
@@ -237,6 +241,19 @@ poc/ai-evaluation/
 
   - **icon-subject는 v0.7.0-s11에서 동결** (결정: 2026-11-16). 40장 이미지 평가 후 개별 항목 최적화는 보류하고 v0.7.1 Style Spec으로 넘어간다.
     Known Issues와 재개 조건: [`poc/icon-subject-template/known-issues.md`](../icon-subject-template/known-issues.md)
+- icon-style 실험 기록 (v0.7.1, canary 12개, judge 없음 — 개발자 이미지 판단. 결과 md: `poc/icon-generation-pipeline/eval-results-v0.7.1-*.md`)
+
+  | 버전 | 모델 / Subject | 내용 | 판정 |
+  |---|---|---|---|
+  | v0.7.1-a | klein 4B / icon_subject | 손그림 강화 초안. 갈색 단색 쏠림 | 폐기 |
+  | v0.7.1-b | klein 4B / icon_subject | 개발자 초안. a보다 나음, 주황 쏠림 | 폐기 |
+  | v0.7.1-c | klein 4B / icon_subject | 스티커 일러스트. 살구색 쏠림, 외곽선 불균일 | 폐기 |
+  | v0.7.1-c-iris | Iris-3B / icon_subject | 외곽선 일정, 사물 6개에 얼굴, 회색 배경 | 폐기 |
+  | v0.7.1-c-zimage | Z-Image Turbo / icon_subject | 통통한 실루엣 / 일정한 스티커, 곰 캐릭터 7개 | 모델 채택 |
+  | v0.7.1-d-zimage | Z-Image Turbo / icon_subject | c에서 얼굴 / 캐릭터 / 따뜻한 톤 문구 제거. 캐릭터 0, 형태 문제 6개 (icon_subject 문구) | — |
+  | v0.7.1-d-zimage-name | Z-Image Turbo / 이름만 | 사물 6개 이름만으로 충분, 보름달 / 별똥별 / 우산 개선. 고드름(번역) / 수영(활동) 실패 | **채택, 새 baseline** |
+
+  - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
 - baseline에 judge 점수가 없을 때 (결정: 2026-11-11): 오류로 멈추지 않고 **judge 지표와 아이템별 judge
   비교를 생략하고 validator / 출력만 비교**한다. 출력이 바뀌었는데 validator 변화가 없는 아이템은
