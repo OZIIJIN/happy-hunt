@@ -1,0 +1,25 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.1-d-zimage-name-seed42",
+  "baseline": "v0.7.1-d-zimage-name",
+  "model": "z-image-turbo (mflux-save q8 ~/models/z-image-turbo-q8, 9 steps, seed 42)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.1-d.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "subject_source": "name_en",
+    "render_model": {
+      "command": "mflux-generate-z-image-turbo",
+      "model": "/Users/seoyejin/models/z-image-turbo-q8",
+      "quantization": null,
+      "steps": 9,
+      "guidance": null,
+      "extraArgs": [
+        "--base-model",
+        "z-image-turbo"
+      ],
+      "seed": 42
+    }
+  }
+}

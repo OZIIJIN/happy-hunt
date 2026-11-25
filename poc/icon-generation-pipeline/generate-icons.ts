@@ -462,6 +462,8 @@ export interface RenderModel {
   guidance: number | null;
   /** 모델별 추가 인자 (예: ["--low-ram"]) */
   extraArgs?: string[];
+  /** 없으면 CONFIG.seed (42). v0.7.1~: 같은 프롬프트를 seed만 바꿔 여러 장 그려 본다 */
+  seed?: number;
 }
 
 type RenderConfig = Omit<typeof CONFIG, "guidance" | "quantization"> & {
@@ -481,6 +483,7 @@ function withModel(model?: RenderModel): RenderConfig {
     steps: model.steps,
     guidance: model.guidance,
     extraArgs: model.extraArgs ?? [],
+    seed: model.seed ?? CONFIG.seed,
   };
 }
 

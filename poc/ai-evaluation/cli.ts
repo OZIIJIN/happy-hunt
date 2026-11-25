@@ -17,7 +17,7 @@
  * --force        이미 있는 raw-results.json을 덮어쓰고 다시 실행한다
  * --skip-canary  canary 이미지 생성을 건너뛴다 (suite에 canary가 있을 때, 이미지당 약 55초)
  * --step canary  기존 raw-results.json으로 canary 이미지만 만든다 (예: baseline canary 준비)
- * --all          (--step canary와 함께) 고정 canary가 아니라 평가셋 전체를 그린다 (이미지당 약 1분)
+ * --all          고정 canary가 아니라 평가셋 전체를 그린다 (--step canary 또는 run, 이미지당 약 1분)
  * --auto-judge   ①에서 judge 요청이 생기면 멈추지 않고 codex exec로 judge → ③까지 진행한다
  * --step judge   이미 만든 judge 요청으로 codex exec judge → ③ (--judge-model을 주면 그 모델로 실행)
  * --configs      여러 config를 순서대로 ①~③ 실행하고 results/_batch/<name>/summary.md에 후보 비교 그리드를 만든다.
@@ -123,8 +123,9 @@ async function stepRun(config: ExperimentConfig, suite: Suite, args: Args): Prom
   }
 
   if (suite.canary && !args.skipCanary) {
-    console.log(`[canary]    ${suite.canary.ids.length}개 이미지 (같은 문구는 캐시 재사용)`);
-    await runCanary(raw, suite);
+    const ids = args.all ? raw.results.map((r) => r.id) : undefined;
+    console.log(`[canary]    ${(ids ?? suite.canary.ids).length}개 이미지 (같은 문구는 캐시 재사용)`);
+    await runCanary(raw, suite, ids);
   }
 
   if (!suite.judge) return true;
@@ -273,7 +274,7 @@ async function runOne(args: Args): Promise<BatchEntry | null> {
   const config = loadConfig(args.config);
   const suite = getSuite(config.experiment);
 
-  if (args.all && args.step !== "canary") throw new Error("--all은 --step canary와 함께 쓴다");
+  if (args.all && args.step !== "canary" && args.step !== "run") throw new Error("--all은 --step canary 또는 run과 함께 쓴다");
   if (args.step === "canary") {
     const raw = loadRawResults(config.version);
     const ids = args.all ? raw.results.map((r) => r.id) : undefined;
