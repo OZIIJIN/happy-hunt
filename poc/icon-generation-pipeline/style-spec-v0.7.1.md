@@ -124,8 +124,10 @@ v0.7.1-a Style Spec (현재 `FIXED_STYLE_SPEC` → 강화)
 1. `v0.7.1-b.txt` 작성 (개발자) → a / b 문구 확정
 2. ~~구현: Style Spec 파일화, style suite~~ → 완료 (`generate-icons.ts` `styleSpec` 인자 / `parseStyleSpec`, `suites/icon-style.ts`, `configs/icon-style-v0.7.1-a/b.json`)
 3. 실행 → 그리드 → 개발자 판단 → `eval-results-v0.7.1-a-b.md`
-4. **현재 baseline: `v0.7.1-d-zimage-name`** (결정: 2026-11-25) — Style Spec d + Z-Image Turbo + Subject에 이름만.
+4. **현재 baseline: `v0.7.1-m-zimage`** (결정: 2026-11-26) — 크레용 Style Spec m + Z-Image Turbo + icon_subject.
    경과: a / b / c (klein 4B) → c 모델 비교 ([`eval-results-v0.7.1-c-models.md`](eval-results-v0.7.1-c-models.md))
    → d ([`eval-results-v0.7.1-d-zimage.md`](eval-results-v0.7.1-d-zimage.md))
    → 이름만 ([`eval-results-v0.7.1-d-zimage-name.md`](eval-results-v0.7.1-d-zimage-name.md)). 남은 문제: 고드름 / 수영, 고유색 없는 사물의 칙칙한 색
+   → 스타일 비교 e / f ([`eval-results-v0.7.1-e-f-zimage.md`](eval-results-v0.7.1-e-f-zimage.md)) → f 40개 ([`eval-results-v0.7.1-f-zimage-40.md`](eval-results-v0.7.1-f-zimage-40.md))
+   → 손맛 / 외곽선 / 색 g ~ m ([`eval-results-v0.7.1-g-m-zimage.md`](eval-results-v0.7.1-g-m-zimage.md)). 남은 문제: 일정한 외곽선, 고유색 없는 사물의 초록 쏠림
 5. 이후: 실제 도감 화면(여러 아이콘이 쌓인 그리드)에서 매력 검증

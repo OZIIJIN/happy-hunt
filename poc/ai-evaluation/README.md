@@ -78,7 +78,7 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
 Style Spec 실험용. gemma를 다시 돌리지 않고 `options.icon_subject_from`(예: `v0.7.0-s11`)의 icon_subject를 그대로 쓰고,
 `config.prompt`의 Style Spec 파일(`prompts/icon-style/<버전>.txt`, 한 줄에 구절 하나, `#` 주석)로 canary만 그린다. judge 없음 — 판단은 개발자.
 파이프라인 기본 Style Spec은 아직 `prompts/icon-style/v0.6.3-s1.txt`(= `generate-icons.ts` `FIXED_STYLE_SPEC`). 개요: `poc/icon-generation-pipeline/style-spec-v0.7.1.md`.
-icon-style 실험의 baseline은 **v0.7.1-d-zimage-name** (Style Spec d + Z-Image Turbo + 이름만, 결정: 2026-11-25).
+icon-style 실험의 baseline은 **v0.7.1-m-zimage** (크레용 Style Spec m + Z-Image Turbo + icon_subject, 결정: 2026-11-26).
 
 - `options.render_model`: 이미지 모델 교체 (`{command, model, quantization, steps, guidance, extraArgs}`, 없으면 FLUX.2 klein 4B).
 - `options.subject_source: "name_en"`: icon_subject 대신 s11의 영어 이름만 그린다.
@@ -255,6 +255,13 @@ poc/ai-evaluation/
   | v0.7.1-e-zimage | Z-Image Turbo / icon_subject | 32x32 픽셀. 격자 통일감 좋음, 노을 / 별똥별 개선, 책 깨짐, 카페 얼굴 | 보류 |
   | v0.7.1-f-zimage | Z-Image Turbo / icon_subject | 왁스 크레용. 노을 / 책 / 김치찌개 맞게 읽힘, 선이 얇음, 별똥별 얼굴 | d / e / f 중 가장 나음 → 40개 확인 |
   | v0.7.1-f-zimage-40 | Z-Image Turbo / icon_subject | f 40개. 캐릭터 / 사람 3개(요가, 낚시, 별똥별), 깨짐은 icon_subject 문구 / 장소 ↔ 물건 겹침. 외곽선 불일치 5개 | 개발자 만족 (외곽선 통일 남음) |
+  | v0.7.1-g-zimage | Z-Image Turbo / icon_subject | 거친 손맛 (과슈 / 색연필, 색 면 경계, 흙빛 색). 질감 생김, 베이지 / 회색 쏠림 (책, 우산, 달, 고드름) | 폐기 (크레용이 아님) |
+  | v0.7.1-h-zimage | Z-Image Turbo / icon_subject | g에서 `Simple flat color blocks` 제거. g와 거의 같음, 케이크 외곽선 그대로 | 폐기 |
+  | v0.7.1-i-zimage | — | 질감 단어를 첫 줄 앞으로 (과슈 / 색연필) | 이미지 전 중단 |
+  | v0.7.1-j-zimage | Z-Image Turbo / icon_subject | h를 크레용으로 + 질감 앞. 외곽선 다시 굵어짐, 별똥별 동물 캐릭터 | — |
+  | v0.7.1-k-zimage | Z-Image Turbo / icon_subject | j에서 외곽선을 들쭉날쭉한 크레용 선으로. 선이 오히려 진해짐 | 3장에서 중단 (외곽선은 문구로 해결 안 됨) |
+  | v0.7.1-l-zimage | Z-Image Turbo / icon_subject | j의 흙빛 색 줄 → 중간 명도 + 아이템마다 다른 색. 베이지 쏠림 해소, 별똥별 캐릭터 사라짐, 초록 쏠림 | — |
+  | v0.7.1-m-zimage | Z-Image Turbo / icon_subject | l의 색 줄에서 natural 제거. l과 거의 같음, 우산만 여러 색 조각 | **채택, 새 baseline** |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
