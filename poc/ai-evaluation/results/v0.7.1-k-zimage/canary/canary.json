@@ -1,0 +1,38 @@
+[
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book, open book",
+    "image": "canary/icon-002.png",
+    "cached": false
+  },
+  {
+    "id": "icon-003",
+    "input": {
+      "id": "icon-003",
+      "name": "강아지",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Dog head",
+    "image": "canary/icon-003.png",
+    "cached": false
+  },
+  {
+    "id": "icon-001",
+    "input": {
+      "id": "icon-001",
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Strawberry Cake, Layered cake with strawberry slices",
+    "image": "canary/icon-001.png",
+    "cached": false
+  }
+]
