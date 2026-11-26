@@ -57,3 +57,5 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # icon-generation-pipeline POC: mflux 실행용 Python 가상환경
 poc/icon-generation-pipeline/.venv/
+
+poc/icon-generation-pipeline/references/v0.7.1-crayon/
