@@ -58,6 +58,14 @@ v0.7.1은 이 상태의 icon_subject를 입력으로 고정하고 시작한다. 
 v0.7.1에서 주의할 점: Style Spec 결과를 볼 때 위 항목(보름달 / 고드름 / 은하수의 문구 문제 등)은 **스타일 실패로 세지 않는다** — 원인이 icon_subject에 있다.
 반대로 크림 파스타 / 바다 / 군고구마처럼 FLUX 쪽 실패는 Style Spec으로 좋아지거나 나빠질 수 있으니 따로 본다.
 
+**v0.7.1에서 생긴 Known Issue**
+
+- **크레용 스타일의 외곽선이 균일하다** (해결하지 않고 둔다, 2026-11-26).
+  레퍼런스처럼 색 면만으로 경계가 생기는 손그림을 원했지만, 외곽선을 지시하지 않아도 갈색 / 검정 선이 생긴다.
+  케이크 / 냄비 / 컵 / 달처럼 가장자리가 형태를 정하는 사물은 어떤 문구에서도 깔끔한 선이 남았다.
+  시도: 색 면 경계 문구(g / h), 재료 단어 바꾸기(과슈 → 크레용, j), 들쭉날쭉한 크레용 선 지시(k, 선이 오히려 진해짐).
+  → Style Spec 문구로는 줄일 수 없었다. 상세: [`eval-results-v0.7.1-g-m-zimage.md`](eval-results-v0.7.1-g-m-zimage.md)
+
 ## 3. 질문을 바꾼다
 
 | | 이전 (v0.6.1 Style Spec) | 지금 (v0.7.1) |
@@ -129,5 +137,5 @@ v0.7.1-a Style Spec (현재 `FIXED_STYLE_SPEC` → 강화)
    → d ([`eval-results-v0.7.1-d-zimage.md`](eval-results-v0.7.1-d-zimage.md))
    → 이름만 ([`eval-results-v0.7.1-d-zimage-name.md`](eval-results-v0.7.1-d-zimage-name.md)). 남은 문제: 고드름 / 수영, 고유색 없는 사물의 칙칙한 색
    → 스타일 비교 e / f ([`eval-results-v0.7.1-e-f-zimage.md`](eval-results-v0.7.1-e-f-zimage.md)) → f 40개 ([`eval-results-v0.7.1-f-zimage-40.md`](eval-results-v0.7.1-f-zimage-40.md))
-   → 손맛 / 외곽선 / 색 g ~ m ([`eval-results-v0.7.1-g-m-zimage.md`](eval-results-v0.7.1-g-m-zimage.md)). 남은 문제: 일정한 외곽선, 고유색 없는 사물의 초록 쏠림
+   → 손맛 / 외곽선 / 색 g ~ m ([`eval-results-v0.7.1-g-m-zimage.md`](eval-results-v0.7.1-g-m-zimage.md)). 남은 문제: 고유색 없는 사물의 초록 쏠림 (일정한 외곽선은 known issue)
 5. 이후: 실제 도감 화면(여러 아이콘이 쌓인 그리드)에서 매력 검증
