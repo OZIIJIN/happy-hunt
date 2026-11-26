@@ -254,6 +254,7 @@ poc/ai-evaluation/
   | v0.7.1-d-zimage-name | Z-Image Turbo / 이름만 | 사물 6개 이름만으로 충분, 보름달 / 별똥별 / 우산 개선. 고드름(번역) / 수영(활동) 실패 | **채택, 새 baseline** |
   | v0.7.1-e-zimage | Z-Image Turbo / icon_subject | 32x32 픽셀. 격자 통일감 좋음, 노을 / 별똥별 개선, 책 깨짐, 카페 얼굴 | 보류 |
   | v0.7.1-f-zimage | Z-Image Turbo / icon_subject | 왁스 크레용. 노을 / 책 / 김치찌개 맞게 읽힘, 선이 얇음, 별똥별 얼굴 | d / e / f 중 가장 나음 → 40개 확인 |
+  | v0.7.1-f-zimage-40 | Z-Image Turbo / icon_subject | f 40개. 캐릭터 / 사람 3개(요가, 낚시, 별똥별), 깨짐은 icon_subject 문구 / 장소 ↔ 물건 겹침. 외곽선 불일치 5개 | 개발자 만족 (외곽선 통일 남음) |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
