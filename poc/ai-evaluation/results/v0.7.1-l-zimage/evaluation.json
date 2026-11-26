@@ -1,0 +1,1925 @@
+{
+  "config": {
+    "experiment": "icon-style",
+    "version": "v0.7.1-l-zimage",
+    "baseline": "v0.7.1-j-zimage",
+    "model": "z-image-turbo (mflux-save q8 ~/models/z-image-turbo-q8, 9 steps, seed 42)",
+    "temperature": 0,
+    "prompt": "prompts/icon-style/v0.7.1-l.txt",
+    "dataset": "datasets/icon-subject-40.json",
+    "options": {
+      "icon_subject_from": "v0.7.0-s11",
+      "render_model": {
+        "command": "mflux-generate-z-image-turbo",
+        "model": "/Users/seoyejin/models/z-image-turbo-q8",
+        "quantization": null,
+        "steps": 9,
+        "guidance": null,
+        "extraArgs": [
+          "--base-model",
+          "z-image-turbo"
+        ]
+      }
+    }
+  },
+  "baseline": "v0.7.1-j-zimage",
+  "baseline_judged": true,
+  "judge": null,
+  "metrics": [
+    {
+      "key": "json_success",
+      "label": "JSON Success",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "rule_violation",
+      "label": "Rule Violation",
+      "value": 0,
+      "unit": "%",
+      "higherIsBetter": false,
+      "gate": true
+    },
+    {
+      "key": "check_has_icon_subject",
+      "label": "  └ has_icon_subject",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "latency_p50",
+      "label": "Latency p50",
+      "value": 0,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "latency_max",
+      "label": "Latency max",
+      "value": 0,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "prompt_tokens",
+      "label": "Prompt tokens (합계)",
+      "value": 0,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "output_tokens",
+      "label": "Output tokens (합계)",
+      "value": 0,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    }
+  ],
+  "comparison": {
+    "verdict": "PASS",
+    "counts": {
+      "improved": 0,
+      "same": 40,
+      "regressed": 0,
+      "changed": 0
+    },
+    "worse_gate_metrics": [],
+    "items": [
+      {
+        "id": "icon-001",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-002",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-003",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-004",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-005",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-006",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-007",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-008",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-009",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-010",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-011",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-012",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-013",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-014",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-015",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-016",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-017",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-018",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-019",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-020",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-021",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-022",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-023",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-024",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-025",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-026",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-027",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-028",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-029",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-030",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-031",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-032",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-033",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-034",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-035",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-036",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-037",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-038",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-039",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-040",
+        "change": "same",
+        "details": []
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Strawberry Cake",
+        "visual_structure": "Layered cake with strawberry slices",
+        "icon_subject_base": "Strawberry Cake, Layered cake with strawberry slices",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Book",
+        "visual_structure": "open book",
+        "icon_subject_base": "Book, open book",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunset",
+        "icon_subject_base": "Setting sun silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "representative_motif": "Pool",
+        "icon_subject_base": "Pool",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-006",
+      "input": {
+        "id": "icon-006",
+        "name": "김치찌개",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Kimchi Stew",
+        "visual_structure": "Pot with bubbling stew",
+        "icon_subject_base": "Kimchi Stew, Pot with bubbling stew",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-007",
+      "input": {
+        "id": "icon-007",
+        "name": "초코 아이스크림",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Chocolate Ice Cream",
+        "visual_structure": "Cone with scoop",
+        "icon_subject_base": "Chocolate Ice Cream, Cone with scoop",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-008",
+      "input": {
+        "id": "icon-008",
+        "name": "팥빙수",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Red Bean Ice",
+        "visual_structure": "Bowl with ice and red beans",
+        "icon_subject_base": "Red Bean Ice, Bowl with ice and red beans",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-009",
+      "input": {
+        "id": "icon-009",
+        "name": "크림 파스타",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Cream Pasta",
+        "visual_structure": "Pasta swirl with a cream sauce drip",
+        "icon_subject_base": "Cream Pasta, Pasta swirl with a cream sauce drip",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-010",
+      "input": {
+        "id": "icon-010",
+        "name": "생일 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Birthday Cake",
+        "visual_structure": "Layered cake with candles",
+        "icon_subject_base": "Birthday Cake, Layered cake with candles",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-011",
+      "input": {
+        "id": "icon-011",
+        "name": "꽃다발",
+        "category": "OBJECT",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Bouquet",
+        "visual_structure": "Hand with flowers",
+        "icon_subject_base": "Bouquet, Hand with flowers",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-012",
+      "input": {
+        "id": "icon-012",
+        "name": "보름달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Full Moon",
+        "icon_subject_base": "Circle with crescent moon arc",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-013",
+      "input": {
+        "id": "icon-013",
+        "name": "초승달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Half Moon",
+        "icon_subject_base": "Crescent Moon",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-014",
+      "input": {
+        "id": "icon-014",
+        "name": "단풍",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Autumn Maple",
+        "icon_subject_base": "Maple leaf silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-015",
+      "input": {
+        "id": "icon-015",
+        "name": "새싹",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sprout",
+        "icon_subject_base": "Tiny green shoot with two leaves",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Ice Crystal",
+        "icon_subject_base": "Frozen geometric shard",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-017",
+      "input": {
+        "id": "icon-017",
+        "name": "군고구마",
+        "category": "FOOD",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Sweet Potato",
+        "visual_structure": "Round, halved",
+        "icon_subject_base": "Sweet Potato, Round, halved",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-018",
+      "input": {
+        "id": "icon-018",
+        "name": "일출",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunrise",
+        "icon_subject_base": "Rising sun silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-019",
+      "input": {
+        "id": "icon-019",
+        "name": "무지개",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Rainbow",
+        "icon_subject_base": "Arched band of color",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-020",
+      "input": {
+        "id": "icon-020",
+        "name": "첫눈",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "First Snow",
+        "icon_subject_base": "Falling Snowflake",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-021",
+      "input": {
+        "id": "icon-021",
+        "name": "별똥별",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shooting Star",
+        "icon_subject_base": "Falling star streak",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-022",
+      "input": {
+        "id": "icon-022",
+        "name": "소나기",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shower Cloud",
+        "icon_subject_base": "Cumulus cloud with raindrops",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-023",
+      "input": {
+        "id": "icon-023",
+        "name": "은하수",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Milky Way",
+        "icon_subject_base": "Spiral galaxy silhouette",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-024",
+      "input": {
+        "id": "icon-024",
+        "name": "요가",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Yoga",
+        "representative_motif": "yoga mat",
+        "icon_subject_base": "yoga mat",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-025",
+      "input": {
+        "id": "icon-025",
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Cycling",
+        "representative_motif": "bicycle wheel",
+        "icon_subject_base": "bicycle wheel",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-026",
+      "input": {
+        "id": "icon-026",
+        "name": "낚시",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Fishing",
+        "representative_motif": "Fishing rod",
+        "icon_subject_base": "Fishing rod",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-027",
+      "input": {
+        "id": "icon-027",
+        "name": "볼링",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Bowling",
+        "representative_motif": "Bowling ball",
+        "icon_subject_base": "Bowling ball",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "representative_motif": "Pencil",
+        "icon_subject_base": "Pencil",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "representative_motif": "Ski boot",
+        "icon_subject_base": "Ski boot",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-030",
+      "input": {
+        "id": "icon-030",
+        "name": "카페",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cafe",
+        "representative_motif": "Coffee cup",
+        "icon_subject_base": "Coffee cup",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-031",
+      "input": {
+        "id": "icon-031",
+        "name": "바다",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Sea",
+        "representative_motif": "Wave",
+        "icon_subject_base": "Wave",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-032",
+      "input": {
+        "id": "icon-032",
+        "name": "놀이공원",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Amusement Park",
+        "representative_motif": "Ferris wheel",
+        "icon_subject_base": "Ferris wheel",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-033",
+      "input": {
+        "id": "icon-033",
+        "name": "도서관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Library",
+        "representative_motif": "Open Book",
+        "icon_subject_base": "Open Book",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-034",
+      "input": {
+        "id": "icon-034",
+        "name": "영화관",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Cinema",
+        "representative_motif": "Cinema screen",
+        "icon_subject_base": "Cinema screen",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-035",
+      "input": {
+        "id": "icon-035",
+        "name": "고양이",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Cat",
+        "icon_subject_base": "Cat head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-036",
+      "input": {
+        "id": "icon-036",
+        "name": "햄스터",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Hamster",
+        "icon_subject_base": "Hamster head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-037",
+      "input": {
+        "id": "icon-037",
+        "name": "우산",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Umbrella",
+        "visual_structure": "Closed umbrella shape",
+        "icon_subject_base": "Umbrella, Closed umbrella shape",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-038",
+      "input": {
+        "id": "icon-038",
+        "name": "운동화",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Sneakers",
+        "visual_structure": "Shoe outline",
+        "icon_subject_base": "Sneakers, Shoe outline",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-039",
+      "input": {
+        "id": "icon-039",
+        "name": "커피",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Coffee",
+        "visual_structure": "cup",
+        "icon_subject_base": "Coffee, cup",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-040",
+      "input": {
+        "id": "icon-040",
+        "name": "사과",
+        "category": "FOOD",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Apple",
+        "visual_structure": "Round fruit",
+        "icon_subject_base": "Apple, Round fruit",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Rough grainy wax crayon illustration with a naive hand-drawn feel, Softly rounded organic shapes, Compact and slightly chubby proportions, Shapes formed only by solid color fills, edges created by the fill itself, Rough, grainy, uneven crayon edges with a visible hand-made feel, Visible waxy crayon strokes and grainy texture inside each color area, Slightly patchy color coverage with tiny gaps of paper showing through, Inner details drawn with a darker shade of the same color, Slightly wobbly, imperfect naive shapes, Soft natural colors that match the real object, Muted natural colors at medium brightness, each object keeping its own distinct hue, Small harmonious color palette, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "/Users/seoyejin/models/z-image-turbo-q8",
+          "quantization": null,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo"
+          ]
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    }
+  ]
+}
