@@ -262,6 +262,7 @@ poc/ai-evaluation/
   | v0.7.1-k-zimage | Z-Image Turbo / icon_subject | j에서 외곽선을 들쭉날쭉한 크레용 선으로. 선이 오히려 진해짐 | 3장에서 중단 (외곽선은 문구로 해결 안 됨) |
   | v0.7.1-l-zimage | Z-Image Turbo / icon_subject | j의 흙빛 색 줄 → 중간 명도 + 아이템마다 다른 색. 베이지 쏠림 해소, 별똥별 캐릭터 사라짐, 초록 쏠림 | — |
   | v0.7.1-m-zimage | Z-Image Turbo / icon_subject | l의 색 줄에서 natural 제거. l과 거의 같음, 우산만 여러 색 조각 | **채택, 새 baseline** |
+  | v0.7.1-m-zimage-40 | Z-Image Turbo / icon_subject | m 40개. 탁한 색 / 질감은 레퍼런스에 가까움, 초록 쏠림이 고유색 대상까지 퍼짐(무지개, 첫눈, 초승달, 사과), 도서관 글자. 캐릭터 / 사람 1개(낚시) | — |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
