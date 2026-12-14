@@ -1,0 +1,12 @@
+[
+  {"id": "icon-002", "name": "책", "category": "OBJECT", "group": "basic"},
+  {"id": "icon-005", "name": "수영", "category": "ACTIVITY", "group": "activity"},
+  {"id": "icon-019", "name": "무지개", "category": "NATURE", "group": "time_phenomenon"},
+  {"id": "icon-024", "name": "요가", "category": "ACTIVITY", "group": "activity"},
+  {"id": "icon-027", "name": "볼링", "category": "ACTIVITY", "group": "activity"},
+  {"id": "icon-031", "name": "바다", "category": "PLACE", "group": "place"},
+  {"id": "icon-035", "name": "고양이", "category": "ANIMAL", "group": "basic"},
+  {"id": "icon-037", "name": "우산", "category": "OBJECT", "group": "basic"},
+  {"id": "icon-038", "name": "운동화", "category": "OBJECT", "group": "basic"},
+  {"id": "icon-040", "name": "사과", "category": "FOOD", "group": "basic"}
+]

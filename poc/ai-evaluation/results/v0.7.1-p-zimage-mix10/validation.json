@@ -1,0 +1,82 @@
+[
+  {
+    "id": "icon-002",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-005",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-019",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-024",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-027",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-031",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-035",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-037",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-038",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-040",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  }
+]

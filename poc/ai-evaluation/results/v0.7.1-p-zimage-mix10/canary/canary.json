@@ -1,0 +1,122 @@
+[
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book, open book",
+    "image": "canary/icon-002.png",
+    "cached": false
+  },
+  {
+    "id": "icon-005",
+    "input": {
+      "id": "icon-005",
+      "name": "수영",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Pool",
+    "image": "canary/icon-005.png",
+    "cached": false
+  },
+  {
+    "id": "icon-019",
+    "input": {
+      "id": "icon-019",
+      "name": "무지개",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Arched band of color",
+    "image": "canary/icon-019.png",
+    "cached": false
+  },
+  {
+    "id": "icon-024",
+    "input": {
+      "id": "icon-024",
+      "name": "요가",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "yoga mat",
+    "image": "canary/icon-024.png",
+    "cached": false
+  },
+  {
+    "id": "icon-027",
+    "input": {
+      "id": "icon-027",
+      "name": "볼링",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Bowling ball",
+    "image": "canary/icon-027.png",
+    "cached": false
+  },
+  {
+    "id": "icon-031",
+    "input": {
+      "id": "icon-031",
+      "name": "바다",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Wave",
+    "image": "canary/icon-031.png",
+    "cached": false
+  },
+  {
+    "id": "icon-035",
+    "input": {
+      "id": "icon-035",
+      "name": "고양이",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Cat head",
+    "image": "canary/icon-035.png",
+    "cached": false
+  },
+  {
+    "id": "icon-037",
+    "input": {
+      "id": "icon-037",
+      "name": "우산",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Umbrella, Closed umbrella shape",
+    "image": "canary/icon-037.png",
+    "cached": false
+  },
+  {
+    "id": "icon-038",
+    "input": {
+      "id": "icon-038",
+      "name": "운동화",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Sneakers, Shoe outline",
+    "image": "canary/icon-038.png",
+    "cached": false
+  },
+  {
+    "id": "icon-040",
+    "input": {
+      "id": "icon-040",
+      "name": "사과",
+      "category": "FOOD",
+      "group": "basic"
+    },
+    "output": "Apple, Round fruit",
+    "image": "canary/icon-040.png",
+    "cached": false
+  }
+]
