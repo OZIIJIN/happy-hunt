@@ -1,0 +1,12 @@
+[
+  {"id": "icon-002", "name": "책", "category": "OBJECT", "group": "basic"},
+  {"id": "icon-012", "name": "보름달", "category": "NATURE", "group": "state"},
+  {"id": "icon-013", "name": "초승달", "category": "NATURE", "group": "state"},
+  {"id": "icon-015", "name": "새싹", "category": "NATURE", "group": "state"},
+  {"id": "icon-019", "name": "무지개", "category": "NATURE", "group": "time_phenomenon"},
+  {"id": "icon-020", "name": "첫눈", "category": "NATURE", "group": "time_phenomenon"},
+  {"id": "icon-021", "name": "별똥별", "category": "NATURE", "group": "time_phenomenon"},
+  {"id": "icon-026", "name": "낚시", "category": "ACTIVITY", "group": "activity"},
+  {"id": "icon-029", "name": "스키", "category": "ACTIVITY", "group": "activity"},
+  {"id": "icon-038", "name": "운동화", "category": "OBJECT", "group": "basic"}
+]
