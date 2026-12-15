@@ -78,7 +78,7 @@ npm run ai-eval -- --config icon-subject-v0.7.0-s3 --step report --judge-model <
 Style Spec 실험용. gemma를 다시 돌리지 않고 `options.icon_subject_from`(예: `v0.7.0-s11`)의 icon_subject를 그대로 쓰고,
 `config.prompt`의 Style Spec 파일(`prompts/icon-style/<버전>.txt`, 한 줄에 구절 하나, `#` 주석)로 canary만 그린다. judge 없음 — 판단은 개발자.
 파이프라인 기본 Style Spec은 아직 `prompts/icon-style/v0.6.3-s1.txt`(= `generate-icons.ts` `FIXED_STYLE_SPEC`). 개요: `poc/icon-generation-pipeline/style-spec-v0.7.1.md`.
-icon-style 실험의 baseline은 **v0.7.1-m-zimage** (크레용 Style Spec m + Z-Image Turbo + icon_subject, 결정: 2026-11-26).
+icon-style 실험의 baseline은 **v0.7.2-a-zimage-40** (공통 Style Spec v0.7.2-a + Z-Image Turbo + icon_subject, 결정: 2026-12-15). 이전 baseline: v0.7.1-m-zimage (2026-11-26).
 
 - `options.render_model`: 이미지 모델 교체 (`{command, model, quantization, steps, guidance, extraArgs}`, 없으면 FLUX.2 klein 4B).
 - `options.subject_source: "name_en"`: icon_subject 대신 s11의 영어 이름만 그린다.
@@ -271,6 +271,8 @@ poc/ai-evaluation/
   | v0.7.1-r-zimage-color17 | Z-Image Turbo / icon_subject | q의 색 줄 → dusty 색 이름 팔레트. 채도 0.30(레퍼런스 수준), 대신 분홍 / 베이지 / 회색 쏠림, 넓은 면이 팔레트 색으로 채워져 형태 붕괴(요가, 별똥별, 달, 바다), 낚시 얼굴 캐릭터 | — |
   | v0.7.1-s-zimage-color17 | Z-Image Turbo / icon_subject | r의 `Small harmonious color palette` → 사물마다 한 색. r과 거의 같음, 책에 고양이 얼굴 | — |
   | v0.7.1-t-zimage-color17 | Z-Image Turbo / icon_subject | s의 팔레트 줄 → `its own real color, slightly dusty`. 형태 / 고유색 회복, 채도 0.54로 복귀, 고유색 없는 사물의 색 섞임 남음. r ~ t 결과: `eval-results-v0.7.1-r-t-zimage.md` | 다음 실험의 기준 (baseline은 m) |
+  | v0.7.2-a-zimage-color17 | Z-Image Turbo / icon_subject | t 기준 공통 Style Spec 전면 수정(질감 / 외곽선 / 평면 / 형태). muted / sticker / cozy / diary 등 제외. 별똥별 / 낚시 형태 좋아짐, 외곽선 / 명암 / 채도 그대로 | — |
+  | v0.7.2-a-zimage-40 | Z-Image Turbo / icon_subject | v0.7.2-a 40개. m 대비 초록 쏠림 대폭 감소(초승달 / 무지개 / 첫눈 일부 남음), 채도 0.34 → 0.52, 색 섞임 / 외곽선 / 명암 남음. 결과: `poc/icon-generation-pipeline/eval-results-v0.7.2-a-zimage.md` | **채택, 새 baseline** |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 

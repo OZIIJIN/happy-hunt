@@ -143,7 +143,7 @@ v0.7.1-a Style Spec (현재 `FIXED_STYLE_SPEC` → 강화)
 1. `v0.7.1-b.txt` 작성 (개발자) → a / b 문구 확정
 2. ~~구현: Style Spec 파일화, style suite~~ → 완료 (`generate-icons.ts` `styleSpec` 인자 / `parseStyleSpec`, `suites/icon-style.ts`, `configs/icon-style-v0.7.1-a/b.json`)
 3. 실행 → 그리드 → 개발자 판단 → `eval-results-v0.7.1-a-b.md`
-4. **현재 baseline: `v0.7.1-m-zimage`** (결정: 2026-11-26) — 크레용 Style Spec m + Z-Image Turbo + icon_subject.
+4. **현재 baseline: `v0.7.2-a-zimage-40`** (결정: 2026-12-15) — 공통 Style Spec v0.7.2-a + Z-Image Turbo + icon_subject. 결과: [`eval-results-v0.7.2-a-zimage.md`](eval-results-v0.7.2-a-zimage.md). 이전 baseline: `v0.7.1-m-zimage` (2026-11-26).
    경과: a / b / c (klein 4B) → c 모델 비교 ([`eval-results-v0.7.1-c-models.md`](eval-results-v0.7.1-c-models.md))
    → d ([`eval-results-v0.7.1-d-zimage.md`](eval-results-v0.7.1-d-zimage.md))
    → 이름만 ([`eval-results-v0.7.1-d-zimage-name.md`](eval-results-v0.7.1-d-zimage-name.md)). 남은 문제: 고드름 / 수영, 고유색 없는 사물의 칙칙한 색
