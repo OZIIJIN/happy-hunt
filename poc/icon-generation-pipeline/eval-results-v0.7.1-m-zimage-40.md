@@ -97,6 +97,7 @@ f의 `Pastel colors with moderate saturation`을 m의 `Muted colors at medium br
   3. 고유색이 없는 사물(책, 우산, 요가 매트)의 기본색을 icon_subject에서 정하기 (icon_subject 동결을 다시 여는 결정이 필요)
 - 색 줄을 바꿀 때는 canary 12개만으로는 초록 쏠림이 잘 안 보였으니, 무지개 / 첫눈 / 초승달 / 사과도 같이 확인한다.
 
-## 5. 개발자 판단
+## 5. 개발자 판단 (2026-12-15)
 
-- (대기)
+- 초록 쏠림은 반드시 해결해야 할 문제다.
+- baseline은 m을 그대로 유지한다.
