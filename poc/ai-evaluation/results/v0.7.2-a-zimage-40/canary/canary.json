@@ -1,0 +1,482 @@
+[
+  {
+    "id": "icon-001",
+    "input": {
+      "id": "icon-001",
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Strawberry Cake, Layered cake with strawberry slices",
+    "image": "canary/icon-001.png",
+    "cached": false
+  },
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book, open book",
+    "image": "canary/icon-002.png",
+    "cached": true
+  },
+  {
+    "id": "icon-003",
+    "input": {
+      "id": "icon-003",
+      "name": "강아지",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Dog head",
+    "image": "canary/icon-003.png",
+    "cached": false
+  },
+  {
+    "id": "icon-004",
+    "input": {
+      "id": "icon-004",
+      "name": "노을",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Setting sun silhouette",
+    "image": "canary/icon-004.png",
+    "cached": false
+  },
+  {
+    "id": "icon-005",
+    "input": {
+      "id": "icon-005",
+      "name": "수영",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Pool",
+    "image": "canary/icon-005.png",
+    "cached": true
+  },
+  {
+    "id": "icon-006",
+    "input": {
+      "id": "icon-006",
+      "name": "김치찌개",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Kimchi Stew, Pot with bubbling stew",
+    "image": "canary/icon-006.png",
+    "cached": false
+  },
+  {
+    "id": "icon-007",
+    "input": {
+      "id": "icon-007",
+      "name": "초코 아이스크림",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Chocolate Ice Cream, Cone with scoop",
+    "image": "canary/icon-007.png",
+    "cached": false
+  },
+  {
+    "id": "icon-008",
+    "input": {
+      "id": "icon-008",
+      "name": "팥빙수",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Red Bean Ice, Bowl with ice and red beans",
+    "image": "canary/icon-008.png",
+    "cached": false
+  },
+  {
+    "id": "icon-009",
+    "input": {
+      "id": "icon-009",
+      "name": "크림 파스타",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Cream Pasta, Pasta swirl with a cream sauce drip",
+    "image": "canary/icon-009.png",
+    "cached": false
+  },
+  {
+    "id": "icon-010",
+    "input": {
+      "id": "icon-010",
+      "name": "생일 케이크",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Birthday Cake, Layered cake with candles",
+    "image": "canary/icon-010.png",
+    "cached": false
+  },
+  {
+    "id": "icon-011",
+    "input": {
+      "id": "icon-011",
+      "name": "꽃다발",
+      "category": "OBJECT",
+      "group": "compound"
+    },
+    "output": "Bouquet, Hand with flowers",
+    "image": "canary/icon-011.png",
+    "cached": false
+  },
+  {
+    "id": "icon-012",
+    "input": {
+      "id": "icon-012",
+      "name": "보름달",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Circle with crescent moon arc",
+    "image": "canary/icon-012.png",
+    "cached": true
+  },
+  {
+    "id": "icon-013",
+    "input": {
+      "id": "icon-013",
+      "name": "초승달",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Crescent Moon",
+    "image": "canary/icon-013.png",
+    "cached": true
+  },
+  {
+    "id": "icon-014",
+    "input": {
+      "id": "icon-014",
+      "name": "단풍",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Maple leaf silhouette",
+    "image": "canary/icon-014.png",
+    "cached": false
+  },
+  {
+    "id": "icon-015",
+    "input": {
+      "id": "icon-015",
+      "name": "새싹",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Tiny green shoot with two leaves",
+    "image": "canary/icon-015.png",
+    "cached": true
+  },
+  {
+    "id": "icon-016",
+    "input": {
+      "id": "icon-016",
+      "name": "고드름",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Frozen geometric shard",
+    "image": "canary/icon-016.png",
+    "cached": false
+  },
+  {
+    "id": "icon-017",
+    "input": {
+      "id": "icon-017",
+      "name": "군고구마",
+      "category": "FOOD",
+      "group": "state"
+    },
+    "output": "Sweet Potato, Round, halved",
+    "image": "canary/icon-017.png",
+    "cached": false
+  },
+  {
+    "id": "icon-018",
+    "input": {
+      "id": "icon-018",
+      "name": "일출",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Rising sun silhouette",
+    "image": "canary/icon-018.png",
+    "cached": false
+  },
+  {
+    "id": "icon-019",
+    "input": {
+      "id": "icon-019",
+      "name": "무지개",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Arched band of color",
+    "image": "canary/icon-019.png",
+    "cached": true
+  },
+  {
+    "id": "icon-020",
+    "input": {
+      "id": "icon-020",
+      "name": "첫눈",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Falling Snowflake",
+    "image": "canary/icon-020.png",
+    "cached": true
+  },
+  {
+    "id": "icon-021",
+    "input": {
+      "id": "icon-021",
+      "name": "별똥별",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Falling star streak",
+    "image": "canary/icon-021.png",
+    "cached": true
+  },
+  {
+    "id": "icon-022",
+    "input": {
+      "id": "icon-022",
+      "name": "소나기",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Cumulus cloud with raindrops",
+    "image": "canary/icon-022.png",
+    "cached": false
+  },
+  {
+    "id": "icon-023",
+    "input": {
+      "id": "icon-023",
+      "name": "은하수",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Spiral galaxy silhouette",
+    "image": "canary/icon-023.png",
+    "cached": false
+  },
+  {
+    "id": "icon-024",
+    "input": {
+      "id": "icon-024",
+      "name": "요가",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "yoga mat",
+    "image": "canary/icon-024.png",
+    "cached": true
+  },
+  {
+    "id": "icon-025",
+    "input": {
+      "id": "icon-025",
+      "name": "자전거 타기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "bicycle wheel",
+    "image": "canary/icon-025.png",
+    "cached": false
+  },
+  {
+    "id": "icon-026",
+    "input": {
+      "id": "icon-026",
+      "name": "낚시",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Fishing rod",
+    "image": "canary/icon-026.png",
+    "cached": true
+  },
+  {
+    "id": "icon-027",
+    "input": {
+      "id": "icon-027",
+      "name": "볼링",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Bowling ball",
+    "image": "canary/icon-027.png",
+    "cached": true
+  },
+  {
+    "id": "icon-028",
+    "input": {
+      "id": "icon-028",
+      "name": "그림 그리기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Pencil",
+    "image": "canary/icon-028.png",
+    "cached": false
+  },
+  {
+    "id": "icon-029",
+    "input": {
+      "id": "icon-029",
+      "name": "스키",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Ski boot",
+    "image": "canary/icon-029.png",
+    "cached": true
+  },
+  {
+    "id": "icon-030",
+    "input": {
+      "id": "icon-030",
+      "name": "카페",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Coffee cup",
+    "image": "canary/icon-030.png",
+    "cached": false
+  },
+  {
+    "id": "icon-031",
+    "input": {
+      "id": "icon-031",
+      "name": "바다",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Wave",
+    "image": "canary/icon-031.png",
+    "cached": true
+  },
+  {
+    "id": "icon-032",
+    "input": {
+      "id": "icon-032",
+      "name": "놀이공원",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Ferris wheel",
+    "image": "canary/icon-032.png",
+    "cached": false
+  },
+  {
+    "id": "icon-033",
+    "input": {
+      "id": "icon-033",
+      "name": "도서관",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Open Book",
+    "image": "canary/icon-033.png",
+    "cached": false
+  },
+  {
+    "id": "icon-034",
+    "input": {
+      "id": "icon-034",
+      "name": "영화관",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Cinema screen",
+    "image": "canary/icon-034.png",
+    "cached": false
+  },
+  {
+    "id": "icon-035",
+    "input": {
+      "id": "icon-035",
+      "name": "고양이",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Cat head",
+    "image": "canary/icon-035.png",
+    "cached": true
+  },
+  {
+    "id": "icon-036",
+    "input": {
+      "id": "icon-036",
+      "name": "햄스터",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Hamster head",
+    "image": "canary/icon-036.png",
+    "cached": false
+  },
+  {
+    "id": "icon-037",
+    "input": {
+      "id": "icon-037",
+      "name": "우산",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Umbrella, Closed umbrella shape",
+    "image": "canary/icon-037.png",
+    "cached": true
+  },
+  {
+    "id": "icon-038",
+    "input": {
+      "id": "icon-038",
+      "name": "운동화",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Sneakers, Shoe outline",
+    "image": "canary/icon-038.png",
+    "cached": true
+  },
+  {
+    "id": "icon-039",
+    "input": {
+      "id": "icon-039",
+      "name": "커피",
+      "category": "FOOD",
+      "group": "basic"
+    },
+    "output": "Coffee, cup",
+    "image": "canary/icon-039.png",
+    "cached": false
+  },
+  {
+    "id": "icon-040",
+    "input": {
+      "id": "icon-040",
+      "name": "사과",
+      "category": "FOOD",
+      "group": "basic"
+    },
+    "output": "Apple, Round fruit",
+    "image": "canary/icon-040.png",
+    "cached": true
+  }
+]
