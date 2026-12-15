@@ -263,6 +263,11 @@ poc/ai-evaluation/
   | v0.7.1-l-zimage | Z-Image Turbo / icon_subject | j의 흙빛 색 줄 → 중간 명도 + 아이템마다 다른 색. 베이지 쏠림 해소, 별똥별 캐릭터 사라짐, 초록 쏠림 | — |
   | v0.7.1-m-zimage | Z-Image Turbo / icon_subject | l의 색 줄에서 natural 제거. l과 거의 같음, 우산만 여러 색 조각 | **채택, 새 baseline** |
   | v0.7.1-m-zimage-40 | Z-Image Turbo / icon_subject | m 40개. 탁한 색 / 질감은 레퍼런스에 가까움, 초록 쏠림이 고유색 대상까지 퍼짐(무지개, 첫눈, 초승달, 사과), 도서관 글자. 캐릭터 / 사람 1개(낚시) | — |
+  | v0.7.1-n-zimage-40 | Z-Image Turbo / icon_subject | m의 `Soft natural colors…` → `Colors people commonly associate with each object`. 사과만 노랑으로, 나머지 초록 쏠림 그대로 | — |
+  | v0.7.1-o-zimage-green10 / -40 | Z-Image Turbo / icon_subject | n의 색 줄에서 muted 제거. 초록 쏠림 줄어듦(책, 보름달, 운동화), 대신 채도 0.49로 오르고 한 사물에 여러 색(고양이, 우산, 바다) | — |
+  | v0.7.1-p-zimage-mix10 | Z-Image Turbo / icon_subject | o의 색 줄 → `one or two distinct main colors`. 볼링 / 요가만 정리, 나머지 섞임 그대로 | — |
+  | v0.7.1-q-zimage-40 | Z-Image Turbo / icon_subject | p의 색 줄 앞에 `Low-saturation`. 채도 p보다 조금 낮지만 o 수준(0.50), 섞임 일부 줄어듦, 초승달 / 낚시 / 스키 초록 그대로. n ~ q 결과: `eval-results-v0.7.1-n-q-zimage.md` | — |
+  | v0.7.1-q-zimage-color17 | — | q를 17개로 시작했다가 40개로 바꾸려고 중단 | 이미지 전 중단 |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
