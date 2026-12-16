@@ -973,7 +973,7 @@ icon-generation-quality/
 
 ### E1. 프롬프트 전달 구조
 
-- [ ] E1-1 카테고리 힌트 제거
+- [x] E1-1 카테고리 힌트 제거 — INCONCLUSIVE ([결과](experiment-results-e1.md))
 - [ ] E1-2 프롬프트 포맷 비교
 - [ ] E1-3 프롬프트 길이 비교
 
