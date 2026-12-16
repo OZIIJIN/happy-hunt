@@ -273,6 +273,7 @@ poc/ai-evaluation/
   | v0.7.1-t-zimage-color17 | Z-Image Turbo / icon_subject | s의 팔레트 줄 → `its own real color, slightly dusty`. 형태 / 고유색 회복, 채도 0.54로 복귀, 고유색 없는 사물의 색 섞임 남음. r ~ t 결과: `eval-results-v0.7.1-r-t-zimage.md` | 다음 실험의 기준 (baseline은 m) |
   | v0.7.2-a-zimage-color17 | Z-Image Turbo / icon_subject | t 기준 공통 Style Spec 전면 수정(질감 / 외곽선 / 평면 / 형태). muted / sticker / cozy / diary 등 제외. 별똥별 / 낚시 형태 좋아짐, 외곽선 / 명암 / 채도 그대로 | — |
   | v0.7.2-a-zimage-40 | Z-Image Turbo / icon_subject | v0.7.2-a 40개. m 대비 초록 쏠림 대폭 감소(초승달 / 무지개 / 첫눈 일부 남음), 채도 0.34 → 0.52, 색 섞임 / 외곽선 / 명암 남음. 결과: `poc/icon-generation-pipeline/eval-results-v0.7.2-a-zimage.md` | **채택, 새 baseline** |
+  | v0.7.2-b-zimage-40 | Z-Image Turbo / icon_subject | a 기준 형태 단순화(pictogram / 1 to 4 shapes / symbolic). 초승달 / 무지개 초록 쏠림 해결, 단순화 효과 작음, 요가 / 바다 / 자전거 / 도서관이 기호 / 글자로 그려짐, 채도 0.57. 결과: `poc/icon-generation-pipeline/eval-results-v0.7.2-b-zimage.md` | — |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
