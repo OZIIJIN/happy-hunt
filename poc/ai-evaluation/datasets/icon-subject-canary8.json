@@ -1,0 +1,10 @@
+[
+  {"id": "icon-003", "name": "강아지", "category": "ANIMAL", "group": "basic"},
+  {"id": "icon-006", "name": "김치찌개", "category": "FOOD", "group": "compound"},
+  {"id": "icon-013", "name": "초승달", "category": "NATURE", "group": "state"},
+  {"id": "icon-024", "name": "요가", "category": "ACTIVITY", "group": "activity"},
+  {"id": "icon-031", "name": "바다", "category": "PLACE", "group": "place"},
+  {"id": "icon-037", "name": "우산", "category": "OBJECT", "group": "basic"},
+  {"id": "icon-038", "name": "운동화", "category": "OBJECT", "group": "basic"},
+  {"id": "icon-040", "name": "사과", "category": "FOOD", "group": "basic"}
+]

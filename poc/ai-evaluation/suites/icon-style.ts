@@ -14,7 +14,7 @@
 import {
   FIXED_STYLE_SPEC,
   iconRenderKey,
-  parseStyleSpec,
+  formatStyleSpec,
   renderIcon,
   type RenderModel,
 } from "../../icon-generation-pipeline/generate-icons.ts";
@@ -58,7 +58,8 @@ export const iconStyleSuite: Suite = {
     const from = opts.options.icon_subject_from;
     if (typeof from !== "string") throw new Error("config.options.icon_subject_from이 필요하다 (예: \"v0.7.0-s11\")");
     const src = frozenSubjects(from).get(input.id);
-    const style = parseStyleSpec(opts.systemPrompt ?? FIXED_STYLE_SPEC);
+    // E1-2: options.style_format (comma 기본 / lines / sections)
+    const style = formatStyleSpec(opts.systemPrompt ?? FIXED_STYLE_SPEC, opts.options.style_format);
     const renderModel = opts.options.render_model as RenderModel | undefined;
     // subject_source "name_en": icon_subject 대신 영어 이름만 넣는다 (v0.7.1-d-zimage-name — icon_subject가 필요한지 확인).
     const nameOnly = opts.options.subject_source === "name_en";

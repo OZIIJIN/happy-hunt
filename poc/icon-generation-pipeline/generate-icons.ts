@@ -367,6 +367,29 @@ export function parseStyleSpec(text: string): string {
 }
 
 /**
+ * E1-2 (icon-generation-quality): Style Spec 전달 포맷.
+ * - "comma"(기본): parseStyleSpec과 같다 → 프롬프트 `Style: a, b, c.` (기존 프롬프트 / 캐시 키 그대로)
+ * - "lines": `Style:` 다음 줄부터 한 줄에 구절 하나
+ * - "sections": 파일의 `# <제목>` 줄을 그룹 제목으로 읽어 `<제목>:` 다음 줄부터 구절을 한 줄씩, 그룹 사이는 빈 줄
+ * 줄바꿈이 든 결과는 buildIconPrompt가 `Style: ….`로 감싸지 않고 그대로 붙인다.
+ */
+export function formatStyleSpec(text: string, format: unknown = "comma"): string {
+  if (format === undefined || format === "comma") return parseStyleSpec(text);
+  const lines = text.split("\n").map((line) => line.trim().replace(/,$/, "").trim()).filter(Boolean);
+  if (format === "lines") return ["Style:", ...lines.filter((l) => !l.startsWith("#"))].join("\n");
+  if (format === "sections") {
+    const blocks: string[][] = [];
+    for (const line of lines) {
+      if (line.startsWith("#")) blocks.push([`${line.replace(/^#+/, "").trim()}:`]);
+      else if (blocks.length) blocks[blocks.length - 1].push(line);
+      else throw new Error(`style_format "sections": 첫 구절 앞에 # 제목 줄이 필요하다 (${line})`);
+    }
+    return blocks.map((b) => b.join("\n")).join("\n\n");
+  }
+  throw new Error(`알 수 없는 style_format: ${String(format)}`);
+}
+
+/**
  * v0.6.2-r1: 참조 이미지의 "역할"을 알려주는 지시. 참조 이미지가 있을 때만 붙는다.
  *
  * v0.6.2(참조 4장)에서는 프롬프트에 참조 이야기가 없어서, 모델이 참조를 스타일 견본이 아니라
@@ -443,10 +466,13 @@ function buildIconPrompt(
       ? `\n\n${REFERENCE_ROLE_INSTRUCTION}`
       : "";
 
+  // E1-2: 줄바꿈이 든 Style 블록(formatStyleSpec의 lines / sections)은 그대로 붙인다.
+  const styleBlock = styleSpec.includes("\n") ? styleSpec : `Style: ${styleSpec}.`;
+
   return {
     contentPrompt,
     prompt:
-      `${contentPrompt}${referenceRole}\n\nStyle: ${styleSpec}.`,
+      `${contentPrompt}${referenceRole}\n\n${styleBlock}`,
   };
 }
 

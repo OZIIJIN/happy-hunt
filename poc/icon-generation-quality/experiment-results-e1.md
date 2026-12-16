@@ -53,3 +53,65 @@ runner 자동 비교는 Improved 0 / Same 8 / Regressed 0 (PASS) — icon_subjec
 ### 5. 개발자 판단 (2026-12-16)
 
 - **INCONCLUSIVE (판단 보류)**. 카테고리 힌트는 지금처럼 유지한다 (코드 기본값 변경 없음).
+
+## E1-2. 프롬프트 포맷 비교
+
+> 날짜: 2026-12-16
+
+### 1. 실험 개요
+
+- **가설**: Style 지시를 쉼표로 잇는 것보다 줄을 나누거나 역할별로 묶으면 스타일 반영률이 높아질 수 있다.
+- **비교** (Subject 줄은 모두 `Subject: <icon_subject> (<category_hint>).`로 같다 — E1-1은 판단 보류라 힌트 유지)
+  - A: `Style: a, b, c.` — v0.7.2-a-zimage-40 결과 재사용
+  - B: `Style:` 다음 줄부터 v0.7.2-a 23줄을 한 줄씩 (순서 그대로) — `v0.7.2-e1-2b-zimage`
+  - C: Shape / Rendering / Texture / Color / Composition 제목 아래 같은 23줄 (`prompts/icon-style/v0.7.2-a-grouped.txt`, 순서가 바뀜) — `v0.7.2-e1-2c-zimage`
+- **고정**: Style Spec 문구 23줄, icon_subject v0.7.0-s11, Z-Image Turbo q8, 9 steps, seed 42
+- **아이템**: 계획서 2.4절 Canary Set 8개 (강아지, 김치찌개, 초승달, 요가, 바다, 우산, 운동화, 사과) — B / C 각 8장 새로 생성 (장당 약 180초)
+- **도구 변경**: config `options.style_format` (`lines` / `sections`, 기본 쉼표). `generate-icons.ts`의 `formatStyleSpec`, `buildIconPrompt`(줄바꿈이 든 Style 블록은 그대로 붙임), `suites/icon-style.ts`. 기본값은 기존 프롬프트 / 캐시 키 그대로.
+- C는 제목 / 구분 / 순서가 함께 바뀌어 결합 효과로 해석한다.
+
+### 2. 결과
+
+512px asset (96px로 표시).
+
+| | 강아지 | 김치찌개 | 초승달 | 요가 | 바다 | 우산 | 운동화 | 사과 |
+|---|---|---|---|---|---|---|---|---|
+| A 쉼표 (v0.7.2-a-40) | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-003.png" width="96" alt="강아지 A 쉼표 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-006.png" width="96" alt="김치찌개 A 쉼표 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-013.png" width="96" alt="초승달 A 쉼표 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-024.png" width="96" alt="요가 A 쉼표 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-031.png" width="96" alt="바다 A 쉼표 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-037.png" width="96" alt="우산 A 쉼표 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-038.png" width="96" alt="운동화 A 쉼표 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-040.png" width="96" alt="사과 A 쉼표 (v0.7.2-a-40)"> |
+| B 줄바꿈 (e1-2b) | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-003.png" width="96" alt="강아지 B 줄바꿈 (e1-2b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-006.png" width="96" alt="김치찌개 B 줄바꿈 (e1-2b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-013.png" width="96" alt="초승달 B 줄바꿈 (e1-2b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-024.png" width="96" alt="요가 B 줄바꿈 (e1-2b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-031.png" width="96" alt="바다 B 줄바꿈 (e1-2b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-037.png" width="96" alt="우산 B 줄바꿈 (e1-2b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-038.png" width="96" alt="운동화 B 줄바꿈 (e1-2b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2b-zimage/canary/icon-040.png" width="96" alt="사과 B 줄바꿈 (e1-2b)"> |
+| C 역할별 그룹 (e1-2c) | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-003.png" width="96" alt="강아지 C 역할별 그룹 (e1-2c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-006.png" width="96" alt="김치찌개 C 역할별 그룹 (e1-2c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-013.png" width="96" alt="초승달 C 역할별 그룹 (e1-2c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-024.png" width="96" alt="요가 C 역할별 그룹 (e1-2c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-031.png" width="96" alt="바다 C 역할별 그룹 (e1-2c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-037.png" width="96" alt="우산 C 역할별 그룹 (e1-2c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-038.png" width="96" alt="운동화 C 역할별 그룹 (e1-2c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage/canary/icon-040.png" width="96" alt="사과 C 역할별 그룹 (e1-2c)"> |
+
+**수치** (8개, 흰 배경 제외, 128px)
+
+| | 채도 | 명도 | 어두운 픽셀(V ≤ 0.3) |
+|---|---|---|---|
+| A | 0.55 | 0.77 | 0.051 |
+| B | 0.55 | 0.80 | 0.051 |
+| C | 0.54 | 0.81 | 0.013 |
+
+어두운 픽셀 비율은 외곽선 지표로 쓰지 않기로 했지만(레퍼런스도 0.03), C에서 크게 줄어든 것은 아래 이미지 관찰(외곽선 감소, 김치찌개 냄비 검정 → 갈색)과 방향이 같다.
+
+### 3. 관찰
+
+| 아이템 | B (줄바꿈) | C (역할별 그룹) |
+|---|---|---|
+| 강아지 | A와 비슷 | 흰 얼굴 무늬 / 털 결이 줄고 단순한 색면 — 개선 |
+| 김치찌개 | A와 비슷 | 냄비가 검정 → 갈색 토기, 외곽선 약해짐 — 약간 개선 |
+| 초승달 | 연두 그대로 | 연두 그대로 + 진한 초록 테두리 |
+| 요가 | 사람 + 배경 장식(풀, 얼룩) — 악화 | **사람이 사라지고 말린 요가 매트** (subject `yoga mat`과 일치), 진한 외곽선 없음 — 크게 개선 |
+| 바다 | 낮은 물결 덩어리 — 파도 느낌 약해짐 | 청록 / 파랑 덩어리 — 파도로 읽기 어려움, 악화 |
+| 우산 | 색 구성만 다름 | 우산 천의 검은 외곽선이 사라짐. 대신 색이 얼룩지게 섞임 |
+| 운동화 | A와 비슷 | 색 수 조금 감소, 남색 외곽선 그대로 |
+| 사과 | A와 비슷 | 하이라이트 그대로 |
+
+- **B**: A와 거의 같고 요가만 장면화가 심해졌다. 줄바꿈만으로는 효과가 없다.
+- **C**: Style Spec 문구 변경으로는 줄지 않던 외곽선(Q2, known issue)이 일부 아이템(우산, 요가, 김치찌개)에서 줄었고, 요가가 사람 없이 subject대로 그려졌다 (v0.7.2-b도 말린 매트를 그렸지만 숫자 "1"처럼 읽혔다). 반면 바다는 더 알아보기 어려워졌고, 초승달 / 운동화 / 사과는 그대로다.
+- seed 42 한 장씩, 8개라 C의 효과가 순서 변화인지 제목 구분인지, seed 변동인지 가릴 수 없다.
+
+### 4. 판단 (추천 — 결정은 개발자가 한다)
+
+- **B: REJECT** — A 대비 이득이 없다.
+- **C: INCONCLUSIVE, 확장 검증 추천** — 지금까지 Style Spec 문구로 움직이지 않던 외곽선이 일부 줄고, 요가가 subject대로 그려졌다. 바다 악화가 있어 채택 기준("의미 정확성이 떨어지지 않는다")은 아직 넘지 못한다. 다음으로 C를 40개 전체(32장 추가, 약 1.6시간)로 돌려 회귀와 개선 범위를 확인하는 것을 추천한다.
+
+### 5. 개발자 판단
+
+- —
