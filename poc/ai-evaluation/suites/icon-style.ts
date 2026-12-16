@@ -39,6 +39,12 @@ function styleOf(output: unknown | null): string {
   return typeof s === "string" ? s : FIXED_STYLE_SPEC;
 }
 
+// E1-1: options.category_hint === false면 output에 category_hint: false를 남기고, 프롬프트에서 카테고리 힌트를 뺀다.
+function hintOf(output: unknown | null): boolean | undefined {
+  const h = output && typeof output === "object" ? (output as { category_hint?: unknown }).category_hint : undefined;
+  return h === false ? false : undefined;
+}
+
 function modelOf(output: unknown | null): RenderModel | undefined {
   const m = output && typeof output === "object" ? (output as { render_model?: unknown }).render_model : undefined;
   return m && typeof m === "object" ? (m as RenderModel) : undefined;
@@ -63,7 +69,7 @@ export const iconStyleSuite: Suite = {
     const nameSubject = withMotif ? `${String(out?.name_en ?? "")}, ${String(out?.representative_motif)}` : String(out?.name_en ?? "");
     const subject = nameOnly && out ? { icon_subject_base: nameSubject, subject_source: withMotif ? "name_en+motif" : "name_en" } : {};
     return {
-      output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}) } : null,
+      output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}), ...(opts.options.category_hint === false ? { category_hint: false } : {}) } : null,
       error: src ? src.error : `${from}에 ${input.id} 결과가 없음`,
       raw_output: "",
       latency_ms: 0,
@@ -84,11 +90,11 @@ export const iconStyleSuite: Suite = {
     ids: CANARY_IDS,
     renderKey: (o, input) => {
       const item = canaryItem(o, input);
-      return item ? iconRenderKey(item, styleOf(o), modelOf(o)) : null;
+      return item ? iconRenderKey(item, styleOf(o), modelOf(o), hintOf(o)) : null;
     },
     render: (o, input, outPath) => {
       const item = canaryItem(o, input)!;
-      renderIcon(item, outPath.replace(/\.png$/, ".raw.png"), outPath, outPath.replace(/\.png$/, ".64.png"), styleOf(o), modelOf(o));
+      renderIcon(item, outPath.replace(/\.png$/, ".raw.png"), outPath, outPath.replace(/\.png$/, ".64.png"), styleOf(o), modelOf(o), hintOf(o));
     },
   },
 

@@ -411,6 +411,9 @@ function buildIconPrompt(
   // v0.7.1~: Style Spec을 파일(poc/ai-evaluation/prompts/icon-style/<버전>.txt)로 받아 실험한다.
   //   없으면 FIXED_STYLE_SPEC (generateAll과 v0.7.0 canary는 그대로).
   styleSpec: string = FIXED_STYLE_SPEC,
+  // E1-1 (icon-generation-quality): false면 카테고리 힌트 없이 `Subject: <icon_subject>.`로 조립한다.
+  //   기본값 true — 기존 프롬프트 / 캐시 키는 그대로다.
+  categoryHint: boolean = true,
 ): {
   contentPrompt: string;
   prompt: string;
@@ -430,8 +433,9 @@ function buildIconPrompt(
     );
   }
 
-  const contentPrompt =
-    `Subject: ${item.icon_subject} (${hint}).`;
+  const contentPrompt = categoryHint
+    ? `Subject: ${item.icon_subject} (${hint}).`
+    : `Subject: ${item.icon_subject}.`;
 
   // 참조 이미지가 있을 때만 Content와 Style 사이에 역할 지시를 넣는다 (없으면 v0.6.1과 같은 프롬프트).
   const referenceRole =
@@ -499,8 +503,9 @@ export function renderIcon(
   previewPath: string,
   styleSpec?: string,
   renderModel?: RenderModel,
+  categoryHint?: boolean,
 ): { prompt: string; latencyMs: number } {
-  const { prompt } = buildIconPrompt(item, styleSpec);
+  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint);
   const { latencyMs } = generateImage(prompt, rawPath, withModel(renderModel));
   postProcessImage(rawPath, assetPath, previewPath, CONFIG);
   return { prompt, latencyMs };
@@ -510,8 +515,8 @@ export function renderIcon(
  * 같은 값이면 같은 이미지가 나온다 (같은 프롬프트 + seed + 생성 조건 — v0.6.3에서 확인).
  * canary 캐시 키로 쓴다. Style Spec / 모델 / seed가 바뀌면 키도 바뀐다.
  */
-export function iconRenderKey(item: FinalItem, styleSpec?: string, renderModel?: RenderModel): string {
-  const { prompt } = buildIconPrompt(item, styleSpec);
+export function iconRenderKey(item: FinalItem, styleSpec?: string, renderModel?: RenderModel, categoryHint?: boolean): string {
+  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint);
   const { model, quantization, seed, width, height, steps, guidance, referenceImages, outputSize, previewSize } =
     withModel(renderModel);
   return JSON.stringify({
