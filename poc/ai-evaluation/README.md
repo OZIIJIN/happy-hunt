@@ -278,6 +278,9 @@ poc/ai-evaluation/
   | v0.7.2-e1-2b-zimage | Z-Image Turbo / icon_subject | E1-2 B: Style Spec 23줄을 줄바꿈으로 (`options.style_format: lines`, 8개). a와 거의 같고 요가 장면화 악화. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 미채택 |
   | v0.7.2-e1-2c-zimage | Z-Image Turbo / icon_subject | E1-2 C: 같은 23줄을 Shape / Rendering / Texture / Color / Composition 제목 아래로 (`style_format: sections`, `v0.7.2-a-grouped.txt`, 8개). 우산 / 요가 / 김치찌개 외곽선 감소, 요가 → 매트, 바다 악화. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 40개 확장으로 |
   | v0.7.2-e1-2c-zimage-40 | Z-Image Turbo / icon_subject | E1-2 C 40개. 외곽선 감소가 나머지 32개로 일반화되지 않음 (어두운 픽셀 0.060 → 0.049), 고양이 / 스키 / 자전거 / 수영 개선, 별똥별 궤적 사라짐, 생일 케이크 외곽선 진해짐. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 미채택 (baseline a 유지) |
+  | v0.7.2-e1-3b-zimage | Z-Image Turbo / icon_subject | E1-3 B: v0.7.2-a에서 중복 3줄 제거, 20줄 (`v0.7.2-a-dedup.txt`, 8개). a와 거의 같음, 초승달 노랑(개선), 요가 약간 악화. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 미채택 |
+  | v0.7.2-e1-3c-zimage | Z-Image Turbo / icon_subject | E1-3 C: 핵심 13줄 (`v0.7.2-a-core.txt`, 8개). 우산 / 운동화 색 섞임 감소, 크레용 질감 약화, 명도 하락. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 40개 확장으로 |
+  | v0.7.2-e1-3c-zimage-40 | Z-Image Turbo / icon_subject | E1-3 C 40개. 색 섞임 감소(우산, 운동화, 책, 수영, 스키, 고양이), 별똥별 장면화 / 군고구마 자몽처럼 / 볼링 매끈한 입체, 크레용 질감 약화, 외곽선 그대로. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 미채택 (baseline a 유지) |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
