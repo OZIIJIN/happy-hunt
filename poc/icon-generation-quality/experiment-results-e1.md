@@ -177,3 +177,69 @@ Canary 8개에서는 어두운 픽셀이 0.051 → 0.013으로 크게 줄었지�
 ### 6. 개발자 판단 (2026-12-17)
 
 - **REJECT**. B(줄바꿈), C(역할별 그룹) 모두 채택하지 않고 쉼표 연결(baseline v0.7.2-a)을 유지한다 (코드 기본값 변경 없음).
+
+## E1-3. 프롬프트 길이 비교
+
+> 날짜: 2026-12-17
+
+### 1. 실험 개요
+
+- **가설**: 비슷한 스타일 지시가 반복되면 핵심 형태 지시가 약해질 수 있다.
+- **비교** (모두 쉼표 연결, 카테고리 힌트 유지 — E1-1 판단 보류, E1-2 REJECT라 baseline a 그대로)
+  - A: v0.7.2-a 전체 23줄 — v0.7.2-a-zimage-40 결과 재사용
+  - B: 중복 표현 3줄 제거, 20줄 (`prompts/icon-style/v0.7.2-a-dedup.txt`) — `v0.7.2-e1-3b-zimage`
+    - 지운 줄: `Edges defined by the natural boundary of the crayon pigment`, `Subtle, low-contrast crayon texture`, `Colors people commonly associate with each object`
+  - C: 형태 / 색면 / 평면성 / 질감 / 색 / 의미 / 구도마다 핵심 줄만 남긴 13줄 (`prompts/icon-style/v0.7.2-a-core.txt`) — `v0.7.2-e1-3c-zimage`
+    - B에서 지운 3줄 외에 추가로 지운 줄: `Playful naive drawing aesthetic`, `Slightly wobbly, imperfect handmade shapes`, `Gently uneven, grainy crayon edges`, `Dense, even pigment coverage`, `Fine paper grain visible throughout each color area`, `Essential details formed with small areas of flat color`, `Balanced white margins`
+- 새 문구는 넣지 않고 줄을 지우기만 했다. 남은 줄의 순서도 v0.7.2-a 그대로다 (E1-2 C처럼 순서 변화가 섞이지 않게).
+- **고정**: icon_subject v0.7.0-s11, Z-Image Turbo q8, 9 steps, seed 42, Canary Set 8개 — B / C 각 8장 새로 생성 (장당 약 180초)
+- 도구 변경 없음 (config의 prompt 경로만 다르다).
+
+### 2. 결과
+
+512px asset (96px로 표시).
+
+| | 강아지 | 김치찌개 | 초승달 | 요가 | 바다 | 우산 | 운동화 | 사과 |
+|---|---|---|---|---|---|---|---|---|
+| A 전체 23줄 (v0.7.2-a-40) | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-003.png" width="96" alt="강아지 A 전체 23줄 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-006.png" width="96" alt="김치찌개 A 전체 23줄 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-013.png" width="96" alt="초승달 A 전체 23줄 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-024.png" width="96" alt="요가 A 전체 23줄 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-031.png" width="96" alt="바다 A 전체 23줄 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-037.png" width="96" alt="우산 A 전체 23줄 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-038.png" width="96" alt="운동화 A 전체 23줄 (v0.7.2-a-40)"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-040.png" width="96" alt="사과 A 전체 23줄 (v0.7.2-a-40)"> |
+| B 중복 제거 20줄 (e1-3b) | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-003.png" width="96" alt="강아지 B 중복 제거 20줄 (e1-3b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-006.png" width="96" alt="김치찌개 B 중복 제거 20줄 (e1-3b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-013.png" width="96" alt="초승달 B 중복 제거 20줄 (e1-3b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-024.png" width="96" alt="요가 B 중복 제거 20줄 (e1-3b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-031.png" width="96" alt="바다 B 중복 제거 20줄 (e1-3b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-037.png" width="96" alt="우산 B 중복 제거 20줄 (e1-3b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-038.png" width="96" alt="운동화 B 중복 제거 20줄 (e1-3b)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3b-zimage/canary/icon-040.png" width="96" alt="사과 B 중복 제거 20줄 (e1-3b)"> |
+| C 핵심 13줄 (e1-3c) | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-003.png" width="96" alt="강아지 C 핵심 13줄 (e1-3c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-006.png" width="96" alt="김치찌개 C 핵심 13줄 (e1-3c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-013.png" width="96" alt="초승달 C 핵심 13줄 (e1-3c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-024.png" width="96" alt="요가 C 핵심 13줄 (e1-3c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-031.png" width="96" alt="바다 C 핵심 13줄 (e1-3c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-037.png" width="96" alt="우산 C 핵심 13줄 (e1-3c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-038.png" width="96" alt="운동화 C 핵심 13줄 (e1-3c)"> | <img src="../ai-evaluation/results/v0.7.2-e1-3c-zimage/canary/icon-040.png" width="96" alt="사과 C 핵심 13줄 (e1-3c)"> |
+
+**수치** (8개, 흰 배경 제외, 128px)
+
+| | 채도 | 명도 | 어두운 픽셀(V ≤ 0.3) |
+|---|---|---|---|
+| A | 0.55 | 0.77 | 0.051 |
+| B | 0.56 | 0.80 | 0.062 |
+| C | 0.57 | 0.72 | 0.061 |
+
+- 어두운 픽셀 평균은 김치찌개(검은 냄비, A 0.26 → B / C 0.38)가 대부분을 차지해 외곽선 지표로 읽기 어렵다. 이미지로 봐도 B / C 모두 외곽선은 줄지 않았다.
+- C는 사과를 빼고 모든 아이템의 명도가 내려갔다 (강아지 0.80 → 0.72, 초승달 0.83 → 0.73, 요가 0.81 → 0.73, 운동화 0.71 → 0.62). 전체적으로 색이 진해졌다 — `slightly dusty`는 남아 있지만 질감 줄(paper grain, dense pigment 등)이 빠진 영향일 수 있다 (추정). 명도만 보면 레퍼런스(0.66)에 가까워졌지만, 채도는 0.57로 레퍼런스(0.36)에서 더 멀어졌다.
+
+### 3. 관찰
+
+| 아이템 | B (중복 제거) | C (핵심 13줄) |
+|---|---|---|
+| 강아지 | A와 거의 같음 | 흰 얼굴 무늬가 사라지고 갈색 한 색 — 단순해짐 |
+| 김치찌개 | A와 거의 같음 | A와 거의 같음 |
+| 초승달 | **연두 → 노랑** (가장자리는 연두 테두리) — 초록 문제가 대부분 해결 | 진한 초록 — 그대로(더 진해짐) |
+| 요가 | 사람 그대로, 다리를 벌린 자세 + 분홍 원 추가 — 약간 악화 | 사람 그대로 (합장 자세) |
+| 바다 | A와 비슷한 파도 | A와 비슷한 파도 |
+| 우산 | A와 같은 여러 색 우산 | **파랑 한 색** — 색 섞임 해결. 다만 크레용 결이 약하고 매끈한 칠에 가깝다 |
+| 운동화 | A와 비슷 (여러 색) | 흰 바탕 + 빨강 / 파랑 포인트 — 색 수 감소 |
+| 사과 | A와 같음 | A와 비슷 |
+
+- **B**: 거의 A와 같고, 바뀐 것은 초승달(개선)과 요가(약간 악화)뿐이다.
+- **C**: 고유색 없는 사물의 색 섞임(우산, 운동화)과 강아지 무늬가 줄었다. `Colors people commonly associate with each object`는 B에서도 지웠는데 B의 우산은 그대로라, C의 변화는 그 한 줄이 아니라 여러 줄을 함께 지운 효과로 본다.
+- C는 우산 / 운동화 / 요가 배경에서 크레용 결(종이 질감)이 약해지고 매끈한 칠에 가까워졌다. 질감 줄(paper grain, grainy edges, dense pigment)을 지운 대가로 보인다.
+- 두 조건 모두 외곽선(Q2)과 요가 의미는 그대로다. 바다는 E1-2 C와 달리 무너지지 않았다.
+- seed 42 한 장씩, 8개라 아이템별 차이에는 seed 변동이 섞여 있다.
+
+### 4. 판단 (추천 — 결정은 개발자가 한다)
+
+- **B: REJECT 추천** — A와 거의 같다. 초승달 노랑은 반갑지만 한 장이고 요가가 약간 나빠졌다.
+- **C: INCONCLUSIVE, 40개 확장 추천** — 의미 악화가 없고, 색 섞임(known issue)이 2개 아이템에서 줄었다. 대신 초승달 초록은 더 진해졌고, 외곽선은 그대로이며, 크레용 질감이 약해졌다. 개선이 OBJECT / ANIMAL에만 보여 채택 기준("특정 카테고리에 국한되지 않는다")을 확인하려면 40개(32장 추가, 약 1.6시간)로 늘려 봐야 한다.
+
+### 5. 개발자 판단
+
+- —
