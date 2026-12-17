@@ -112,6 +112,68 @@ runner 자동 비교는 Improved 0 / Same 8 / Regressed 0 (PASS) — icon_subjec
 - **B: REJECT** — A 대비 이득이 없다.
 - **C: INCONCLUSIVE, 확장 검증 추천** — 지금까지 Style Spec 문구로 움직이지 않던 외곽선이 일부 줄고, 요가가 subject대로 그려졌다. 바다 악화가 있어 채택 기준("의미 정확성이 떨어지지 않는다")은 아직 넘지 못한다. 다음으로 C를 40개 전체(32장 추가, 약 1.6시간)로 돌려 회귀와 개선 범위를 확인하는 것을 추천한다.
 
-### 5. 개발자 판단
+### 5. C 40개 확장 (`v0.7.2-e1-2c-zimage-40`)
 
-- —
+> 날짜: 2026-12-16
+
+- config: `configs/icon-style-v0.7.2-e1-2c-zimage-40.json` — C config에서 version과 dataset(`icon-subject-40.json`)만 바꿨다.
+- 40장 중 8장(Canary Set)은 위 C와 같은 프롬프트라 캐시를 재사용했고, 32장을 새로 생성했다 (장당 약 183초).
+
+512px asset (72px로 표시). A = v0.7.2-a-zimage-40, C = v0.7.2-e1-2c-zimage-40.
+
+| | 1 딸기 케이크 | 2 책 | 3 강아지 | 4 노을 | 5 수영 | 6 김치찌개 | 7 초코 아이스크림 | 8 팥빙수 | 9 크림 파스타 | 10 생일 케이크 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-001.png" width="72" alt="딸기 케이크 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-002.png" width="72" alt="책 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-003.png" width="72" alt="강아지 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-004.png" width="72" alt="노을 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-005.png" width="72" alt="수영 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-006.png" width="72" alt="김치찌개 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-007.png" width="72" alt="초코 아이스크림 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-008.png" width="72" alt="팥빙수 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-009.png" width="72" alt="크림 파스타 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-010.png" width="72" alt="생일 케이크 A"> |
+| C | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-001.png" width="72" alt="딸기 케이크 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-002.png" width="72" alt="책 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-003.png" width="72" alt="강아지 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-004.png" width="72" alt="노을 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-005.png" width="72" alt="수영 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-006.png" width="72" alt="김치찌개 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-007.png" width="72" alt="초코 아이스크림 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-008.png" width="72" alt="팥빙수 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-009.png" width="72" alt="크림 파스타 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-010.png" width="72" alt="생일 케이크 C"> |
+
+| | 11 꽃다발 | 12 보름달 | 13 초승달 | 14 단풍 | 15 새싹 | 16 고드름 | 17 군고구마 | 18 일출 | 19 무지개 | 20 첫눈 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-011.png" width="72" alt="꽃다발 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-012.png" width="72" alt="보름달 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-013.png" width="72" alt="초승달 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-014.png" width="72" alt="단풍 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-015.png" width="72" alt="새싹 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-016.png" width="72" alt="고드름 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-017.png" width="72" alt="군고구마 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-018.png" width="72" alt="일출 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-019.png" width="72" alt="무지개 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-020.png" width="72" alt="첫눈 A"> |
+| C | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-011.png" width="72" alt="꽃다발 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-012.png" width="72" alt="보름달 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-013.png" width="72" alt="초승달 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-014.png" width="72" alt="단풍 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-015.png" width="72" alt="새싹 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-016.png" width="72" alt="고드름 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-017.png" width="72" alt="군고구마 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-018.png" width="72" alt="일출 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-019.png" width="72" alt="무지개 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-020.png" width="72" alt="첫눈 C"> |
+
+| | 21 별똥별 | 22 소나기 | 23 은하수 | 24 요가 | 25 자전거 타기 | 26 낚시 | 27 볼링 | 28 그림 그리기 | 29 스키 | 30 카페 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-021.png" width="72" alt="별똥별 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-022.png" width="72" alt="소나기 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-023.png" width="72" alt="은하수 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-024.png" width="72" alt="요가 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-025.png" width="72" alt="자전거 타기 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-026.png" width="72" alt="낚시 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-027.png" width="72" alt="볼링 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-028.png" width="72" alt="그림 그리기 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-029.png" width="72" alt="스키 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-030.png" width="72" alt="카페 A"> |
+| C | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-021.png" width="72" alt="별똥별 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-022.png" width="72" alt="소나기 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-023.png" width="72" alt="은하수 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-024.png" width="72" alt="요가 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-025.png" width="72" alt="자전거 타기 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-026.png" width="72" alt="낚시 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-027.png" width="72" alt="볼링 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-028.png" width="72" alt="그림 그리기 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-029.png" width="72" alt="스키 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-030.png" width="72" alt="카페 C"> |
+
+| | 31 바다 | 32 놀이공원 | 33 도서관 | 34 영화관 | 35 고양이 | 36 햄스터 | 37 우산 | 38 운동화 | 39 커피 | 40 사과 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-031.png" width="72" alt="바다 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-032.png" width="72" alt="놀이공원 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-033.png" width="72" alt="도서관 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-034.png" width="72" alt="영화관 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-035.png" width="72" alt="고양이 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-036.png" width="72" alt="햄스터 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-037.png" width="72" alt="우산 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-038.png" width="72" alt="운동화 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-039.png" width="72" alt="커피 A"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-040.png" width="72" alt="사과 A"> |
+| C | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-031.png" width="72" alt="바다 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-032.png" width="72" alt="놀이공원 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-033.png" width="72" alt="도서관 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-034.png" width="72" alt="영화관 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-035.png" width="72" alt="고양이 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-036.png" width="72" alt="햄스터 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-037.png" width="72" alt="우산 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-038.png" width="72" alt="운동화 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-039.png" width="72" alt="커피 C"> | <img src="../ai-evaluation/results/v0.7.2-e1-2c-zimage-40/canary/icon-040.png" width="72" alt="사과 C"> |
+
+**수치** (40개, 흰 배경 제외, 128px)
+
+| | 채도 | 명도 | 어두운 픽셀(V ≤ 0.3) |
+|---|---|---|---|
+| A | 0.52 | 0.78 | 0.060 |
+| C | 0.49 | 0.80 | 0.049 |
+
+Canary 8개에서는 어두운 픽셀이 0.051 → 0.013으로 크게 줄었지만, 40개 전체에서는 0.060 → 0.049로 차이가 작다.
+
+**새로 생성한 32개 관찰** (Canary 8개는 위 3절과 같다)
+
+| 구분 | 아이템 | 내용 |
+|---|---|---|
+| 개선 | 고양이 | 삼색 얼룩 → 갈색 줄무늬 한 가지 털색, 색 섞임 감소 |
+| 개선 | 스키 | 부츠 색이 여러 색 → 노랑 / 파랑 두 색으로 줄어듦 |
+| 개선 | 자전거 타기 | 프레임 일부가 붙은 바퀴 → 바퀴만 (subject `bicycle wheel`과 일치) |
+| 개선 | 수영 | 네모 수영장 모서리의 보라 / 노랑 / 분홍 얼룩이 사라지고 둥근 수영장 하나 |
+| 악화 | 별똥별 | 떨어지는 궤적 선이 사라져 그냥 별 — "떨어지는 별" 의미 약화 |
+| 악화 | 생일 케이크 | 가는 갈색 외곽선 → 굵은 검은 외곽선 |
+| 혼재 | 노을 | 검은 산 → 갈색 구름 위 해. 어두운 면은 사라졌지만 햇살이 생겨 일출 / 맑은 해와 구분이 약해짐 |
+| 혼재 | 무지개 | 주황 반점 / 풀 장식이 사라져 단순해졌지만 여전히 초록 아치 하나 — 무지개 초록 문제 그대로 |
+| 차이 작음 | 나머지 24개 | 딸기 케이크, 책, 초코 아이스크림, 팥빙수, 크림 파스타, 꽃다발, 보름달, 단풍, 새싹, 고드름, 군고구마, 일출, 첫눈, 소나기, 은하수, 낚시, 볼링, 그림 그리기, 카페, 놀이공원, 도서관("Open" 글자 그대로), 영화관, 햄스터, 커피 — 구도 / 외곽선이 A와 거의 같다 (책은 색 구성만 바뀜) |
+
+- Canary 8개에서 보인 외곽선 감소(우산, 요가, 김치찌개)는 나머지 32개로 일반화되지 않았다. 딸기 케이크, 팥빙수, 볼링, 영화관, 커피 등은 외곽선이 그대로고, 생일 케이크는 오히려 진해졌다.
+- 이점은 **subject 충실도**(요가 → 매트, 자전거 타기 → 바퀴)와 **일부 색 섞임 감소**(고양이, 스키, 수영)에 모여 있다.
+- 의미 악화는 바다(Canary)와 별똥별 두 개다.
+- seed 42 한 장씩이라 아이템별 차이에는 seed 변동이 섞여 있다.
+
+**판단 (추천 — 결정은 개발자가 한다)**
+
+- **C: REJECT 추천** (baseline v0.7.2-a 유지) — 계획의 기준("의미 정확성이 떨어지지 않는다")에서 바다 / 별똥별 악화가 있고, Canary에서 기대했던 외곽선 감소는 40개에서 재현되지 않았다.
+- 다만 개선 7개(Canary의 강아지 / 김치찌개 / 요가, 새로 생성한 고양이 / 스키 / 자전거 타기 / 수영)가 있어 그대로 버리기 아까우면 **INCONCLUSIVE**로 두고, E1-3(길이) / E2 이후에 역할별 그룹 포맷을 다시 조합해 볼 수 있다.
+
+### 6. 개발자 판단 (2026-12-17)
+
+- **REJECT**. B(줄바꿈), C(역할별 그룹) 모두 채택하지 않고 쉼표 연결(baseline v0.7.2-a)을 유지한다 (코드 기본값 변경 없음).

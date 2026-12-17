@@ -275,6 +275,9 @@ poc/ai-evaluation/
   | v0.7.2-a-zimage-40 | Z-Image Turbo / icon_subject | v0.7.2-a 40개. m 대비 초록 쏠림 대폭 감소(초승달 / 무지개 / 첫눈 일부 남음), 채도 0.34 → 0.52, 색 섞임 / 외곽선 / 명암 남음. 결과: `poc/icon-generation-pipeline/eval-results-v0.7.2-a-zimage.md` | **채택, 새 baseline** |
   | v0.7.2-b-zimage-40 | Z-Image Turbo / icon_subject | a 기준 형태 단순화(pictogram / 1 to 4 shapes / symbolic). 초승달 / 무지개 초록 쏠림 해결, 단순화 효과 작음, 요가 / 바다 / 자전거 / 도서관이 기호 / 글자로 그려짐, 채도 0.57. 결과: `poc/icon-generation-pipeline/eval-results-v0.7.2-b-zimage.md` | 미채택 (baseline a 유지) |
   | v0.7.2-e1-1-zimage | Z-Image Turbo / icon_subject | E1-1 카테고리 힌트 제거 (`options.category_hint: false`, 8개). 수영 / 자전거 개선, 바다(풍경) / 도서관(글자만) 악화, 요가 사람 그대로. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 판단 보류 (힌트 유지) |
+  | v0.7.2-e1-2b-zimage | Z-Image Turbo / icon_subject | E1-2 B: Style Spec 23줄을 줄바꿈으로 (`options.style_format: lines`, 8개). a와 거의 같고 요가 장면화 악화. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 미채택 |
+  | v0.7.2-e1-2c-zimage | Z-Image Turbo / icon_subject | E1-2 C: 같은 23줄을 Shape / Rendering / Texture / Color / Composition 제목 아래로 (`style_format: sections`, `v0.7.2-a-grouped.txt`, 8개). 우산 / 요가 / 김치찌개 외곽선 감소, 요가 → 매트, 바다 악화. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 40개 확장으로 |
+  | v0.7.2-e1-2c-zimage-40 | Z-Image Turbo / icon_subject | E1-2 C 40개. 외곽선 감소가 나머지 32개로 일반화되지 않음 (어두운 픽셀 0.060 → 0.049), 고양이 / 스키 / 자전거 / 수영 개선, 별똥별 궤적 사라짐, 생일 케이크 외곽선 진해짐. 결과: `poc/icon-generation-quality/experiment-results-e1.md` | 미채택 (baseline a 유지) |
 
   - FLUX.2 klein 4B Base(1장 19분)와 Qwen-Image(메모리 위험)는 실행하지 않았다.
 
