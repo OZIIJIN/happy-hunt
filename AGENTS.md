@@ -377,6 +377,8 @@ npm run format          # prettier
   - 라벨: `known` / `unknown`, 영역(`icon-style` / `icon-subject` / `extraction` / `tooling`), 중요도(`p1` / `p2`)
   - p1: baseline 판단이나 다음 단계를 막는 문제 / p2: 중요하지만 진행을 막지는 않는 문제
   - 동결하는 문제는 재개 조건을 적고 "not planned"로 닫는다.
+- **다음 실험 작업 이슈**: 실험(그룹)이 끝날 때쯤 다음에 할 실험의 작업 이슈 초안도 함께 보여준다 — 계획 전체를 미리
+  올리지 않는다. 실험 그룹마다 이슈 1개(하위 실험은 체크리스트)로 두고, 착수할 때 하위 이슈로 나눈다 (예: #4 → #6~#9).
 - **PR 올리기**: 작업 브랜치 커밋 → push → PR(base `main`). PR 본문에 관련 이슈(`Closes #n` / `Refs #n`)와
   근거 md를 적는다. 계획 파일에도 다루는 이슈 번호를 적는다.
 - **병합은 개발자**가 PR을 읽고 GitHub에서 한다. 병합 뒤 로컬은 `main`으로 돌아와 `git pull`한다.
