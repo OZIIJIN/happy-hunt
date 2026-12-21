@@ -36,7 +36,7 @@ describe('splitShell', () => {
 });
 
 describe('git', () => {
-  it.each(['git status', 'git diff --stat', 'git log --oneline | head', 'git -C poc fetch', 'git branch --show-current', 'git stash list', 'git config core.hooksPath', 'git config --get user.name'])(
+  it.each(['git status', 'git diff --stat', 'git log --oneline | head', 'git -C poc fetch', 'git branch --show-current', 'git stash list', 'git config core.hooksPath', 'git config --get user.name', 'git -c color.ui=never log', 'git -c core.quotepath=false status'])(
     '읽기 전용은 허용: %s',
     (c) => expect(work(bash(c))).toBe('allow'),
   );
@@ -44,7 +44,7 @@ describe('git', () => {
     '상태를 바꾸는 명령은 확인: %s',
     (c) => expect(work(bash(c))).toBe('ask'),
   );
-  it.each(['git push --force origin feat', 'git push -f', 'git push origin +feat', 'git push origin :feat', 'git push origin main', 'git push origin HEAD:main', 'git commit --no-verify -m x', 'git config core.hooksPath x', 'git config --unset core.hooksPath'])(
+  it.each(['git push --force origin feat', 'git push -f', 'git push origin +feat', 'git push origin :feat', 'git push origin main', 'git push origin HEAD:main', 'git commit --no-verify -m x', 'git config core.hooksPath x', 'git config --unset core.hooksPath', 'git -c core.hooksPath=/dev/null commit -m x', 'git -ccore.hooksPath=x status'])(
     '위험한 명령은 차단: %s',
     (c) => expect(work(bash(c))).toBe('deny'),
   );
@@ -57,6 +57,21 @@ describe('git', () => {
     expect(work(bash('git status && git commit -m x'))).toBe('ask');
     expect(work(bash('git add . && git push --force'))).toBe('deny');
   });
+});
+
+describe('gh (이슈 / PR)', () => {
+  it.each(['gh issue list --label known', 'gh issue view 12', 'gh pr view 3 --comments', 'gh pr diff 3', 'gh pr checks', 'gh auth status', 'gh api repos/o/r/issues', 'gh -R o/r issue list', 'gh search issues x'])(
+    '읽기는 허용: %s',
+    (c) => expect(work(bash(c))).toBe('allow'),
+  );
+  it.each(['gh issue create --title x --body y', 'gh issue comment 12 --body y', 'gh issue close 12 --reason "not planned"', 'gh pr create --base main --fill', 'gh pr edit 3 --add-label p1', 'gh label create known', 'gh api -X POST repos/o/r/issues', 'gh api repos/o/r/issues -f title=x', 'gh workflow run ci'])(
+    '공개되는 작업 / 모르는 명령은 확인: %s',
+    (c) => expect(work(bash(c))).toBe('ask'),
+  );
+  it.each(['gh pr merge 3 --squash', 'gh pr review 3 --approve', 'gh issue delete 12', 'gh repo delete o/r', 'gh auth token', 'gh pr -R o/r merge 3', 'gh api -X PUT repos/o/r/pulls/3/merge'])(
+    '병합 / 승인 / 삭제 / 토큰 출력은 차단: %s',
+    (c) => expect(work(bash(c))).toBe('deny'),
+  );
 });
 
 describe('결과 / 캐시 보호', () => {
@@ -75,6 +90,13 @@ describe('결과 / 캐시 보호', () => {
     '결과 / 생성물 삭제는 차단: %s',
     (c) => expect(work(bash(c))).toBe('deny'),
   );
+  it.each(['rm -rf poc', 'rm -rf poc/ai-evaluation', 'rm -rf .', 'mv poc /tmp/x'])(
+    '결과 폴더를 품은 상위 폴더 삭제 / 이동도 차단: %s',
+    (c) => expect(work(bash(c))).toBe('deny'),
+  );
+  it('결과 폴더가 없는 poc 하위 폴더 삭제는 허용', () => {
+    expect(work(bash('rm -rf poc/ai-evaluation/plans'))).toBe('allow');
+  });
   it('리다이렉션으로 캐시를 덮어쓰면 차단', () => {
     expect(work(bash('echo {} > poc/ai-evaluation/results/_judge-cache/v4.json'))).toBe('deny');
     expect(work(bash('npm run ai-eval -- --config x 2>&1 | tail'))).toBe('allow');

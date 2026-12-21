@@ -338,10 +338,10 @@ npm run format          # prettier
   물어봐서 답을 받은 뒤에만 실행한다. 이전에 비슷한 작업을 허락받았더라도 자동으로
   반복 적용하지 않는다.
 - `status`, `diff`, `log`, `fetch` 같은 읽기 전용 명령은 언제든 확인 없이 사용한다.
-- 격리 작업(worktree)을 위해 만든 임시 브랜치는 로컬 스코프를 벗어나지 않는다.
-  **origin에 임시 브랜치를 push하지 않는다.** 작업이 끝나고 origin/main 반영을
-  허락받으면 임시 브랜치 내용을 `main`으로 merge/fast-forward한 뒤, 임시
-  브랜치/워크트리는 즉시 정리한다 — 사용자에게는 항상 `main` 하나만 보이게 한다.
+- `main`에는 직접 push하지 않는다. `main` 반영은 **작업 브랜치 push → PR → 개발자가 읽고 GitHub에서
+  병합**으로만 한다 (아래 "이슈 / PR 작업 흐름"). 에이전트는 PR을 병합 / 승인하지 않는다.
+- origin에 push하는 브랜치는 PR을 올릴 작업 브랜치뿐이다. worktree 격리용 임시 브랜치는 로컬에만 두고,
+  PR이 병합 / 종료된 브랜치는 정리한다 (원격 브랜치 삭제는 개발자가 GitHub에서 한다).
 - 워크트리와 원본 체크아웃 사이에서 파일을 `cp` 등으로 직접 복사하지 않는다. git이
   추적하는 파일과 충돌해 다음 `pull`이 깨질 수 있다. 동기화는 `main` 병합과
   원본 체크아웃에서의 `git pull`만으로 한다.
@@ -354,14 +354,33 @@ npm run format          # prettier
 
 | 처리 | 대상 |
 |---|---|
-| **확인 창 (ask)** | `git add` / `commit` / `push`(작업 브랜치) / `merge` / `rebase` / `reset` / `checkout` / `switch` / `branch` 생성·삭제 / `stash` / `tag` 등 상태를 바꾸는 git 명령, 이미 있는 `poc/ai-evaluation/configs/*.json` 수정 |
-| **차단 (deny)** | `main` 직접 push, 강제 / 삭제 / 일괄 push, `--no-verify`, git `core.*` 설정 변경, 이미 있는 `poc/ai-evaluation/results/<버전>/` 파일 덮어쓰기, `results/_judge-cache` / `_canary-cache` 쓰기, `poc/*/results`·`generated-*` 삭제 / 이동 |
+| **확인 창 (ask)** | `git add` / `commit` / `push`(작업 브랜치) / `merge` / `rebase` / `reset` / `checkout` / `switch` / `branch` 생성·삭제 / `stash` / `tag` 등 상태를 바꾸는 git 명령, `gh issue` / `gh pr` 생성·수정·댓글·닫기, `gh label` 생성, `gh api` 쓰기 요청, 모르는 `gh` 명령, 이미 있는 `poc/ai-evaluation/configs/*.json` 수정 |
+| **차단 (deny)** | `main` 직접 push, 강제 / 삭제 / 일괄 push, `--no-verify`, git `core.*` 설정 변경, `git -c core.hooksPath=…`, `gh pr merge` / `gh pr review`, `gh issue delete`, `gh repo delete·edit`, `gh auth token`, 이미 있는 `poc/ai-evaluation/results/<버전>/` 파일 덮어쓰기, `results/_judge-cache` / `_canary-cache` 쓰기, `poc/*/results`·`generated-*` 삭제 / 이동 (그 폴더를 품은 상위 폴더 포함) |
 | **Codex 계획 세션** (`AGENT_ROLE=planner`) | `poc/ai-evaluation/plans/` 밖 쓰기 차단, judge 지시서(`prompts/judges/`) 읽기 차단 |
 
 - 커밋은 hook의 확인 창으로 묻는다 (결정: 2026-11-24). 확인 창 승인 = 그 커밋 하나에 대한 허락이다.
 - Codex는 확인 창을 보장할 수 없어서 ask 대상도 차단한다 — Codex 세션에서 git 상태 변경이 필요하면 사람이 직접 실행한다.
 - 보안 경계가 아니라 실수 방지 장치다. 사람이 터미널에서 실행하는 명령, 셸 안의 다른 스크립트, 변수로 만든
   명령은 검사하지 못한다. hook이 허용한 것도 위 규칙(요청받지 않은 커밋 / push 금지)은 그대로 지킨다.
+
+### 이슈 / PR 작업 흐름 (결정: 2026-12-21)
+
+"지금 무엇이 열려 있고 다음에 무엇을 하나"는 GitHub 이슈에서 추적한다. 대화 / 에이전트 메모리 / 흩어진 md에
+두지 않는다.
+
+- **역할 분리**: md(`eval-results-*.md`, `known-issues.md`)는 무슨 일이 있었는지의 기록과 근거, 이슈는 남은
+  문제와 다음 할 일이다. 이슈 본문에는 결론과 근거 md / 커밋 링크만 적고 근거를 복사하지 않는다.
+- **이슈 올리기**: 실험 / 작업이 끝나거나 중단되면 에이전트가 이슈 후보 초안(제목, known / unknown, 영역, 중요도, 근거
+  링크)을 보여주고, 개발자가 고른 것만 올린다. 실행 중 실패했거나 우회하고 넘어간 도구 문제도 후보에 넣는다. 기준은 baseline 판단에 영향을 주거나, 여러 실험에서 반복되거나,
+  다음 단계를 막는 문제다. 평가셋 개별 항목(⚠️ 하나)은 과적합을 피하려고 올리지 않는다.
+  - known: 원인을 아는 문제 / unknown: 원인을 모르거나 조사가 필요한 문제
+  - 라벨: `known` / `unknown`, 영역(`icon-style` / `icon-subject` / `extraction` / `tooling`), 중요도(`p1` / `p2`)
+  - 동결하는 문제는 재개 조건을 적고 "not planned"로 닫는다.
+- **PR 올리기**: 작업 브랜치 커밋 → push → PR(base `main`). PR 본문에 관련 이슈(`Closes #n` / `Refs #n`)와
+  근거 md를 적는다. 계획 파일에도 다루는 이슈 번호를 적는다.
+- **병합은 개발자**가 PR을 읽고 GitHub에서 한다. 병합 뒤 로컬은 `main`으로 돌아와 `git pull`한다.
+- 이슈 / PR 생성·수정·댓글·닫기는 외부에 공개되는 작업이라 매번 확인받는다 (agent-guard 확인 창).
+- 세션을 시작할 때 `gh issue list` / `gh pr list`로 열린 작업을 먼저 확인한다.
 
 ## 커밋 컨벤션
 
