@@ -367,6 +367,29 @@ export function parseStyleSpec(text: string): string {
 }
 
 /**
+ * E1-2 (icon-generation-quality): Style Spec 전달 포맷.
+ * - "comma"(기본): parseStyleSpec과 같다 → 프롬프트 `Style: a, b, c.` (기존 프롬프트 / 캐시 키 그대로)
+ * - "lines": `Style:` 다음 줄부터 한 줄에 구절 하나
+ * - "sections": 파일의 `# <제목>` 줄을 그룹 제목으로 읽어 `<제목>:` 다음 줄부터 구절을 한 줄씩, 그룹 사이는 빈 줄
+ * 줄바꿈이 든 결과는 buildIconPrompt가 `Style: ….`로 감싸지 않고 그대로 붙인다.
+ */
+export function formatStyleSpec(text: string, format: unknown = "comma"): string {
+  if (format === undefined || format === "comma") return parseStyleSpec(text);
+  const lines = text.split("\n").map((line) => line.trim().replace(/,$/, "").trim()).filter(Boolean);
+  if (format === "lines") return ["Style:", ...lines.filter((l) => !l.startsWith("#"))].join("\n");
+  if (format === "sections") {
+    const blocks: string[][] = [];
+    for (const line of lines) {
+      if (line.startsWith("#")) blocks.push([`${line.replace(/^#+/, "").trim()}:`]);
+      else if (blocks.length) blocks[blocks.length - 1].push(line);
+      else throw new Error(`style_format "sections": 첫 구절 앞에 # 제목 줄이 필요하다 (${line})`);
+    }
+    return blocks.map((b) => b.join("\n")).join("\n\n");
+  }
+  throw new Error(`알 수 없는 style_format: ${String(format)}`);
+}
+
+/**
  * v0.6.2-r1: 참조 이미지의 "역할"을 알려주는 지시. 참조 이미지가 있을 때만 붙는다.
  *
  * v0.6.2(참조 4장)에서는 프롬프트에 참조 이야기가 없어서, 모델이 참조를 스타일 견본이 아니라
@@ -411,6 +434,9 @@ function buildIconPrompt(
   // v0.7.1~: Style Spec을 파일(poc/ai-evaluation/prompts/icon-style/<버전>.txt)로 받아 실험한다.
   //   없으면 FIXED_STYLE_SPEC (generateAll과 v0.7.0 canary는 그대로).
   styleSpec: string = FIXED_STYLE_SPEC,
+  // E1-1 (icon-generation-quality): false면 카테고리 힌트 없이 `Subject: <icon_subject>.`로 조립한다.
+  //   기본값 true — 기존 프롬프트 / 캐시 키는 그대로다.
+  categoryHint: boolean = true,
 ): {
   contentPrompt: string;
   prompt: string;
@@ -430,8 +456,9 @@ function buildIconPrompt(
     );
   }
 
-  const contentPrompt =
-    `Subject: ${item.icon_subject} (${hint}).`;
+  const contentPrompt = categoryHint
+    ? `Subject: ${item.icon_subject} (${hint}).`
+    : `Subject: ${item.icon_subject}.`;
 
   // 참조 이미지가 있을 때만 Content와 Style 사이에 역할 지시를 넣는다 (없으면 v0.6.1과 같은 프롬프트).
   const referenceRole =
@@ -439,10 +466,13 @@ function buildIconPrompt(
       ? `\n\n${REFERENCE_ROLE_INSTRUCTION}`
       : "";
 
+  // E1-2: 줄바꿈이 든 Style 블록(formatStyleSpec의 lines / sections)은 그대로 붙인다.
+  const styleBlock = styleSpec.includes("\n") ? styleSpec : `Style: ${styleSpec}.`;
+
   return {
     contentPrompt,
     prompt:
-      `${contentPrompt}${referenceRole}\n\nStyle: ${styleSpec}.`,
+      `${contentPrompt}${referenceRole}\n\n${styleBlock}`,
   };
 }
 
@@ -464,6 +494,9 @@ export interface RenderModel {
   extraArgs?: string[];
   /** 없으면 CONFIG.seed (42). v0.7.1~: 같은 프롬프트를 seed만 바꿔 여러 장 그려 본다 */
   seed?: number;
+  /** 없으면 CONFIG.width / height (1024). E2-1: 생성 해상도 비교 — 후처리에서 같은 512 / 64px로 줄인다 */
+  width?: number;
+  height?: number;
 }
 
 type RenderConfig = Omit<typeof CONFIG, "guidance" | "quantization"> & {
@@ -484,6 +517,8 @@ function withModel(model?: RenderModel): RenderConfig {
     guidance: model.guidance,
     extraArgs: model.extraArgs ?? [],
     seed: model.seed ?? CONFIG.seed,
+    width: model.width ?? CONFIG.width,
+    height: model.height ?? CONFIG.height,
   };
 }
 
@@ -499,8 +534,9 @@ export function renderIcon(
   previewPath: string,
   styleSpec?: string,
   renderModel?: RenderModel,
+  categoryHint?: boolean,
 ): { prompt: string; latencyMs: number } {
-  const { prompt } = buildIconPrompt(item, styleSpec);
+  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint);
   const { latencyMs } = generateImage(prompt, rawPath, withModel(renderModel));
   postProcessImage(rawPath, assetPath, previewPath, CONFIG);
   return { prompt, latencyMs };
@@ -510,8 +546,8 @@ export function renderIcon(
  * 같은 값이면 같은 이미지가 나온다 (같은 프롬프트 + seed + 생성 조건 — v0.6.3에서 확인).
  * canary 캐시 키로 쓴다. Style Spec / 모델 / seed가 바뀌면 키도 바뀐다.
  */
-export function iconRenderKey(item: FinalItem, styleSpec?: string, renderModel?: RenderModel): string {
-  const { prompt } = buildIconPrompt(item, styleSpec);
+export function iconRenderKey(item: FinalItem, styleSpec?: string, renderModel?: RenderModel, categoryHint?: boolean): string {
+  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint);
   const { model, quantization, seed, width, height, steps, guidance, referenceImages, outputSize, previewSize } =
     withModel(renderModel);
   return JSON.stringify({

@@ -14,7 +14,7 @@
 import {
   FIXED_STYLE_SPEC,
   iconRenderKey,
-  parseStyleSpec,
+  formatStyleSpec,
   renderIcon,
   type RenderModel,
 } from "../../icon-generation-pipeline/generate-icons.ts";
@@ -39,6 +39,12 @@ function styleOf(output: unknown | null): string {
   return typeof s === "string" ? s : FIXED_STYLE_SPEC;
 }
 
+// E1-1: options.category_hint === false면 output에 category_hint: false를 남기고, 프롬프트에서 카테고리 힌트를 뺀다.
+function hintOf(output: unknown | null): boolean | undefined {
+  const h = output && typeof output === "object" ? (output as { category_hint?: unknown }).category_hint : undefined;
+  return h === false ? false : undefined;
+}
+
 function modelOf(output: unknown | null): RenderModel | undefined {
   const m = output && typeof output === "object" ? (output as { render_model?: unknown }).render_model : undefined;
   return m && typeof m === "object" ? (m as RenderModel) : undefined;
@@ -52,7 +58,8 @@ export const iconStyleSuite: Suite = {
     const from = opts.options.icon_subject_from;
     if (typeof from !== "string") throw new Error("config.options.icon_subject_from이 필요하다 (예: \"v0.7.0-s11\")");
     const src = frozenSubjects(from).get(input.id);
-    const style = parseStyleSpec(opts.systemPrompt ?? FIXED_STYLE_SPEC);
+    // E1-2: options.style_format (comma 기본 / lines / sections)
+    const style = formatStyleSpec(opts.systemPrompt ?? FIXED_STYLE_SPEC, opts.options.style_format);
     const renderModel = opts.options.render_model as RenderModel | undefined;
     // subject_source "name_en": icon_subject 대신 영어 이름만 넣는다 (v0.7.1-d-zimage-name — icon_subject가 필요한지 확인).
     const nameOnly = opts.options.subject_source === "name_en";
@@ -63,7 +70,7 @@ export const iconStyleSuite: Suite = {
     const nameSubject = withMotif ? `${String(out?.name_en ?? "")}, ${String(out?.representative_motif)}` : String(out?.name_en ?? "");
     const subject = nameOnly && out ? { icon_subject_base: nameSubject, subject_source: withMotif ? "name_en+motif" : "name_en" } : {};
     return {
-      output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}) } : null,
+      output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}), ...(opts.options.category_hint === false ? { category_hint: false } : {}) } : null,
       error: src ? src.error : `${from}에 ${input.id} 결과가 없음`,
       raw_output: "",
       latency_ms: 0,
@@ -84,11 +91,11 @@ export const iconStyleSuite: Suite = {
     ids: CANARY_IDS,
     renderKey: (o, input) => {
       const item = canaryItem(o, input);
-      return item ? iconRenderKey(item, styleOf(o), modelOf(o)) : null;
+      return item ? iconRenderKey(item, styleOf(o), modelOf(o), hintOf(o)) : null;
     },
     render: (o, input, outPath) => {
       const item = canaryItem(o, input)!;
-      renderIcon(item, outPath.replace(/\.png$/, ".raw.png"), outPath, outPath.replace(/\.png$/, ".64.png"), styleOf(o), modelOf(o));
+      renderIcon(item, outPath.replace(/\.png$/, ".raw.png"), outPath, outPath.replace(/\.png$/, ".64.png"), styleOf(o), modelOf(o), hintOf(o));
     },
   },
 
