@@ -494,6 +494,9 @@ export interface RenderModel {
   extraArgs?: string[];
   /** 없으면 CONFIG.seed (42). v0.7.1~: 같은 프롬프트를 seed만 바꿔 여러 장 그려 본다 */
   seed?: number;
+  /** 없으면 CONFIG.width / height (1024). E2-1: 생성 해상도 비교 — 후처리에서 같은 512 / 64px로 줄인다 */
+  width?: number;
+  height?: number;
 }
 
 type RenderConfig = Omit<typeof CONFIG, "guidance" | "quantization"> & {
@@ -514,6 +517,8 @@ function withModel(model?: RenderModel): RenderConfig {
     guidance: model.guidance,
     extraArgs: model.extraArgs ?? [],
     seed: model.seed ?? CONFIG.seed,
+    width: model.width ?? CONFIG.width,
+    height: model.height ?? CONFIG.height,
   };
 }
 
