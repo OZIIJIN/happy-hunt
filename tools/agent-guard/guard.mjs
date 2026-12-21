@@ -14,7 +14,7 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 
 const SHELL_TOOLS = new Set(["Bash", "exec_command", "functions.exec_command", "shell", "shell_command", "local_shell"]);
@@ -110,7 +110,12 @@ function checkGit(words, cwd, ctx) {
   // 전역 옵션: -C <dir>, -c <k=v>, --no-pager 등
   while (i < words.length && words[i].startsWith("-")) {
     if (words[i] === "-C") dir = resolve(cwd, words[++i] ?? ".");
-    else if (words[i] === "-c") i++;
+    else if (words[i] === "-c" || words[i].startsWith("-c")) {
+      // 일회성 덮어쓰기로 hook을 끄는 것은 막는다: git -c core.hooksPath=/dev/null commit
+      // (core.quotepath=false 같은 표시용 설정은 허용)
+      const kv = words[i] === "-c" ? (words[++i] ?? "") : words[i].slice(2);
+      if (/^core\.hookspath(=|$)/i.test(kv)) return deny("git -c core.hooksPath (hook 끄기)는 AI가 하지 않는다.");
+    }
     i++;
   }
   const sub = words[i];
@@ -148,6 +153,53 @@ function checkGit(words, cwd, ctx) {
   return ask(`알 수 없는 git 명령(git ${sub}) — 확인이 필요하다.`);
 }
 
+// gh (GitHub CLI): 이슈 / PR은 외부에 공개되는 작업이라 확인한다. 병합은 개발자가 GitHub에서 한다.
+const GH_READ = {
+  issue: ["list", "view", "status"],
+  pr: ["list", "view", "status", "diff", "checks"],
+  repo: ["view"],
+  label: ["list"],
+  run: ["list", "view", "watch"],
+  auth: ["status"],
+  search: null, // 하위 명령 전부 읽기
+  browse: null,
+  status: null,
+};
+const GH_ASK = {
+  issue: ["create", "edit", "comment", "close", "reopen", "develop", "pin", "unpin"],
+  pr: ["create", "edit", "comment", "close", "reopen", "ready", "checkout"],
+  label: ["create", "edit", "clone"],
+};
+const GH_DENY = {
+  pr: { merge: "PR 병합은 개발자가 GitHub에서 한다.", review: "PR 승인 / 리뷰 결정은 개발자가 한다." },
+  issue: { delete: "이슈 삭제는 하지 않는다 (닫는다).", transfer: "이슈 이전은 하지 않는다." },
+  repo: { delete: "저장소 삭제 / 설정 변경은 하지 않는다.", edit: "저장소 삭제 / 설정 변경은 하지 않는다.", rename: "저장소 삭제 / 설정 변경은 하지 않는다.", archive: "저장소 삭제 / 설정 변경은 하지 않는다." },
+  auth: { token: "인증 토큰을 출력하지 않는다." },
+  label: { delete: "라벨 삭제는 하지 않는다." },
+};
+
+function checkGh(words) {
+  // 전역 옵션(-R owner/repo 등)을 건너뛴다.
+  let i = 1;
+  while (i < words.length && words[i].startsWith("-")) i += words[i] === "-R" || words[i] === "--repo" ? 2 : 1;
+  const group = words[i];
+  const rest = words.slice(i + 1);
+  // 하위 명령: 옵션과 -R / --repo 값을 건너뛴 첫 단어 (gh pr -R o/r merge 3 → merge)
+  const sub = rest.find((w, k) => !w.startsWith("-") && rest[k - 1] !== "-R" && rest[k - 1] !== "--repo");
+  if (!group || group === "help" || group === "version" || words.includes("--help")) return allow();
+  if (group === "api") {
+    const method = rest.find((w, k) => rest[k - 1] === "-X" || rest[k - 1] === "--method") ?? rest.find((w) => w.startsWith("--method="))?.slice(9);
+    const writes = (method && method.toUpperCase() !== "GET") || rest.some((w) => /^(-f|-F|--field|--raw-field|--input)$/.test(w) || /^--(raw-)?field=/.test(w));
+    if (writes && rest.some((w) => /\/pulls\/[^/]+\/(merge|reviews)(\/|$)/.test(w))) return deny("PR 병합 / 승인은 개발자가 GitHub에서 한다.");
+    return writes ? ask("gh api 쓰기 요청은 확인이 필요하다.") : allow();
+  }
+  const denied = GH_DENY[group]?.[sub];
+  if (denied) return deny(denied);
+  if (group in GH_READ && (GH_READ[group] === null || GH_READ[group].includes(sub))) return allow();
+  if (GH_ASK[group]?.includes(sub)) return ask(`gh ${group} ${sub}은 GitHub에 공개되는 작업이다 — 확인이 필요하다.`);
+  return ask(`알 수 없는 gh 명령(gh ${group}${sub ? " " + sub : ""}) — 확인이 필요하다.`);
+}
+
 function checkPathWrite(abs, ctx, { exists = existsSync(abs), action = "수정" } = {}) {
   if (ctx.role === "planner" && !PLANS.test(abs)) return deny("계획 세션은 poc/ai-evaluation/plans/ 안에만 쓴다.");
   if (CACHES.test(abs)) return deny("judge / canary 캐시는 runner만 쓴다.");
@@ -156,11 +208,24 @@ function checkPathWrite(abs, ctx, { exists = existsSync(abs), action = "수정" 
   return allow();
 }
 
+/** 지우려는 폴더 안에 실험 결과 / 생성물 폴더가 있는가 (rm -rf poc, rm -rf poc/ai-evaluation, rm -rf .) */
+function containsGenerated(abs) {
+  try {
+    if (existsSync(resolve(abs, "poc"))) return true;
+    if (/\/poc$/.test(abs)) return existsSync(abs);
+    if (/\/poc\/[^/]+$/.test(abs) && existsSync(abs)) return readdirSync(abs).some((n) => n === "results" || n.startsWith("generated-"));
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 function checkDelete(words, cwd, ctx) {
   const targets = words.slice(1).filter((w) => !w.startsWith("-"));
   for (const t of targets) {
     const abs = resolve(cwd, t);
     if (GENERATED.test(abs + "/") || CACHES.test(abs)) return deny(`실험 결과 / 생성물(${t})은 지우거나 옮기지 않는다.`);
+    if (containsGenerated(abs)) return deny(`${t} 안에 실험 결과 / 생성물 폴더가 있다 — 통째로 지우거나 옮기지 않는다.`);
   }
   if (ctx.role === "planner") return deny("계획 세션은 파일을 지우거나 옮기지 않는다.");
   return allow();
@@ -172,6 +237,7 @@ function checkShell(command, cwd, ctx) {
   for (const words of splitShell(command)) {
     const name = words[0].split("/").pop();
     if (name === "git") results.push(checkGit(words, cwd, ctx));
+    else if (name === "gh") results.push(checkGh(words));
     else if (DELETE_COMMANDS.has(name)) results.push(checkDelete(words, cwd, ctx));
     else if (name === "find" && words.includes("-delete")) results.push(checkDelete(["rm", words[1] ?? "."], cwd, ctx));
   }
