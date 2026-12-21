@@ -129,6 +129,61 @@
 - **768²: ADOPT 후보, 다만 E2-3 다중 seed 확인 후 확정 추천 (지금은 INCONCLUSIVE)** — 생성 시간이 약 43% 줄고(180 → 103초), 초록 known issue 3개가 풀리고, 의미 악화는 2개(크림 파스타, 바다)로 개선(8개 이상)보다 적다. 계획 기준 "동등한 품질에서 생성 비용 감소"를 넘는다고 본다. 다만 계획에 "seed 42에서만 개선되는 조건은 채택하지 않는다"가 있어, E2-2(steps)는 768을 고정해 진행하고 E2-3에서 seed를 늘려 확인하는 것을 추천한다.
 - **512²: REJECT 추천** (위 4절 그대로).
 
-### 6. 개발자 판단
+### 6. 다중 seed 확인 ([#2](https://github.com/OZIIJIN/happy-hunt/issues/2))
+
+> 날짜: 2026-12-21
+
+- **목적**: 5절에서 본 768²의 초록 개선이 해상도 효과인지 seed 42의 노이즈 차이인지 가린다. E2-2(steps)가 E2-1에서 고른 해상도를 고정하므로 계획의 E2-3을 해상도 비교에 한해 앞당겼다.
+- **비교**: 1024² / 768² × seed 42 / 123 / 2026 × Canary 8개. seed 42는 기존 결과를 재사용하고 32장(seed 123 / 2026)을 새로 생성했다 (캐시 재사용 0장, 로그로 확인).
+  - config: `icon-style-v0.7.2-e2-1a-zimage-s123`, `-s2026` (1024²), `icon-style-v0.7.2-e2-1b-zimage-s123`, `-s2026` (768²) — 기존 config에서 version과 `render_model.seed`만 바꿨다.
+- **고정**: Style Spec v0.7.2-a, icon_subject v0.7.0-s11, Z-Image Turbo q8, 9 steps.
+
+512px asset (80px로 표시).
+
+| | 강아지 | 김치찌개 | 초승달 | 요가 | 바다 | 우산 | 운동화 | 사과 |
+|---|---|---|---|---|---|---|---|---|
+| 1024² s42 | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-003.png" width="80" alt="강아지 1024² s42"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-006.png" width="80" alt="김치찌개 1024² s42"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-013.png" width="80" alt="초승달 1024² s42"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-024.png" width="80" alt="요가 1024² s42"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-031.png" width="80" alt="바다 1024² s42"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-037.png" width="80" alt="우산 1024² s42"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-038.png" width="80" alt="운동화 1024² s42"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-040.png" width="80" alt="사과 1024² s42"> |
+| 1024² s123 | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-003.png" width="80" alt="강아지 1024² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-006.png" width="80" alt="김치찌개 1024² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-013.png" width="80" alt="초승달 1024² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-024.png" width="80" alt="요가 1024² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-031.png" width="80" alt="바다 1024² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-037.png" width="80" alt="우산 1024² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-038.png" width="80" alt="운동화 1024² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s123/canary/icon-040.png" width="80" alt="사과 1024² s123"> |
+| 1024² s2026 | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-003.png" width="80" alt="강아지 1024² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-006.png" width="80" alt="김치찌개 1024² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-013.png" width="80" alt="초승달 1024² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-024.png" width="80" alt="요가 1024² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-031.png" width="80" alt="바다 1024² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-037.png" width="80" alt="우산 1024² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-038.png" width="80" alt="운동화 1024² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1a-zimage-s2026/canary/icon-040.png" width="80" alt="사과 1024² s2026"> |
+| 768² s42 | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-003.png" width="80" alt="강아지 768² s42"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-006.png" width="80" alt="김치찌개 768² s42"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-013.png" width="80" alt="초승달 768² s42"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-024.png" width="80" alt="요가 768² s42"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-031.png" width="80" alt="바다 768² s42"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-037.png" width="80" alt="우산 768² s42"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-038.png" width="80" alt="운동화 768² s42"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage/canary/icon-040.png" width="80" alt="사과 768² s42"> |
+| 768² s123 | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-003.png" width="80" alt="강아지 768² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-006.png" width="80" alt="김치찌개 768² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-013.png" width="80" alt="초승달 768² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-024.png" width="80" alt="요가 768² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-031.png" width="80" alt="바다 768² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-037.png" width="80" alt="우산 768² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-038.png" width="80" alt="운동화 768² s123"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s123/canary/icon-040.png" width="80" alt="사과 768² s123"> |
+| 768² s2026 | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-003.png" width="80" alt="강아지 768² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-006.png" width="80" alt="김치찌개 768² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-013.png" width="80" alt="초승달 768² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-024.png" width="80" alt="요가 768² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-031.png" width="80" alt="바다 768² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-037.png" width="80" alt="우산 768² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-038.png" width="80" alt="운동화 768² s2026"> | <img src="../ai-evaluation/results/v0.7.2-e2-1b-zimage-s2026/canary/icon-040.png" width="80" alt="사과 768² s2026"> |
+
+**수치** (8개, 흰 배경 제외, 128px)
+
+| | 채도 | 명도 | 어두운 픽셀(V ≤ 0.3) | 장당 생성 시간 |
+|---|---|---|---|---|
+| 1024² s42 | 0.55 | 0.77 | 0.051 | 약 180초 |
+| 1024² s123 | 0.54 | 0.78 | 0.054 | 173–185초 (16장) |
+| 1024² s2026 | 0.60 | 0.79 | 0.053 | |
+| 768² s42 | 0.57 | 0.80 | 0.067 | 약 101초 |
+| 768² s123 | 0.57 | 0.79 | 0.054 | 99–105초 (16장) |
+| 768² s2026 | 0.59 | 0.75 | 0.060 | |
+
+- 채도 / 명도는 같은 해상도 안의 seed 간 차이가 해상도 간 차이와 비슷하거나 더 크다.
+- 어두운 픽셀만 768²가 세 seed 모두 1024²보다 같거나 높다 (0.054–0.067 vs 0.051–0.054). 차이는 작고 김치찌개 냄비 같은 어두운 면 영향이 커서 외곽선 지표로는 참고만 한다.
+
+**관찰**
+
+| 아이템 | 1024² (s42 / s123 / s2026) | 768² (s42 / s123 / s2026) |
+|---|---|---|
+| 초승달 | **초록** / 노랑 / 노랑 | 노랑(가장자리 연두) / 노랑(가장자리 연두) / **초록** |
+| 바다 | 청록 파도 / 노란 해 + 파도("WAVE" 글자) / 노랑·초록·파랑 띠 | 노란 물마루 / **초록 언덕** / 노란 물마루 + 파도 |
+| 요가 | 파란 사각형 + 사람 / 사람 / 사람 + 매트 | 사람 / 파란 사각형 + **역기 드는 사람** / 파란 사각형 + 서 있는 사람 |
+| 우산 / 운동화 | 6장 모두 여러 색 섞임 | 같음 |
+| 사과 | 빨강 / 빨강 / 주황빛 | 빨강(하이라이트 적음) × 3 |
+| 강아지 / 김치찌개 | 6장 모두 안정적 | 같음 |
+
+- **초록 쏠림은 해상도가 아니라 seed에 따라 나타난다.** 1024²의 초록 초승달은 seed 42에서만, 768²는 seed 2026에서 초록이 나왔다. 5절의 "768²에서 초록 해결"은 seed 42의 노이즈 차이로 본다 (40개 전체는 seed 42만 있어 무지개 / 첫눈 / 고양이는 확인하지 못했다).
+- 바다 / 요가의 의미 붕괴도 해상도와 관계없이 seed마다 다른 형태로 나온다.
+- 8개 × seed 3개라 표본이 작다.
+
+### 7. 판단 (추천 — 결정은 개발자가 한다)
+
+- **768²: ADOPT 추천 (근거는 비용)** — 품질이 낫다는 근거(초록 해결)는 seed 효과로 사라졌지만, 품질이 나빠졌다는 근거도 없다 (seed 간 차이 안에 있다). 생성 시간이 약 43% 준다 (180 → 102초). 계획 기준 "동등한 품질에서 생성 비용 감소"에 해당한다.
+- 초록 쏠림은 seed 의존 문제로 남긴다 — Style Spec / 생성 파라미터 하나로 고칠 대상이 아니라 E7(검증 / 재생성) 쪽 후보다.
+- **512²: REJECT 추천** (4절 그대로).
+
+### 8. 개발자 판단
 
 - —
