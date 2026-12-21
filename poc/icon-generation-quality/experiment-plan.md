@@ -979,7 +979,7 @@ icon-generation-quality/
 
 ### E2. 생성 파라미터
 
-- [ ] E2-1 해상도 비교
+- [x] E2-1 해상도 비교 — 768² 선택, baseline 유지 ([결과](experiment-results-e2.md))
 - [ ] E2-2 Steps 비교
 - [ ] E2-3 다중 Seed 검증
 
