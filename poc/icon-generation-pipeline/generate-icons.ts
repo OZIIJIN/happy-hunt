@@ -78,6 +78,7 @@
  */
 
 import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   existsSync,
   mkdirSync,
@@ -88,7 +89,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateSync } from "node:zlib";
 
@@ -437,6 +438,8 @@ function buildIconPrompt(
   // E1-1 (icon-generation-quality): false면 카테고리 힌트 없이 `Subject: <icon_subject>.`로 조립한다.
   //   기본값 true — 기존 프롬프트 / 캐시 키는 그대로다.
   categoryHint: boolean = true,
+  // E3 (#7): 참조 이미지가 있을 때 Content와 Style 사이에 넣는 지시. undefined면 CONFIG 기준(기존 동작).
+  referenceInstruction?: string,
 ): {
   contentPrompt: string;
   prompt: string;
@@ -461,10 +464,10 @@ function buildIconPrompt(
     : `Subject: ${item.icon_subject}.`;
 
   // 참조 이미지가 있을 때만 Content와 Style 사이에 역할 지시를 넣는다 (없으면 v0.6.1과 같은 프롬프트).
-  const referenceRole =
-    CONFIG.referenceImages.length
-      ? `\n\n${REFERENCE_ROLE_INSTRUCTION}`
-      : "";
+  const role =
+    referenceInstruction ??
+    (CONFIG.referenceImages.length ? REFERENCE_ROLE_INSTRUCTION : "");
+  const referenceRole = role ? `\n\n${role}` : "";
 
   // E1-2: 줄바꿈이 든 Style 블록(formatStyleSpec의 lines / sections)은 그대로 붙인다.
   const styleBlock = styleSpec.includes("\n") ? styleSpec : `Style: ${styleSpec}.`;
@@ -497,6 +500,33 @@ export interface RenderModel {
   /** 없으면 CONFIG.width / height (1024). E2-1: 생성 해상도 비교 — 후처리에서 같은 512 / 64px로 줄인다 */
   width?: number;
   height?: number;
+  /**
+   * E3 (#7): 참조 이미지 (POC_DIR 기준 상대 경로 또는 절대 경로). 있으면 command는 "mflux-generate-flux2-edit"여야 하고
+   * `--image-paths`로 넘긴다. 없으면 CONFIG.referenceImages (기본 []) — 기존 동작 / 캐시 키 그대로.
+   */
+  referenceImages?: string[];
+  /** E3 (#7): 참조 이미지가 있을 때 프롬프트에 넣는 지시. 없으면 REFERENCE_ROLE_INSTRUCTION */
+  referenceInstruction?: string;
+}
+
+const REFERENCE_EDIT_COMMAND = "mflux-generate-flux2-edit";
+
+/** 참조 이미지 파일 내용의 sha256 — 같은 경로의 파일이 바뀌면 캐시 키도 바뀌게 한다 */
+function referenceHashes(paths: string[]): string[] {
+  return paths.map((p) => {
+    const abs = resolve(POC_DIR, p);
+    if (!existsSync(abs)) throw new Error(`참조 이미지가 없다: ${abs}`);
+    return createHash("sha256").update(readFileSync(abs)).digest("hex");
+  });
+}
+
+/** renderModel이 참조 이미지를 쓰면 그 지시, 아니면 undefined (buildIconPrompt가 CONFIG 기준으로 정한다) */
+function referenceInstructionOf(model?: RenderModel): string | undefined {
+  if (!model?.referenceImages?.length) return undefined;
+  if (model.command !== REFERENCE_EDIT_COMMAND) {
+    throw new Error(`render_model.referenceImages는 command "${REFERENCE_EDIT_COMMAND}"에서만 쓴다 (지금: ${model.command})`);
+  }
+  return model.referenceInstruction ?? REFERENCE_ROLE_INSTRUCTION;
 }
 
 type RenderConfig = Omit<typeof CONFIG, "guidance" | "quantization"> & {
@@ -519,6 +549,7 @@ function withModel(model?: RenderModel): RenderConfig {
     seed: model.seed ?? CONFIG.seed,
     width: model.width ?? CONFIG.width,
     height: model.height ?? CONFIG.height,
+    referenceImages: model.referenceImages?.length ? model.referenceImages : CONFIG.referenceImages,
   };
 }
 
@@ -536,7 +567,7 @@ export function renderIcon(
   renderModel?: RenderModel,
   categoryHint?: boolean,
 ): { prompt: string; latencyMs: number } {
-  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint);
+  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint, referenceInstructionOf(renderModel));
   const { latencyMs } = generateImage(prompt, rawPath, withModel(renderModel));
   postProcessImage(rawPath, assetPath, previewPath, CONFIG);
   return { prompt, latencyMs };
@@ -547,7 +578,7 @@ export function renderIcon(
  * canary 캐시 키로 쓴다. Style Spec / 모델 / seed가 바뀌면 키도 바뀐다.
  */
 export function iconRenderKey(item: FinalItem, styleSpec?: string, renderModel?: RenderModel, categoryHint?: boolean): string {
-  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint);
+  const { prompt } = buildIconPrompt(item, styleSpec, categoryHint, referenceInstructionOf(renderModel));
   const { model, quantization, seed, width, height, steps, guidance, referenceImages, outputSize, previewSize } =
     withModel(renderModel);
   return JSON.stringify({
@@ -562,6 +593,8 @@ export function iconRenderKey(item: FinalItem, styleSpec?: string, renderModel?:
     steps,
     guidance,
     referenceImages,
+    // E3 (#7): 참조가 있을 때만 파일 해시를 넣는다 — 참조가 없으면 기존 키 그대로 (기존 캐시 유지).
+    ...(referenceImages.length ? { referenceSha256: referenceHashes(referenceImages) } : {}),
     outputSize,
     previewSize,
   });
@@ -589,7 +622,7 @@ function generateImage(
 
   const referencePaths =
     config.referenceImages.map(
-      (p) => join(POC_DIR, p),
+      (p) => resolve(POC_DIR, p),
     );
 
   for (const p of referencePaths) {
@@ -606,9 +639,9 @@ function generateImage(
     "/usr/bin/time",
     [
       "-l",
-      referencePaths.length
-        ? MFLUX_EDIT_BIN
-        : config.command ?? MFLUX_BIN,
+      // render_model이 있으면 그 command (참조가 있으면 referenceInstructionOf가 flux2-edit인지 확인한다).
+      config.command ??
+        (referencePaths.length ? MFLUX_EDIT_BIN : MFLUX_BIN),
 
       ...(
         referencePaths.length

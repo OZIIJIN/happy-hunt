@@ -8,6 +8,9 @@
  * options.subject_source = "name_en"이면 icon_subject 대신 s11의 영어 이름(name_en)만 그린다.
  * 여기에 options.motif_categories(예: ["ACTIVITY", "PLACE"])를 더하면 그 카테고리만 "<이름>, <대표 오브젝트>"로 그린다.
  *
+ * E3 (#7): options.render_model.referenceImages(참조 이미지 경로)와 options.reference_prompt(참조 지시 파일,
+ * prompts/icon-style/ 아래)를 받는다. 참조 파일의 sha256은 output.reference_sha256과 canary 캐시 키에 남는다.
+ *
  * judge 없음. 판단은 개발자가 canary / 비교 그리드를 보고 한다.
  */
 
@@ -18,9 +21,31 @@ import {
   renderIcon,
   type RenderModel,
 } from "../../icon-generation-pipeline/generate-icons.ts";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadRawResults } from "../core/io.ts";
 import type { RawResult, Suite } from "../core/types.ts";
 import { base, CANARY_IDS, canaryItem, displayInput } from "./icon-subject.ts";
+
+const AI_EVAL_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
+const PIPELINE_DIR = join(AI_EVAL_DIR, "..", "icon-generation-pipeline");
+
+// E3 (#7): options.reference_prompt(ai-evaluation 기준 경로)를 읽어 render_model.referenceInstruction으로 넘긴다.
+function withReference(model: RenderModel | undefined, referencePrompt: unknown): RenderModel | undefined {
+  if (!model?.referenceImages?.length) {
+    if (referencePrompt !== undefined) throw new Error("options.reference_prompt는 render_model.referenceImages가 있을 때만 쓴다");
+    return model;
+  }
+  if (referencePrompt === undefined) return model;
+  if (typeof referencePrompt !== "string") throw new Error("options.reference_prompt는 파일 경로 문자열이다");
+  const text = readFileSync(join(AI_EVAL_DIR, referencePrompt), "utf8")
+    .split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).join(" ");
+  return { ...model, referenceInstruction: text };
+}
+
+const sha256Of = (p: string) => createHash("sha256").update(readFileSync(resolve(PIPELINE_DIR, p))).digest("hex");
 
 const subjectCache = new Map<string, Map<string, RawResult>>();
 
@@ -60,7 +85,8 @@ export const iconStyleSuite: Suite = {
     const src = frozenSubjects(from).get(input.id);
     // E1-2: options.style_format (comma 기본 / lines / sections)
     const style = formatStyleSpec(opts.systemPrompt ?? FIXED_STYLE_SPEC, opts.options.style_format);
-    const renderModel = opts.options.render_model as RenderModel | undefined;
+    const renderModel = withReference(opts.options.render_model as RenderModel | undefined, opts.options.reference_prompt);
+    const referenceSha = renderModel?.referenceImages?.length ? { reference_sha256: renderModel.referenceImages.map(sha256Of) } : {};
     // subject_source "name_en": icon_subject 대신 영어 이름만 넣는다 (v0.7.1-d-zimage-name — icon_subject가 필요한지 확인).
     const nameOnly = opts.options.subject_source === "name_en";
     const out = src?.output as { name_en?: unknown; representative_motif?: unknown } | null | undefined;
@@ -70,7 +96,7 @@ export const iconStyleSuite: Suite = {
     const nameSubject = withMotif ? `${String(out?.name_en ?? "")}, ${String(out?.representative_motif)}` : String(out?.name_en ?? "");
     const subject = nameOnly && out ? { icon_subject_base: nameSubject, subject_source: withMotif ? "name_en+motif" : "name_en" } : {};
     return {
-      output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}), ...(opts.options.category_hint === false ? { category_hint: false } : {}) } : null,
+      output: out ? { ...out, ...subject, style_spec: style, ...(renderModel ? { render_model: renderModel } : {}), ...referenceSha, ...(opts.options.category_hint === false ? { category_hint: false } : {}) } : null,
       error: src ? src.error : `${from}에 ${input.id} 결과가 없음`,
       raw_output: "",
       latency_ms: 0,
