@@ -1,0 +1,27 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.2-e4-2d-zimage-base-neg",
+  "baseline": "v0.7.2-a-zimage-40",
+  "model": "z-image base (mflux-save q8 ~/models/z-image-q8, 50 steps, guidance 4.0, seed 42, 768px, negative prompt E4-2 D: 외곽선 + 명암) (E4-2 1장, #12)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.2-a.txt",
+  "dataset": "datasets/icon-subject-e4-0.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-z-image",
+      "model": "/Users/seoyejin/models/z-image-q8",
+      "quantization": null,
+      "steps": 50,
+      "guidance": 4.0,
+      "extraArgs": [
+        "--base-model",
+        "z-image",
+        "--negative-prompt",
+        "thick dark outlines, ink outlines, contour lines, shading, specular highlights, glossy surface, realistic depth"
+      ],
+      "width": 768,
+      "height": 768
+    }
+  }
+}
