@@ -1,0 +1,25 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.2-e4-0-zimage-base",
+  "baseline": "v0.7.2-a-zimage-40",
+  "model": "z-image base (mflux-save q8 ~/models/z-image-q8, 50 steps, guidance 4.0, seed 42, 768px, negative prompt 없음) (E4-0 smoke test, #12)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.2-a.txt",
+  "dataset": "datasets/icon-subject-e4-0.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-z-image",
+      "model": "/Users/seoyejin/models/z-image-q8",
+      "quantization": null,
+      "steps": 50,
+      "guidance": 4.0,
+      "extraArgs": [
+        "--base-model",
+        "z-image"
+      ],
+      "width": 768,
+      "height": 768
+    }
+  }
+}

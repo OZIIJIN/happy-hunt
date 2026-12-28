@@ -341,6 +341,8 @@ Centered on a plain white background.
 
 ## E4. 이미지 모델 비교
 
+**이슈:** #12
+
 **목적:** Z-Image Turbo의 모델 특성이 스타일 제어 한계에 기여하는지 검증한다. Base 모델의 CFG 및 negative prompt도 검토한다.
 
 **대상 문제:** Q1, Q2, Q3, Q8
@@ -989,15 +991,15 @@ icon-generation-quality/
 
 - [x] E3-0 MFLUX 호환성 확인 — 실행 가능, 아이콘 참조는 사물 누출 / 도형 참조는 색·모양 전이 (#8, [결과](experiment-results-e3.md))
 - [x] E3-1 참조 데이터셋 구성 — 크레용 12종 시트(AI 생성, 로컬 전용) (#6)
-- [ ] E3-2 참조 이미지 효과 비교 (#9)
-- [ ] E3-3 참조 내용 전이 검증 (#9)
+- [ ] E3-2 참조 이미지 효과 비교 — 보류 (#9, [결과](experiment-results-e3.md))
+- [ ] E3-3 참조 내용 전이 검증 — 보류 (#9)
 
 ### E4. 모델 비교
 
-- [ ] E4-0 실행 가능성 확인
-- [ ] E4-1 모델 기본 성능 비교
-- [ ] E4-2 Negative Prompt 검증
-- [ ] E4-3 Base 추론 비용 최적화 (조건부)
+- [x] E4-0 실행 가능성 확인 — 실행 가능, 장당 약 17분 / 10GB (#12, [결과](experiment-results-e4.md))
+- [ ] E4-1 모델 기본 성능 비교 — Base 4개만 진행 후 보류, klein은 E3 판단으로 생략 (#12, [결과](experiment-results-e4.md))
+- [ ] E4-2 Negative Prompt 검증 — D안 1장 진행 후 보류 (#12)
+- [ ] E4-3 Base 추론 비용 최적화 (조건부) — 조건 미충족, 진행 안 함
 
 ### E5. 색 판단 Stage 2
 

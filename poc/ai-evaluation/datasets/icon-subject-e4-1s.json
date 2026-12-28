@@ -1,0 +1,26 @@
+[
+  {
+    "id": "icon-003",
+    "name": "강아지",
+    "category": "ANIMAL",
+    "group": "basic"
+  },
+  {
+    "id": "icon-006",
+    "name": "김치찌개",
+    "category": "FOOD",
+    "group": "compound"
+  },
+  {
+    "id": "icon-013",
+    "name": "초승달",
+    "category": "NATURE",
+    "group": "state"
+  },
+  {
+    "id": "icon-037",
+    "name": "우산",
+    "category": "OBJECT",
+    "group": "basic"
+  }
+]
