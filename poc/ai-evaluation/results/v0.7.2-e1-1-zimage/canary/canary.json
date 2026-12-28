@@ -1,0 +1,98 @@
+[
+  {
+    "id": "icon-003",
+    "input": {
+      "id": "icon-003",
+      "name": "강아지",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Dog head",
+    "image": "canary/icon-003.png",
+    "cached": false
+  },
+  {
+    "id": "icon-005",
+    "input": {
+      "id": "icon-005",
+      "name": "수영",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Pool",
+    "image": "canary/icon-005.png",
+    "cached": false
+  },
+  {
+    "id": "icon-024",
+    "input": {
+      "id": "icon-024",
+      "name": "요가",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "yoga mat",
+    "image": "canary/icon-024.png",
+    "cached": false
+  },
+  {
+    "id": "icon-025",
+    "input": {
+      "id": "icon-025",
+      "name": "자전거 타기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "bicycle wheel",
+    "image": "canary/icon-025.png",
+    "cached": false
+  },
+  {
+    "id": "icon-026",
+    "input": {
+      "id": "icon-026",
+      "name": "낚시",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Fishing rod",
+    "image": "canary/icon-026.png",
+    "cached": false
+  },
+  {
+    "id": "icon-031",
+    "input": {
+      "id": "icon-031",
+      "name": "바다",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Wave",
+    "image": "canary/icon-031.png",
+    "cached": false
+  },
+  {
+    "id": "icon-032",
+    "input": {
+      "id": "icon-032",
+      "name": "놀이공원",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Ferris wheel",
+    "image": "canary/icon-032.png",
+    "cached": false
+  },
+  {
+    "id": "icon-033",
+    "input": {
+      "id": "icon-033",
+      "name": "도서관",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Open Book",
+    "image": "canary/icon-033.png",
+    "cached": false
+  }
+]
