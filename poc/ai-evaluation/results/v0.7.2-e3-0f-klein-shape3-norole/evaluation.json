@@ -1,0 +1,207 @@
+{
+  "config": {
+    "experiment": "icon-style",
+    "version": "v0.7.2-e3-0f-klein-shape3-norole",
+    "baseline": "v0.7.2-a-zimage-40",
+    "model": "flux2-klein-4b (mflux 0.24.0 flux2-edit, q8, 4 steps, guidance 1.0, seed 42, 1024px) + 그림체만 담은 도형 참조 3장(circle-orange, square-blue, triangle-yellow), 참조 지시 없음 (E3-0 smoke test, #8)",
+    "temperature": 0,
+    "prompt": "prompts/icon-style/v0.7.2-a.txt",
+    "dataset": "datasets/icon-subject-e3-0.json",
+    "options": {
+      "icon_subject_from": "v0.7.0-s11",
+      "render_model": {
+        "command": "mflux-generate-flux2-edit",
+        "model": "flux2-klein-4b",
+        "quantization": 8,
+        "steps": 4,
+        "guidance": 1,
+        "referenceImages": [
+          "references/v0.7.1-crayon/style-only/circle-orange.png",
+          "references/v0.7.1-crayon/style-only/square-blue.png",
+          "references/v0.7.1-crayon/style-only/triangle-yellow.png"
+        ]
+      },
+      "reference_prompt": "prompts/icon-style/v0.7.2-e3-ref-none.txt"
+    }
+  },
+  "baseline": "v0.7.2-a-zimage-40",
+  "baseline_judged": true,
+  "judge": null,
+  "metrics": [
+    {
+      "key": "json_success",
+      "label": "JSON Success",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "rule_violation",
+      "label": "Rule Violation",
+      "value": 0,
+      "unit": "%",
+      "higherIsBetter": false,
+      "gate": true
+    },
+    {
+      "key": "check_has_icon_subject",
+      "label": "  └ has_icon_subject",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "latency_p50",
+      "label": "Latency p50",
+      "value": 0,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "latency_max",
+      "label": "Latency max",
+      "value": 0,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "prompt_tokens",
+      "label": "Prompt tokens (합계)",
+      "value": 0,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "output_tokens",
+      "label": "Output tokens (합계)",
+      "value": 0,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    }
+  ],
+  "comparison": {
+    "verdict": "PASS",
+    "counts": {
+      "improved": 0,
+      "same": 2,
+      "regressed": 0,
+      "changed": 0
+    },
+    "worse_gate_metrics": [],
+    "items": [
+      {
+        "id": "icon-037",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-003",
+        "change": "same",
+        "details": []
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "icon-037",
+      "input": {
+        "id": "icon-037",
+        "name": "우산",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Umbrella",
+        "visual_structure": "Closed umbrella shape",
+        "icon_subject_base": "Umbrella, Closed umbrella shape",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-flux2-edit",
+          "model": "flux2-klein-4b",
+          "quantization": 8,
+          "steps": 4,
+          "guidance": 1,
+          "referenceImages": [
+            "references/v0.7.1-crayon/style-only/circle-orange.png",
+            "references/v0.7.1-crayon/style-only/square-blue.png",
+            "references/v0.7.1-crayon/style-only/triangle-yellow.png"
+          ],
+          "referenceInstruction": ""
+        },
+        "reference_sha256": [
+          "3812e309dd30d69ec706cfdd921420f31e038d0ebbb0a4b82ffce9dc730fe9e4",
+          "a7d947cebda9815b0529248e91fcf4262c585f5b954aa17b7ffa01f68e69bfcd",
+          "4f4e004c015204a3f260273df146976e0f6431621e0e6f6126945c73607f52ff"
+        ]
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-flux2-edit",
+          "model": "flux2-klein-4b",
+          "quantization": 8,
+          "steps": 4,
+          "guidance": 1,
+          "referenceImages": [
+            "references/v0.7.1-crayon/style-only/circle-orange.png",
+            "references/v0.7.1-crayon/style-only/square-blue.png",
+            "references/v0.7.1-crayon/style-only/triangle-yellow.png"
+          ],
+          "referenceInstruction": ""
+        },
+        "reference_sha256": [
+          "3812e309dd30d69ec706cfdd921420f31e038d0ebbb0a4b82ffce9dc730fe9e4",
+          "a7d947cebda9815b0529248e91fcf4262c585f5b954aa17b7ffa01f68e69bfcd",
+          "4f4e004c015204a3f260273df146976e0f6431621e0e6f6126945c73607f52ff"
+        ]
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    }
+  ]
+}

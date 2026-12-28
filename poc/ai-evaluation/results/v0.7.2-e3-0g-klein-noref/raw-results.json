@@ -1,0 +1,88 @@
+{
+  "config": {
+    "experiment": "icon-style",
+    "version": "v0.7.2-e3-0g-klein-noref",
+    "baseline": "v0.7.2-a-zimage-40",
+    "model": "flux2-klein-4b (mflux 0.24.0 flux2, q8, 4 steps, guidance 1.0, seed 42, 1024px), 참조 없음 — 참조 효과 대조군 (E3-0 smoke test, #8 / E3-2 B 조건)",
+    "temperature": 0,
+    "prompt": "prompts/icon-style/v0.7.2-a.txt",
+    "dataset": "datasets/icon-subject-e3-0.json",
+    "options": {
+      "icon_subject_from": "v0.7.0-s11",
+      "render_model": {
+        "command": "mflux-generate-flux2",
+        "model": "flux2-klein-4b",
+        "quantization": 8,
+        "steps": 4,
+        "guidance": 1
+      }
+    }
+  },
+  "system_prompt": "Fine-grained matte wax crayon illustration\n\nPlayful naive drawing aesthetic\n\nFlat two-dimensional representation\n\nSoftly rounded organic shapes\n\nCompact, simplified proportions\n\nSlightly wobbly, imperfect handmade shapes\n\nShapes formed directly from filled crayon color areas\n\nEdges defined by the natural boundary of the crayon pigment\n\nGently uneven, grainy crayon edges\n\nDense, even pigment coverage\n\nFine paper grain visible throughout each color area\n\nSubtle, low-contrast crayon texture\n\nColors people commonly associate with each object\n\nEach object in its own real color, slightly dusty\n\nEach color area painted in a uniform flat tone\n\nEssential details formed with small areas of flat color\n\nMinimal internal details\n\nClear recognizable silhouette\n\nPreserve the subject's defining visual features\n\nSingle isolated subject\n\nCentered composition\n\nBalanced white margins\n\nPlain white background\n",
+  "started_at": "2026-12-28T01:51:19.254Z",
+  "results": [
+    {
+      "id": "icon-037",
+      "input": {
+        "id": "icon-037",
+        "name": "우산",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Umbrella",
+        "visual_structure": "Closed umbrella shape",
+        "icon_subject_base": "Umbrella, Closed umbrella shape",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-flux2",
+          "model": "flux2-klein-4b",
+          "quantization": 8,
+          "steps": 4,
+          "guidance": 1
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-003",
+      "input": {
+        "id": "icon-003",
+        "name": "강아지",
+        "category": "ANIMAL",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Dog",
+        "icon_subject_base": "Dog head",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "style_spec": "Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-flux2",
+          "model": "flux2-klein-4b",
+          "quantization": 8,
+          "steps": 4,
+          "guidance": 1
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}
