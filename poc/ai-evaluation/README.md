@@ -81,6 +81,9 @@ Style Spec 실험용. gemma를 다시 돌리지 않고 `options.icon_subject_fro
 icon-style 실험의 baseline은 **v0.7.2-a-zimage-40** (공통 Style Spec v0.7.2-a + Z-Image Turbo + icon_subject, 결정: 2026-12-15). 이전 baseline: v0.7.1-m-zimage (2026-11-26).
 
 - `options.render_model`: 이미지 모델 교체 (`{command, model, quantization, steps, guidance, extraArgs}`, 없으면 FLUX.2 klein 4B).
+- `options.render_model.referenceImages`: 참조 이미지 경로 목록 (`icon-generation-pipeline/` 기준, E3 #7). 있으면 `command`는
+  `mflux-generate-flux2-edit`여야 한다. 파일 sha256이 canary 캐시 키와 `output.reference_sha256`에 들어간다 — 참조 원본은 커밋하지 않아도 된다.
+- `options.reference_prompt`: 참조 지시 파일 (`prompts/icon-style/` 아래, `#` 주석). 없으면 `generate-icons.ts`의 `REFERENCE_ROLE_INSTRUCTION`.
 - `options.subject_source: "name_en"`: icon_subject 대신 s11의 영어 이름만 그린다.
 
 ### canary 이미지

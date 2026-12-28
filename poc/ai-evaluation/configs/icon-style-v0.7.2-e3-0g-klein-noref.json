@@ -1,0 +1,19 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.2-e3-0g-klein-noref",
+  "baseline": "v0.7.2-a-zimage-40",
+  "model": "flux2-klein-4b (mflux 0.24.0 flux2, q8, 4 steps, guidance 1.0, seed 42, 1024px), 참조 없음 — 참조 효과 대조군 (E3-0 smoke test, #8 / E3-2 B 조건)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.2-a.txt",
+  "dataset": "datasets/icon-subject-e3-0.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-flux2",
+      "model": "flux2-klein-4b",
+      "quantization": 8,
+      "steps": 4,
+      "guidance": 1.0
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.2-e3-0e-klein-shape1-norole",
+  "baseline": "v0.7.2-a-zimage-40",
+  "model": "flux2-klein-4b (mflux 0.24.0 flux2-edit, q8, 4 steps, guidance 1.0, seed 42, 1024px) + 그림체만 담은 도형 참조 1장(circle-orange), 참조 지시 없음 (E3-0 smoke test, #8)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.2-a.txt",
+  "dataset": "datasets/icon-subject-e3-0.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-flux2-edit",
+      "model": "flux2-klein-4b",
+      "quantization": 8,
+      "steps": 4,
+      "guidance": 1.0,
+      "referenceImages": [
+        "references/v0.7.1-crayon/style-only/circle-orange.png"
+      ]
+    },
+    "reference_prompt": "prompts/icon-style/v0.7.2-e3-ref-none.txt"
+  }
+}

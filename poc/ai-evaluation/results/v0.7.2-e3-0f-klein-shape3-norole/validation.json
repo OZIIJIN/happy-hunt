@@ -1,0 +1,18 @@
+[
+  {
+    "id": "icon-037",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  },
+  {
+    "id": "icon-003",
+    "checks": {
+      "has_icon_subject": true
+    },
+    "rule_violation": false,
+    "warning": false
+  }
+]
