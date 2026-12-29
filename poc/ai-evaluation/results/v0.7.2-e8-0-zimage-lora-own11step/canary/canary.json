@@ -1,0 +1,14 @@
+[
+  {
+    "id": "icon-037",
+    "input": {
+      "id": "icon-037",
+      "name": "우산",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Umbrella, Closed umbrella shape",
+    "image": "canary/icon-037.png",
+    "cached": false
+  }
+]
