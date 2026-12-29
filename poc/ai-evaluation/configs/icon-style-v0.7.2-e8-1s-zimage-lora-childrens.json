@@ -1,0 +1,29 @@
+{
+  "experiment": "icon-style",
+  "version": "v0.7.2-e8-1s-zimage-lora-childrens",
+  "baseline": "v0.7.2-a-zimage-40",
+  "model": "z-image turbo (원본 가중치 -q 8, 9 steps, seed 42, 768px) + LoRA ostris/z_image_turbo_childrens_drawings scale 1.0 (E8-1 smoke, #14)",
+  "temperature": 0,
+  "prompt": "prompts/icon-style/v0.7.2-a.txt",
+  "dataset": "datasets/icon-subject-e4-0.json",
+  "options": {
+    "icon_subject_from": "v0.7.0-s11",
+    "render_model": {
+      "command": "mflux-generate-z-image-turbo",
+      "model": "z-image-turbo",
+      "quantization": 8,
+      "steps": 9,
+      "guidance": null,
+      "extraArgs": [
+        "--base-model",
+        "z-image-turbo",
+        "--lora-paths",
+        "/Users/seoyejin/models/loras/z_image_turbo_childrens_drawings.safetensors",
+        "--lora-scales",
+        "1.0"
+      ],
+      "width": 768,
+      "height": 768
+    }
+  }
+}

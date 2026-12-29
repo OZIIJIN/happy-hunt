@@ -1,0 +1,50 @@
+[
+  {
+    "id": "icon-003",
+    "input": {
+      "id": "icon-003",
+      "name": "강아지",
+      "category": "ANIMAL",
+      "group": "basic"
+    },
+    "output": "Dog head",
+    "image": "canary/icon-003.png",
+    "cached": false
+  },
+  {
+    "id": "icon-006",
+    "input": {
+      "id": "icon-006",
+      "name": "김치찌개",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Kimchi Stew, Pot with bubbling stew",
+    "image": "canary/icon-006.png",
+    "cached": false
+  },
+  {
+    "id": "icon-013",
+    "input": {
+      "id": "icon-013",
+      "name": "초승달",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Crescent Moon",
+    "image": "canary/icon-013.png",
+    "cached": false
+  },
+  {
+    "id": "icon-037",
+    "input": {
+      "id": "icon-037",
+      "name": "우산",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Umbrella, Closed umbrella shape",
+    "image": "canary/icon-037.png",
+    "cached": false
+  }
+]
