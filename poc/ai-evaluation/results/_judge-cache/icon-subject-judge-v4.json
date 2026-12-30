@@ -3500,6 +3500,146 @@
       "judged_in": "v0.7.0-s11",
       "judge_model": "GPT-6.1-Sol",
       "judged_at": "2026-11-16T05:29:24.361Z"
+    },
+    "9d6b9b071a3e23cf": {
+      "judge_input": {
+        "name": "노을",
+        "category": "NATURE",
+        "output": "Orange sun setting behind a mountain"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The setting sun conveys the sunset associated with the evening glow.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The mountain edge clearly hides part of the sun’s disk.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The setting sun evokes dusk, though the mountain draws attention away from the glowing sky.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The mountain adds a scenic silhouette to the sun.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s12",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-30T13:50:09.363Z"
+    },
+    "0890170b9a308de4": {
+      "judge_input": {
+        "name": "새싹",
+        "category": "NATURE",
+        "output": "Tiny green shoot emerging from soil"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A newly emerging shoot is a sprout.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The soil anchors the tiny shoot and shows where it emerges.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A shoot breaking through soil immediately suggests new plant growth.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The soil serves as the sprout’s base within one motif.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s12",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-30T13:50:09.363Z"
+    },
+    "b4082458e483067b": {
+      "judge_input": {
+        "name": "일출",
+        "category": "NATURE",
+        "output": "Rising sun above horizon line"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The phrase directly names the sun rising at the horizon.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The horizon line gives the sun’s disk a clear position.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A rising disk above the horizon is a familiar sunrise symbol.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The horizon line is integral to the single sunrise symbol.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s12",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-30T13:50:09.363Z"
+    },
+    "37c5fbd4f6ad8de8": {
+      "judge_input": {
+        "name": "첫눈",
+        "category": "NATURE",
+        "output": "Falling snowflake"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A falling snowflake represents snowfall generally and leaves its first occurrence unspecified.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "A snowflake has a familiar branching shape that can be drawn on its own.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A lone falling flake readily suggests snow but gives little indication that the season’s snowfall has just begun.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "One falling flake needs no surrounding scene.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s12",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-30T13:50:09.363Z"
+    },
+    "0eb77135c17a29c9": {
+      "judge_input": {
+        "name": "별똥별",
+        "category": "NATURE",
+        "output": "Falling streak of light"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A falling light streak describes the visible form of a shooting star but could also come from another source.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The streak gives a direction and elongated form but leaves the bright leading point and taper unclear.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A falling streak suggests a meteor, though a bright head with a trailing tail would be easier to recognize.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "A single streak fits in one continuous mark.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s12",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-30T13:50:09.363Z"
     }
   }
 }
