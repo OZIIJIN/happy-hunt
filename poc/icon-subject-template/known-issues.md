@@ -6,7 +6,7 @@
 > [`eval-results-template-v0.7.0-s11-image-40.md`](generated-templates/template-v0.7.0-s11/eval-results-template-v0.7.0-s11-image-40.md)
 
 > 재개: 2026-12-30, **ACTIVITY · NATURE 블록만** (개발자 결정, #19). 근거: [`eval-results-v0.7.2-19a-lora-cause.md`](eval-results-v0.7.2-19a-lora-cause.md) —
-> LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 사전 분류상 문구 의심, ACTIVITY 4 / 7 · NATURE 4 / 12 실패. 다른 카테고리 블록은 아래 동결 상태를 유지한다.
+> LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 사전 분류상 문구 의심, ACTIVITY 4 / 7 · NATURE 4 / 12 실패. 다른 카테고리 블록은 아래 동결 상태를 유지한다. 블록 개정: #22 (v0.7.0-s12)
 
 ## 동결 상태
 
