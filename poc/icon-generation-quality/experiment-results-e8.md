@@ -1,9 +1,9 @@
-# E8. Style LoRA — 실험 결과 (진행 중)
+# E8. Style LoRA — 실험 결과 (일시 중단, #19 먼저)
 
 계획: [`experiment-plan.md`](experiment-plan.md) E8. 결정은 ADOPT / REJECT / INCONCLUSIVE로 기록한다. 이슈: #14
 LoRA 개념과 이번 학습 / 적용 방식 설명: [`lora-explainer.md`](lora-explainer.md)
 
-> 날짜: 2026-12-28 ~ 2026-12-29
+> 날짜: 2026-12-28 ~ 2026-12-30
 
 ## 1. 실험 개요
 
@@ -16,7 +16,7 @@ LoRA 개념과 이번 학습 / 적용 방식 설명: [`lora-explainer.md`](lora-
 |---|---|---|---|
 | E8-0 호환성 · 비용 | Base / Turbo LoRA 지원, q8, 24GB, 라이선스 | Turbo 기준 적용 · 학습 · 불러오기 확인 | Turbo만 확인. Base 지원, 학습 데이터 라이선스 남음 |
 | E8-1 공개 LoRA | 후보 1~2개 × scale 4단계 × 4개 아이템 → Canary 8 | 2개 × scale 1.0 × 우산 1장 | 축소 진행 후 중단 |
-| E8-2 자체 데이터셋 | 카테고리별 50장 | 기존 크레용 레퍼런스 11장 | 일부 |
+| E8-2 자체 데이터셋 | 카테고리별 50장 | 1차 11장 → 2차 44장 (ChatGPT 시트, 겹치는 / 애매한 17개 제외) 재학습 | 2차 미채택, 1차 550 유지 (6절) |
 | E8-3 Caption | `hhcrayonstyle, an apple` | 같은 형식 11개 | 11장 기준 완료 |
 | E8-4 자체 학습 | 소규모 → 본 학습 → 체크포인트 비교 → 선택 → 신규 아이템 검증 | 11장 rank 16 본 학습, 체크포인트 5개 × 아이템 4개 비교 생성 | **1차(11장 축소판)**. 체크포인트 550 선택(5절), 신규 아이템 검증 안 함 |
 | E8-5 Style Spec 결합 | A~D 비교 | — | 안 함 |
@@ -142,15 +142,81 @@ scale 비교와 Canary 8 비교를 하지 않고 자체 학습으로 넘어갔�
 - 선 색: 330은 운동화 외곽선 · 우산 손잡이가 검정, 550은 갈색 계열이 많다 (seed 2026은 550도 진함). 레퍼런스(검은 외곽선 없음)에는 550이 조금 더 가깝다.
 - **디테일 손실은 모든 seed에서 그대로다** (강아지 얼굴 단순화, 김치찌개 건더기 없음). 체크포인트로 해결되지 않는다.
 
-## 6. 판단
+## 6. E8-2 2차 학습 — 44장 (#17, 2026-12-30)
+
+### 6.1 학습
+
+| 항목 | 값 |
+|---|---|
+| 데이터 | 44장 = 1차 11장 + 신규 33장. 신규는 개발자가 ChatGPT로 만든 2×5 시트 5장(`references/v0.7.1-crayon/{food, animals, objects, nature, activities-places}.png`, gitignore)에서 잘라냄 |
+| 제외 | 시트 50개 중 17개: Canary / 평가셋과 겹치는 14개(딸기, 아이스크림, 강아지, 고양이, 우산, 책, 연필, 머그, 초승달, 단풍잎, 비구름, 새싹, 눈송이, 볼링공) + 애매한 3개(해, 롤러스케이트, 복숭아). 튤립은 평가셋과 겹치지만 개발자 결정으로 포함 |
+| 전처리 | 잉크 영역을 잘라 긴 변 256px로 줄인 뒤 512² 흰 캔버스 가운데에 배치 (1차 11장과 같은 크기 비율) |
+| 캡션 | `hhcrayonstyle, <사물>` |
+| 설정 | 1차와 같음 (rank 16, lr 1e-4, timestep 4~9, 15~29층 q / k / v, seed 42). **20 epoch = 880 step** (1차는 50 epoch) |
+| 시간 / 메모리 | 2시간 46분 (step당 약 11.2초) / 최대 18.5GB (`time` peak footprint) |
+| 체크포인트 | 220 / 440 / 660 / 880 step. loss는 기록 안 됨 |
+| 위치 | 저장소 밖 `~/models/lora-train/e8-2b-44img/` |
+
+### 6.2 비교 생성
+
+- 5절과 같은 조건 (Canary 8, seed 42, scale 1.0, `v0.7.2-e8-trig.txt`). config `icon-style-v0.7.2-e8-2b-ck{220,440,660,880}-s42`, 각 `--all`.
+- 생성 장당 약 116초, config당 약 15분 30초. 실행 중 swap 12~13GB였지만 메모리 여유 78~80%, 속도 저하 없음.
+- 1차 550 / LoRA 없음은 5절 결과를 다시 썼다.
+
+| 조건 (seed 42) | 강아지 | 김치찌개 | 초승달 | 요가 | 바다 | 우산 | 운동화 | 사과 |
+|---|---|---|---|---|---|---|---|---|
+| 트리거, LoRA 없음 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-003.png" width="80" alt="강아지 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-006.png" width="80" alt="김치찌개 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-013.png" width="80" alt="초승달 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-024.png" width="80" alt="요가 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-031.png" width="80" alt="바다 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-037.png" width="80" alt="우산 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-038.png" width="80" alt="운동화 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-040.png" width="80" alt="사과 트리거, LoRA 없음"> |
+| 1차 550 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-003.png" width="80" alt="강아지 1차 550"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-006.png" width="80" alt="김치찌개 1차 550"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-013.png" width="80" alt="초승달 1차 550"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-024.png" width="80" alt="요가 1차 550"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-031.png" width="80" alt="바다 1차 550"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-037.png" width="80" alt="우산 1차 550"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-038.png" width="80" alt="운동화 1차 550"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-040.png" width="80" alt="사과 1차 550"> |
+| 2차 220 | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-003.png" width="80" alt="강아지 2차 220"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-006.png" width="80" alt="김치찌개 2차 220"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-013.png" width="80" alt="초승달 2차 220"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-024.png" width="80" alt="요가 2차 220"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-031.png" width="80" alt="바다 2차 220"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-037.png" width="80" alt="우산 2차 220"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-038.png" width="80" alt="운동화 2차 220"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck220-s42/canary/icon-040.png" width="80" alt="사과 2차 220"> |
+| 2차 440 | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-003.png" width="80" alt="강아지 2차 440"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-006.png" width="80" alt="김치찌개 2차 440"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-013.png" width="80" alt="초승달 2차 440"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-024.png" width="80" alt="요가 2차 440"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-031.png" width="80" alt="바다 2차 440"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-037.png" width="80" alt="우산 2차 440"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-038.png" width="80" alt="운동화 2차 440"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck440-s42/canary/icon-040.png" width="80" alt="사과 2차 440"> |
+| 2차 660 | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-003.png" width="80" alt="강아지 2차 660"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-006.png" width="80" alt="김치찌개 2차 660"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-013.png" width="80" alt="초승달 2차 660"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-024.png" width="80" alt="요가 2차 660"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-031.png" width="80" alt="바다 2차 660"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-037.png" width="80" alt="우산 2차 660"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-038.png" width="80" alt="운동화 2차 660"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck660-s42/canary/icon-040.png" width="80" alt="사과 2차 660"> |
+| 2차 880 | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-003.png" width="80" alt="강아지 2차 880"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-006.png" width="80" alt="김치찌개 2차 880"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-013.png" width="80" alt="초승달 2차 880"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-024.png" width="80" alt="요가 2차 880"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-031.png" width="80" alt="바다 2차 880"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-037.png" width="80" alt="우산 2차 880"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-038.png" width="80" alt="운동화 2차 880"> | <img src="../ai-evaluation/results/v0.7.2-e8-2b-ck880-s42/canary/icon-040.png" width="80" alt="사과 2차 880"> |
+
+### 6.3 관찰
+
+- **2차 체크포인트끼리는 차이가 작다.** 예외는 바다(220은 노란 구름, 440~부터 해)와 우산 색 조합 정도.
+- **1차 550과 비교**: 2차는 운동화에 어두운 외곽선이 생기고(220 / 440 진함, 660 / 880 회색), 김치찌개 냄비 · 강아지 귀가 진한 갈색, 우산에 탁한 칸(회색 / 보라)이 섞인다.
+  1차가 더 밝은 파스텔이고 외곽선이 없다.
+- 디테일 손실(김치찌개 김, 강아지 입 · 흰 무늬, 사과 하이라이트)은 2차에서도 그대로다. 학습 데이터 44장 자체가 외곽선 · 하이라이트 없는 단순한 색면이라,
+  데이터를 늘려도 단순함은 같이 배우는 것으로 보인다 (추론).
+- 요가 · 바다 · 초승달은 1차 / 2차 모두 무너진다. LoRA 없음에서도 요가는 덩어리, 초승달은 초록이라 LoRA 이전 단계의 문제로 보였다 → 6.4.
+
+### 6.4 icon_subject 문구 확인 (참고, seed 42)
+
+- 1차 550 LoRA, seed 42에서 **icon_subject 문구만 바꿔** 직접 mflux로 그렸다 (runner 밖, 파이프라인 변경 없음). 프롬프트 조립은 runner와 같다:
+  `Subject: <문구> (<카테고리 힌트>).` + 빈 줄 + `Style: <v0.7.2-e8-trig 쉼표 연결>.`
+- 대조군: 원래 문구 `yoga mat`으로 다시 그린 이미지가 runner 원본(`_canary-cache/976123d98fda313d.raw.png`)과 픽셀 차이 0 → 조건이 같다.
+- 이미지: [`e8-2-subject-probe/`](e8-2-subject-probe/)
+
+| | 요가 | 바다 | 초승달 |
+|---|---|---|---|
+| 원래 문구 (v0.7.0-s11) | `yoga mat`<br><img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-024.png" width="120" alt="요가 원래 문구"> | `Wave`<br><img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-031.png" width="120" alt="바다 원래 문구"> | `Crescent Moon`<br><img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-013.png" width="120" alt="초승달 원래 문구"> |
+| 바꾼 문구 | `a rolled-up purple yoga mat`<br><img src="e8-2-subject-probe/icon-024.png" width="120" alt="요가 바꾼 문구"> | `a single curling ocean wave with white foam`<br><img src="e8-2-subject-probe/icon-031.png" width="120" alt="바다 바꾼 문구"> | `a glowing crescent moon`<br><img src="e8-2-subject-probe/icon-013.png" width="120" alt="초승달 바꾼 문구"> |
+
+- 세 개 모두 바꾼 문구에서 대상이 바로 읽히고, LoRA 그림체(외곽선 없는 색면 + 펠트 질감)는 그대로다. 초승달은 색 단어 없이 `glowing`만으로 노랑이 됐다
+  (고유색 대상에 색을 넣지 않는 규칙은 지킴).
+- **한계**: seed 42 한 장씩, 아이템 3개. 바꾼 문구는 이 세 그림을 보고 손으로 고른 것이라 **평가셋 과적합 위험**이 있고, icon_subject 단계(gemma)가 이런 문구를
+  만들 수 있는지는 확인하지 않았다. 5.4에서 바다 · 요가는 seed 123 / 2026에서 나아지기도 했다 (seed 탓이 섞여 있음). 초승달 색은 조건마다 달랐다
+  (4.4: 기존 Turbo 768²는 노랑, 트리거 대조군은 초록).
+- icon-subject 동결 문서(`poc/icon-subject-template/known-issues.md`)는 바다를 "문구는 그럴듯한데 그림 모델이 못 그린 문제"로 분류했다. Z-Image + LoRA 조건에서는
+  문구 쪽 원인일 수 있다 — 동결 문서는 아직 고치지 않는다.
+
+## 7. 판단
 
 - **개발자 판단 (2026-12-29)**: "lora가 확실히 다르다" — 자체 LoRA가 프롬프트 / 참조 / 모델 교체로 못 간 그림체 변화를 만들었다.
 - **체크포인트: 550 step (개발자 선택, 2026-12-30).** 330과의 차이는 작다 (선 색 정도).
 - **E8-4 1차: INCONCLUSIVE (진행 중)** — 그림체 전이와 seed 안정성은 확인했다. 의미 보존(디테일 손실)과 신규 아이템 검증은 남았다.
+- **E8-2 2차(44장): 미채택, 1차 550 유지 (개발자 판단, 2026-12-30)** — "1차 550이 나아 보인다". 2차는 외곽선이 생기고 색이 탁해졌다.
+  한계: seed 42 한 장씩만 비교했고(1차는 seed 3개), 데이터(11 → 44장)와 epoch(50 → 20)가 함께 바뀌어 원인을 가를 수 없다.
+- **요가 · 바다 · 초승달 실패는 LoRA보다 icon_subject 문구 쪽일 가능성이 크다 (개발자도 같은 의견, 2026-12-30)** — 6.4에서 문구만 바꿔 세 개 모두 나아졌다.
+  단 seed 42 · 손으로 고른 문구라 평가셋 전체의 비율은 모른다.
 - baseline은 바꾸지 않는다 (`v0.7.2-a-zimage-40` 유지).
 
-## 7. 다음
+## 8. 다음
 
+- **E8 일시 중단 (개발자 결정, 2026-12-30)**: icon_subject 문구 때문에 LoRA 결과를 제대로 판단할 수 없어, icon_subject 문제(#19)를 먼저 푼다. E8은 그 뒤 다시 본다.
 - 줄인 항목(필요할 때만): scale 0.4 / 0.7, 대조군 우산 재생성.
-- E8-2(50장 확대 + 재학습, #17)를 먼저 하고, E8-5(Style Spec 결합)는 그 결과를 보고 정한다 (개발자 결정, 2026-12-30).
+- E8-2는 위 판단으로 마무리. E8-5(Style Spec 결합)는 아직 정하지 않았다.
+- icon_subject 원인 비율 확인 (#19): 1차 550 LoRA로 평가셋 40개를 그려 실패를 "문구 원인 / 그림 원인"으로 나누고, icon-subject 재개 조건
+  (`poc/icon-subject-template/known-issues.md`)을 채우는지 본다.
 - 출시 전: OpenAI 최신 약관 재확인, Flat Color 원본 라이선스 재확인 (쓰게 되면).
