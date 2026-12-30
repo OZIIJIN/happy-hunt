@@ -1037,7 +1037,7 @@ icon-generation-quality/
 - [ ] E8-1 공개 LoRA 적용 — 2개 × scale 1.0 × 우산 1장으로 축소 진행 후 중단, 레퍼런스와 거리가 멂 (#14, [결과](experiment-results-e8.md))
 - [ ] E8-2 자체 데이터셋 구축 — 기존 크레용 레퍼런스 11장만 (목표 50장)
 - [x] E8-3 Caption 구성 — `hhcrayonstyle, <사물>` 11장 기준
-- [ ] E8-4 자체 학습 — 1차(11장 축소판): rank 16 550 step, 체크포인트 5개 비교 생성. 체크포인트 선택 · 신규 아이템 검증 남음 (#14, [결과](experiment-results-e8.md))
+- [ ] E8-4 자체 학습 — 1차(11장 축소판): rank 16 550 step, 체크포인트 5개 비교 생성. 체크포인트 550 선택(#16, seed 3개) · 신규 아이템 검증 남음 (#14, [결과](experiment-results-e8.md))
 - [ ] E8-5 Style Spec 결합 비교
 
 ### 최종 통합

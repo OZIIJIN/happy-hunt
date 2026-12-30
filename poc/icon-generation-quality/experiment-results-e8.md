@@ -18,7 +18,7 @@ LoRA 개념과 이번 학습 / 적용 방식 설명: [`lora-explainer.md`](lora-
 | E8-1 공개 LoRA | 후보 1~2개 × scale 4단계 × 4개 아이템 → Canary 8 | 2개 × scale 1.0 × 우산 1장 | 축소 진행 후 중단 |
 | E8-2 자체 데이터셋 | 카테고리별 50장 | 기존 크레용 레퍼런스 11장 | 일부 |
 | E8-3 Caption | `hhcrayonstyle, an apple` | 같은 형식 11개 | 11장 기준 완료 |
-| E8-4 자체 학습 | 소규모 → 본 학습 → 체크포인트 비교 → 선택 → 신규 아이템 검증 | 11장 rank 16 본 학습, 체크포인트 5개 × 아이템 4개 비교 생성 | **1차(11장 축소판)**. 선택 / 검증 안 함 |
+| E8-4 자체 학습 | 소규모 → 본 학습 → 체크포인트 비교 → 선택 → 신규 아이템 검증 | 11장 rank 16 본 학습, 체크포인트 5개 × 아이템 4개 비교 생성 | **1차(11장 축소판)**. 체크포인트 550 선택(5절), 신규 아이템 검증 안 함 |
 | E8-5 Style Spec 결합 | A~D 비교 | — | 안 함 |
 
 E8-2(50장)보다 E8-4를 먼저 한 것은 개발자 결정이다 ("지금 있는 11장으로 본 학습 돌려줘", 2026-12-28).
@@ -100,15 +100,57 @@ scale 비교와 Canary 8 비교를 하지 않고 자체 학습으로 넘어갔�
 - 학습 이미지 복제 여부: 이번 4개 아이템과 비슷한 사물이 학습 데이터에 없어 판단하기 어렵다. 우산의 노랑 · 주황이 학습 팔레트(배, 감)에서 왔는지도 가릴 수 없다.
 - 조건의 한계: seed 1개, 아이템 4개, 학습 데이터 11장 (목표 50장), scale 1.0만.
 
-## 5. 판단
+## 5. E8-4 체크포인트 선택 (#16, 2026-12-30)
+
+### 5.1 조건
+
+- 4.2와 같은 프롬프트 / 불러오기 방식 / scale 1.0, 평가셋 `datasets/icon-subject-canary8.json` (8개; 강아지 / 김치찌개 / 초승달 / 요가 / 바다 / 우산 / 운동화 / 사과).
+- 1단계: LoRA 없음 / 110 / 330 / 550 × seed 42. 2단계: 330 / 550 × seed 123 / 2026. 220 / 440은 제외.
+- 계획(4장 "다음")에서 줄인 것: **scale은 1.0만**, 다중 seed는 330 / 550만, 대조군과 110은 seed 42만.
+- 이미지는 `--step canary --all`(또는 `--config … --all`)로 평가셋 전체를 그렸다. `--all` 없이 돌린 첫 배치(`_batch/v0.7.2-e8-4b-s42`)는 고정 canary와 겹치는 3장만 그렸고,
+  그 배치와 각 `report.md`의 "PASS, Same 8"은 그림 비교가 아니므로 **근거로 쓰지 않는다**. judge는 돌리지 않았다.
+- 생성 시간: LoRA 조건 장당 116~138초. **LoRA 없음은 다시 장당 약 20분**(1,142~1,237초), 실행 중 swap 약 22GB (4.3의 대조군 현상과 같음, 원인 미확인).
+
+### 5.2 결과 — seed 42
+
+| 조건 | 강아지 | 김치찌개 | 초승달 | 요가 | 바다 | 우산 | 운동화 | 사과 |
+|---|---|---|---|---|---|---|---|---|
+| baseline `v0.7.2-a-zimage-40` | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-003.png" width="80" alt="강아지 baseline v0.7.2-a-zimage-40"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-006.png" width="80" alt="김치찌개 baseline v0.7.2-a-zimage-40"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-013.png" width="80" alt="초승달 baseline v0.7.2-a-zimage-40"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-024.png" width="80" alt="요가 baseline v0.7.2-a-zimage-40"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-031.png" width="80" alt="바다 baseline v0.7.2-a-zimage-40"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-037.png" width="80" alt="우산 baseline v0.7.2-a-zimage-40"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-038.png" width="80" alt="운동화 baseline v0.7.2-a-zimage-40"> | <img src="../ai-evaluation/results/v0.7.2-a-zimage-40/canary/icon-040.png" width="80" alt="사과 baseline v0.7.2-a-zimage-40"> |
+| 트리거, LoRA 없음 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-003.png" width="80" alt="강아지 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-006.png" width="80" alt="김치찌개 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-013.png" width="80" alt="초승달 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-024.png" width="80" alt="요가 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-031.png" width="80" alt="바다 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-037.png" width="80" alt="우산 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-038.png" width="80" alt="운동화 트리거, LoRA 없음"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-nolora-s42/canary/icon-040.png" width="80" alt="사과 트리거, LoRA 없음"> |
+| LoRA 110 step | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-003.png" width="80" alt="강아지 LoRA 110 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-006.png" width="80" alt="김치찌개 LoRA 110 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-013.png" width="80" alt="초승달 LoRA 110 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-024.png" width="80" alt="요가 LoRA 110 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-031.png" width="80" alt="바다 LoRA 110 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-037.png" width="80" alt="우산 LoRA 110 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-038.png" width="80" alt="운동화 LoRA 110 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck110-s42/canary/icon-040.png" width="80" alt="사과 LoRA 110 step"> |
+| LoRA 330 step | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-003.png" width="80" alt="강아지 LoRA 330 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-006.png" width="80" alt="김치찌개 LoRA 330 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-013.png" width="80" alt="초승달 LoRA 330 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-024.png" width="80" alt="요가 LoRA 330 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-031.png" width="80" alt="바다 LoRA 330 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-037.png" width="80" alt="우산 LoRA 330 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-038.png" width="80" alt="운동화 LoRA 330 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-040.png" width="80" alt="사과 LoRA 330 step"> |
+| LoRA 550 step | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-003.png" width="80" alt="강아지 LoRA 550 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-006.png" width="80" alt="김치찌개 LoRA 550 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-013.png" width="80" alt="초승달 LoRA 550 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-024.png" width="80" alt="요가 LoRA 550 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-031.png" width="80" alt="바다 LoRA 550 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-037.png" width="80" alt="우산 LoRA 550 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-038.png" width="80" alt="운동화 LoRA 550 step"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-040.png" width="80" alt="사과 LoRA 550 step"> |
+
+### 5.3 결과 — 330 / 550 × seed 3개
+
+| 조건 | 강아지 | 김치찌개 | 초승달 | 요가 | 바다 | 우산 | 운동화 | 사과 |
+|---|---|---|---|---|---|---|---|---|
+| LoRA 330 · seed 42 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-003.png" width="80" alt="강아지 LoRA 330 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-006.png" width="80" alt="김치찌개 LoRA 330 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-013.png" width="80" alt="초승달 LoRA 330 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-024.png" width="80" alt="요가 LoRA 330 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-031.png" width="80" alt="바다 LoRA 330 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-037.png" width="80" alt="우산 LoRA 330 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-038.png" width="80" alt="운동화 LoRA 330 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s42/canary/icon-040.png" width="80" alt="사과 LoRA 330 · seed 42"> |
+| LoRA 330 · seed 123 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-003.png" width="80" alt="강아지 LoRA 330 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-006.png" width="80" alt="김치찌개 LoRA 330 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-013.png" width="80" alt="초승달 LoRA 330 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-024.png" width="80" alt="요가 LoRA 330 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-031.png" width="80" alt="바다 LoRA 330 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-037.png" width="80" alt="우산 LoRA 330 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-038.png" width="80" alt="운동화 LoRA 330 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s123/canary/icon-040.png" width="80" alt="사과 LoRA 330 · seed 123"> |
+| LoRA 330 · seed 2026 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-003.png" width="80" alt="강아지 LoRA 330 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-006.png" width="80" alt="김치찌개 LoRA 330 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-013.png" width="80" alt="초승달 LoRA 330 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-024.png" width="80" alt="요가 LoRA 330 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-031.png" width="80" alt="바다 LoRA 330 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-037.png" width="80" alt="우산 LoRA 330 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-038.png" width="80" alt="운동화 LoRA 330 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck330-s2026/canary/icon-040.png" width="80" alt="사과 LoRA 330 · seed 2026"> |
+| LoRA 550 · seed 42 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-003.png" width="80" alt="강아지 LoRA 550 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-006.png" width="80" alt="김치찌개 LoRA 550 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-013.png" width="80" alt="초승달 LoRA 550 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-024.png" width="80" alt="요가 LoRA 550 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-031.png" width="80" alt="바다 LoRA 550 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-037.png" width="80" alt="우산 LoRA 550 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-038.png" width="80" alt="운동화 LoRA 550 · seed 42"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s42/canary/icon-040.png" width="80" alt="사과 LoRA 550 · seed 42"> |
+| LoRA 550 · seed 123 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-003.png" width="80" alt="강아지 LoRA 550 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-006.png" width="80" alt="김치찌개 LoRA 550 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-013.png" width="80" alt="초승달 LoRA 550 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-024.png" width="80" alt="요가 LoRA 550 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-031.png" width="80" alt="바다 LoRA 550 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-037.png" width="80" alt="우산 LoRA 550 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-038.png" width="80" alt="운동화 LoRA 550 · seed 123"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s123/canary/icon-040.png" width="80" alt="사과 LoRA 550 · seed 123"> |
+| LoRA 550 · seed 2026 | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-003.png" width="80" alt="강아지 LoRA 550 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-006.png" width="80" alt="김치찌개 LoRA 550 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-013.png" width="80" alt="초승달 LoRA 550 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-024.png" width="80" alt="요가 LoRA 550 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-031.png" width="80" alt="바다 LoRA 550 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-037.png" width="80" alt="우산 LoRA 550 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-038.png" width="80" alt="운동화 LoRA 550 · seed 2026"> | <img src="../ai-evaluation/results/v0.7.2-e8-4b-ck550-s2026/canary/icon-040.png" width="80" alt="사과 LoRA 550 · seed 2026"> |
+
+
+### 5.4 관찰
+
+- **그림체는 seed가 바뀌어도 안정적이다.** 6행 모두 둥근 색면 + 고운 질감 + 차분한 색. 다만 운동화 외곽선, 우산 손잡이는 진한 선이 남는다.
+- **체크포인트보다 seed 차이가 크다.** 같은 seed면 330과 550은 대부분 구도와 색이 비슷하다 (예외: 요가 seed 123 — 330은 사람, 550은 말린 매트).
+- seed 42의 실패 일부는 seed 탓이었다 — 바다는 seed 123 / 2026에서 파도로 읽힌다. 요가는 seed마다 다르고 LoRA 없음(seed 42)도 매트로 읽히지 않아 `icon_subject`(`yoga mat`) 쪽 문제일 수 있다.
+- 110은 seed 42에서 운동화 끈, 사과 꼭지가 빠져 330 / 550보다 형태 정보가 적다.
+- 선 색: 330은 운동화 외곽선 · 우산 손잡이가 검정, 550은 갈색 계열이 많다 (seed 2026은 550도 진함). 레퍼런스(검은 외곽선 없음)에는 550이 조금 더 가깝다.
+- **디테일 손실은 모든 seed에서 그대로다** (강아지 얼굴 단순화, 김치찌개 건더기 없음). 체크포인트로 해결되지 않는다.
+
+## 6. 판단
 
 - **개발자 판단 (2026-12-29)**: "lora가 확실히 다르다" — 자체 LoRA가 프롬프트 / 참조 / 모델 교체로 못 간 그림체 변화를 만들었다.
-- **E8-4 1차: INCONCLUSIVE (진행 중)** — 그림체가 옮겨지는 것은 확인했다. 체크포인트 선택, 의미 보존(디테일 손실), 신규 아이템 검증은 아직이다.
-- 체크포인트 선택: (개발자 판단 대기)
+- **체크포인트: 550 step (개발자 선택, 2026-12-30).** 330과의 차이는 작다 (선 색 정도).
+- **E8-4 1차: INCONCLUSIVE (진행 중)** — 그림체 전이와 seed 안정성은 확인했다. 의미 보존(디테일 손실)과 신규 아이템 검증은 남았다.
 - baseline은 바꾸지 않는다 (`v0.7.2-a-zimage-40` 유지).
 
-## 6. 다음
+## 7. 다음
 
-- E8-4 체크포인트 선택: 다중 seed(3개 이상), Canary 8, scale 0.4 / 0.7 / 1.0 (계획 E8-1 값), 대조군 우산 재생성.
-- 결과를 보고 E8-2(50장 확대)와 E8-5(Style Spec 결합) 착수 여부를 정한다.
+- 줄인 항목(필요할 때만): scale 0.4 / 0.7, 대조군 우산 재생성.
+- E8-2(50장 확대 + 재학습, #17)를 먼저 하고, E8-5(Style Spec 결합)는 그 결과를 보고 정한다 (개발자 결정, 2026-12-30).
 - 출시 전: OpenAI 최신 약관 재확인, Flat Color 원본 라이선스 재확인 (쓰게 되면).
