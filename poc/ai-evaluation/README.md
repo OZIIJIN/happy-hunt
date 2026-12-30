@@ -241,6 +241,7 @@ poc/ai-evaluation/
   | v0.7.0-s9 | 40 / v4 | 출력 구조 split (FOOD / OBJECT / NATURE = name_en + visual_structure 코드 조립). Identity 100%, NATURE는 공간 관계를 잃어 회귀 7개 | FAIL (s8 유지) |
   | v0.7.0-s10 | 40 / v4 | FOOD / OBJECT만 split (`split_categories`), NATURE는 s8 방식. 모든 지표 s8 이상, Representative 95%. 다른 카테고리 흔들림 확인. 딸기 케이크 canary는 디테일 ✅ / 형태(둥근 2단) ❌ | WARNING → **채택, 새 baseline** |
   | v0.7.0-s11 | 40 / v4 | 카테고리별 프롬프트 완전 분리 (RULE 블록). 지표는 s10과 비슷, prompt 토큰 −39%. 수영 `Pool`(레인 라인 있으면 더 직관적), 고드름 회귀, 딸기 케이크는 조각이 더 나음 | FAIL → **채택 (구조), 새 baseline** |
+  | v0.7.0-s12 | 40 / v4 | ACTIVITY · NATURE 규칙 문장 추가 (#22). 문구 9개 변경, LoRA 550 그림에서 개선 2(일출, 자전거) / 회귀 4(노을, 수영, 무지개, 별똥별) — [결과](../icon-subject-template/generated-templates/template-v0.7.0-s12/eval-results-template-v0.7.0-s12.md) | WARNING → **폐기, s11 유지** |
 
   - **icon-subject는 v0.7.0-s11에서 동결** (결정: 2026-11-16). 40장 이미지 평가 후 개별 항목 최적화는 보류하고 v0.7.1 Style Spec으로 넘어간다.
     Known Issues와 재개 조건: [`poc/icon-subject-template/known-issues.md`](../icon-subject-template/known-issues.md)
