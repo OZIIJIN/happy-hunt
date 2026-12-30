@@ -244,6 +244,8 @@ poc/ai-evaluation/
 
   - **icon-subject는 v0.7.0-s11에서 동결** (결정: 2026-11-16). 40장 이미지 평가 후 개별 항목 최적화는 보류하고 v0.7.1 Style Spec으로 넘어간다.
     Known Issues와 재개 조건: [`poc/icon-subject-template/known-issues.md`](../icon-subject-template/known-issues.md)
+  - **2026-12-30: ACTIVITY · NATURE 블록만 재개** (#19). LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 문구 의심, 두 카테고리에 몰림.
+    다른 블록은 동결 유지. 근거: [`eval-results-v0.7.2-19a-lora-cause.md`](../icon-subject-template/eval-results-v0.7.2-19a-lora-cause.md)
 - icon-style 실험 기록 (v0.7.1, canary 12개, judge 없음 — 개발자 이미지 판단. 결과 md: `poc/icon-generation-pipeline/eval-results-v0.7.1-*.md`)
 
   | 버전 | 모델 / Subject | 내용 | 판정 |

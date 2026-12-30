@@ -1,9 +1,12 @@
-# icon_subject — v0.7.0-s11 동결과 Known Issues
+# icon_subject — v0.7.0-s11 동결(ACTIVITY · NATURE 재개)과 Known Issues
 
 > 결정: 2026-11-16. icon_subject 프롬프트 개선은 **v0.7.0-s11에서 동결**하고, 다음은 v0.7.1 아이콘 Style Spec으로 넘어간다
 > ([`style-spec-v0.7.1.md`](../icon-generation-pipeline/style-spec-v0.7.1.md)).
 > 근거 실험: [`eval-results-template-v0.7.0-s11.md`](generated-templates/template-v0.7.0-s11/eval-results-template-v0.7.0-s11.md),
 > [`eval-results-template-v0.7.0-s11-image-40.md`](generated-templates/template-v0.7.0-s11/eval-results-template-v0.7.0-s11-image-40.md)
+
+> 재개: 2026-12-30, **ACTIVITY · NATURE 블록만** (개발자 결정, #19). 근거: [`eval-results-v0.7.2-19a-lora-cause.md`](eval-results-v0.7.2-19a-lora-cause.md) —
+> LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 사전 분류상 문구 의심, ACTIVITY 4 / 7 · NATURE 4 / 12 실패. 다른 카테고리 블록은 아래 동결 상태를 유지한다.
 
 ## 동결 상태
 
@@ -28,6 +31,7 @@
 - NATURE 일부에서 motif 선택 실패: 보름달 / 고드름 / 은하수
 - ACTIVITY는 단일 사물만으로 활동 의미가 약한 경우가 있다 (7개 중 5개 애매: 요가, 자전거 타기, 그림 그리기, 스키 등)
 - 올바른 `icon_subject`여도 FLUX가 형태를 잘못 그리는 경우가 있다 (크림 파스타, 바다, 군고구마)
+  - 바다(`Wave`)는 Z-Image + LoRA 조건에서 문구만 바꾸자 파도로 읽혔다 (seed 42, E8-2 6.4) — 문구 쪽 원인일 수 있다 (2026-12-30)
 - 텍스트 judge는 의미 오류는 잡지만 그림 실패 / 애매함은 충분히 잡지 못한다 (❌ 6 중 3, ⚠️ 13 중 12를 통과시킴)
 - 일부 아이템 사이에 시각적 충돌 가능성이 있다: 카페 ↔ 커피, 노을 ↔ 일출 등
 - 지금 40개는 gold dataset이 아니므로 개별 케이스 최적화는 보류한다
