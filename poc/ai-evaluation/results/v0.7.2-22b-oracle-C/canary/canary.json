@@ -1,0 +1,182 @@
+[
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book, a closed hardcover book standing at a slight angle, with the stacked page edges visible along one side",
+    "image": "canary/icon-002.png",
+    "cached": false
+  },
+  {
+    "id": "icon-004",
+    "input": {
+      "id": "icon-004",
+      "name": "노을",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Sunset, a round sun half sunk below a straight horizon line, with a few long horizontal cloud bands across it",
+    "image": "canary/icon-004.png",
+    "cached": false
+  },
+  {
+    "id": "icon-005",
+    "input": {
+      "id": "icon-005",
+      "name": "수영",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Swimming goggles, two oval lenses joined by a short nose bridge, with a curved strap behind them",
+    "image": "canary/icon-005.png",
+    "cached": false
+  },
+  {
+    "id": "icon-009",
+    "input": {
+      "id": "icon-009",
+      "name": "크림 파스타",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Cream pasta, a shallow round bowl of twirled spaghetti covered in a thick creamy sauce, with a fork resting in the noodles",
+    "image": "canary/icon-009.png",
+    "cached": false
+  },
+  {
+    "id": "icon-013",
+    "input": {
+      "id": "icon-013",
+      "name": "초승달",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Crescent moon, a thin curved crescent with two pointed tips and an open inner curve",
+    "image": "canary/icon-013.png",
+    "cached": false
+  },
+  {
+    "id": "icon-016",
+    "input": {
+      "id": "icon-016",
+      "name": "고드름",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Icicles, three long tapering icicles of different lengths hanging down from a short horizontal roof edge",
+    "image": "canary/icon-016.png",
+    "cached": false
+  },
+  {
+    "id": "icon-018",
+    "input": {
+      "id": "icon-018",
+      "name": "일출",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Sunrise, the upper half of a round sun rising above a straight horizon line, with short rays spreading upward",
+    "image": "canary/icon-018.png",
+    "cached": false
+  },
+  {
+    "id": "icon-019",
+    "input": {
+      "id": "icon-019",
+      "name": "무지개",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Rainbow, one continuous arch formed by adjacent parallel curved bands, each end resting on a small cloud",
+    "image": "canary/icon-019.png",
+    "cached": false
+  },
+  {
+    "id": "icon-020",
+    "input": {
+      "id": "icon-020",
+      "name": "첫눈",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Snowflake, a six-pointed snowflake with short forked branches on each arm, with a few small snow dots falling around it",
+    "image": "canary/icon-020.png",
+    "cached": false
+  },
+  {
+    "id": "icon-021",
+    "input": {
+      "id": "icon-021",
+      "name": "별똥별",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Shooting star, a five-pointed star with a short tapered tail extending diagonally behind it",
+    "image": "canary/icon-021.png",
+    "cached": false
+  },
+  {
+    "id": "icon-024",
+    "input": {
+      "id": "icon-024",
+      "name": "요가",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Yoga mat, a rolled cylindrical mat with a visible spiral end and a short unrolled section lying flat",
+    "image": "canary/icon-024.png",
+    "cached": false
+  },
+  {
+    "id": "icon-025",
+    "input": {
+      "id": "icon-025",
+      "name": "자전거 타기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Bicycle, a side view of a bicycle with two round wheels, a triangular frame, handlebars and a seat",
+    "image": "canary/icon-025.png",
+    "cached": false
+  },
+  {
+    "id": "icon-028",
+    "input": {
+      "id": "icon-028",
+      "name": "그림 그리기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Sketchbook, an open sketchbook with a simple drawn line on the page and a pencil resting across it",
+    "image": "canary/icon-028.png",
+    "cached": false
+  },
+  {
+    "id": "icon-029",
+    "input": {
+      "id": "icon-029",
+      "name": "스키",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Skis, a pair of long narrow skis with curved-up tips, crossed with two ski poles",
+    "image": "canary/icon-029.png",
+    "cached": false
+  },
+  {
+    "id": "icon-031",
+    "input": {
+      "id": "icon-031",
+      "name": "바다",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Ocean wave, a single curling ocean wave with a foamy crest above a flat stretch of water",
+    "image": "canary/icon-031.png",
+    "cached": false
+  }
+]

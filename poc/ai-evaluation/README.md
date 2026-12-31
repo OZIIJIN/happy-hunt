@@ -85,6 +85,7 @@ icon-style 실험의 baseline은 **v0.7.2-a-zimage-40** (공통 Style Spec v0.7.
   `mflux-generate-flux2-edit`여야 한다. 파일 sha256이 canary 캐시 키와 `output.reference_sha256`에 들어간다 — 참조 원본은 커밋하지 않아도 된다.
 - `options.reference_prompt`: 참조 지시 파일 (`prompts/icon-style/` 아래, `#` 주석). 없으면 `generate-icons.ts`의 `REFERENCE_ROLE_INSTRUCTION`.
 - `options.subject_source: "name_en"`: icon_subject 대신 s11의 영어 이름만 그린다.
+- `options.subject_overrides`: `{ "<id>": "<문구>" }` JSON 경로 (ai-evaluation 기준). icon_subject 대신 그 문구를 그린다 — Oracle 입력 실험용 (v0.7.2-22b, #23). 평가셋의 모든 아이템이 파일에 있어야 한다.
 
 ### canary 이미지
 
@@ -241,11 +242,14 @@ poc/ai-evaluation/
   | v0.7.0-s9 | 40 / v4 | 출력 구조 split (FOOD / OBJECT / NATURE = name_en + visual_structure 코드 조립). Identity 100%, NATURE는 공간 관계를 잃어 회귀 7개 | FAIL (s8 유지) |
   | v0.7.0-s10 | 40 / v4 | FOOD / OBJECT만 split (`split_categories`), NATURE는 s8 방식. 모든 지표 s8 이상, Representative 95%. 다른 카테고리 흔들림 확인. 딸기 케이크 canary는 디테일 ✅ / 형태(둥근 2단) ❌ | WARNING → **채택, 새 baseline** |
   | v0.7.0-s11 | 40 / v4 | 카테고리별 프롬프트 완전 분리 (RULE 블록). 지표는 s10과 비슷, prompt 토큰 −39%. 수영 `Pool`(레인 라인 있으면 더 직관적), 고드름 회귀, 딸기 케이크는 조각이 더 나음 | FAIL → **채택 (구조), 새 baseline** |
+  | v0.7.0-s12 | 40 / v4 | ACTIVITY · NATURE 규칙 문장 추가 (#22). 문구 9개 변경, LoRA 550 그림에서 개선 2(일출, 자전거) / 회귀 4(노을, 수영, 무지개, 별똥별) — [결과](../icon-subject-template/generated-templates/template-v0.7.0-s12/eval-results-template-v0.7.0-s12.md) | WARNING → **폐기, s11 유지** |
 
   - **icon-subject는 v0.7.0-s11에서 동결** (결정: 2026-11-16). 40장 이미지 평가 후 개별 항목 최적화는 보류하고 v0.7.1 Style Spec으로 넘어간다.
     Known Issues와 재개 조건: [`poc/icon-subject-template/known-issues.md`](../icon-subject-template/known-issues.md)
   - **2026-12-30: ACTIVITY · NATURE 블록만 재개** (#19). LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 문구 의심, 두 카테고리에 몰림.
     다른 블록은 동결 유지. 근거: [`eval-results-v0.7.2-19a-lora-cause.md`](../icon-subject-template/eval-results-v0.7.2-19a-lora-cause.md)
+  - s12(규칙 문장 추가)는 폐기, s11 유지 (#22). **PLACE 블록도 재개** (2026-12-30, #23) — 다음은 Oracle 실험(v0.7.2-22b) 뒤
+    s13에서 ACTIVITY · NATURE · PLACE 출력을 `name_en` + `motif_name` + `visual_structure`로 나눈다. FOOD / OBJECT / ANIMAL은 동결 유지.
 - icon-style 실험 기록 (v0.7.1, canary 12개, judge 없음 — 개발자 이미지 판단. 결과 md: `poc/icon-generation-pipeline/eval-results-v0.7.1-*.md`)
 
   | 버전 | 모델 / Subject | 내용 | 판정 |

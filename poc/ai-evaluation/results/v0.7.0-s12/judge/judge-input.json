@@ -1,0 +1,32 @@
+[
+  {
+    "id": "icon-004",
+    "name": "노을",
+    "category": "NATURE",
+    "output": "Orange sun setting behind a mountain"
+  },
+  {
+    "id": "icon-015",
+    "name": "새싹",
+    "category": "NATURE",
+    "output": "Tiny green shoot emerging from soil"
+  },
+  {
+    "id": "icon-018",
+    "name": "일출",
+    "category": "NATURE",
+    "output": "Rising sun above horizon line"
+  },
+  {
+    "id": "icon-020",
+    "name": "첫눈",
+    "category": "NATURE",
+    "output": "Falling snowflake"
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Falling streak of light"
+  }
+]

@@ -1,4 +1,4 @@
-# icon_subject — v0.7.0-s11 동결(ACTIVITY · NATURE 재개)과 Known Issues
+# icon_subject — v0.7.0-s11 동결(ACTIVITY · NATURE · PLACE 재개)과 Known Issues
 
 > 결정: 2026-11-16. icon_subject 프롬프트 개선은 **v0.7.0-s11에서 동결**하고, 다음은 v0.7.1 아이콘 Style Spec으로 넘어간다
 > ([`style-spec-v0.7.1.md`](../icon-generation-pipeline/style-spec-v0.7.1.md)).
@@ -6,7 +6,11 @@
 > [`eval-results-template-v0.7.0-s11-image-40.md`](generated-templates/template-v0.7.0-s11/eval-results-template-v0.7.0-s11-image-40.md)
 
 > 재개: 2026-12-30, **ACTIVITY · NATURE 블록만** (개발자 결정, #19). 근거: [`eval-results-v0.7.2-19a-lora-cause.md`](eval-results-v0.7.2-19a-lora-cause.md) —
-> LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 사전 분류상 문구 의심, ACTIVITY 4 / 7 · NATURE 4 / 12 실패. 다른 카테고리 블록은 아래 동결 상태를 유지한다.
+> LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 사전 분류상 문구 의심, ACTIVITY 4 / 7 · NATURE 4 / 12 실패. 다른 카테고리 블록은 아래 동결 상태를 유지한다. 블록 개정: #22 (v0.7.0-s12) — **폐기, s11 유지** (규칙 문장 추가로 개선 2 / 회귀 4,
+> [`eval-results-template-v0.7.0-s12.md`](generated-templates/template-v0.7.0-s12/eval-results-template-v0.7.0-s12.md)).
+
+> 범위 확대: 2026-12-30, **PLACE 블록도 재개** (개발자 결정, #23 — 바다 포함). 다음은 규칙 문장 추가 대신 출력 필드를
+> `name_en` + `motif_name` + `visual_structure`로 나눈다 (s13, Oracle 실험 v0.7.2-22b 뒤). FOOD / OBJECT / ANIMAL 블록은 동결 유지.
 
 ## 동결 상태
 

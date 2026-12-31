@@ -250,6 +250,8 @@ mflux로 돌린다. 같은 klein 계열이라도 9B는 비상업 라이선스이
     **v0.7.0-s11에서 동결**했다가, 2026-12-30에 **ACTIVITY · NATURE 블록만 재개**했다 (#19) — LoRA(E8) 적용 후 실패가
     두 카테고리의 문구에 몰렸다. 다른 카테고리 블록은 동결 유지, 개별 항목을 손으로 맞추지 않는다
     (`poc/icon-subject-template/known-issues.md`, `eval-results-v0.7.2-19a-lora-cause.md`). E8은 그동안 일시 중단 (#14).
+    s12(규칙 문장 추가)는 폐기, s11 유지 (#22). 다음은 **PLACE 블록도 재개**해 ACTIVITY · NATURE · PLACE 출력을
+    `name_en` + `motif_name` + `visual_structure`로 나눈다 — Oracle 실험(v0.7.2-22b) 뒤 s13 (#23).
   - `poc/ai-evaluation/`: **모든 POC 공통 Prompt / Model Regression Runner**. 프롬프트·모델을
     바꾼 실험은 이 도구로 실행하고 이전 버전과 비교한다. 사용법·규칙·현재 상태는
     `poc/ai-evaluation/README.md`를 먼저 읽는다. 요점:
