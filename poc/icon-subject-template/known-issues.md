@@ -16,6 +16,9 @@
 > ([`eval-results-template-v0.7.0-s13b.md`](generated-templates/template-v0.7.0-s13b/eval-results-template-v0.7.0-s13b.md)). 아래 "동결 상태"는 s11 기준 기록이다.
 > FOOD / OBJECT / ANIMAL 출력은 s11과 같다. 다음은 s13b에서 출발한 s13c.
 
+> 2027-01-01: **s13c-ab 채택, 새 baseline `v0.7.0-s13c-ab`** (개발자 결정) — NATURE `motif_name` 제거 + ACTIVITY 대상 선택 기준, 해결 5 / 회귀 3
+> ([`eval-results-template-v0.7.0-s13c.md`](generated-templates/template-v0.7.0-s13c/eval-results-template-v0.7.0-s13c.md)). `visual_structure` 선택형(c / d)은 보류. PLACE 대상 선택 기준은 별도 실험.
+
 ## 동결 상태
 
 - baseline: `v0.7.0-s11` (`poc/ai-evaluation/configs/icon-subject-v0.7.0-s11.json`)
