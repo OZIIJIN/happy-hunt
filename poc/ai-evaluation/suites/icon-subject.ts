@@ -49,14 +49,19 @@ const validators: Validator[] = [
     name: "required_fields",
     description:
       "name_en + 카테고리별 필드가 문자열로 있음 (single: icon_subject_base / split: FOOD·OBJECT·NATURE visual_structure, " +
-      "ACTIVITY·PLACE representative_motif, ANIMAL icon_subject_base). 조립된 icon_subject_base도 있어야 함",
+      "ACTIVITY·PLACE representative_motif, ANIMAL icon_subject_base, s13 motif_structure_categories motif_name + visual_structure). " +
+      "조립된 icon_subject_base도 있어야 함",
     check: (o, input) => {
       const p = asPlan(o) as
-        | (SubjectPlan & { output_structure?: OutputStructure; split_categories?: string[] })
+        | (SubjectPlan & { output_structure?: OutputStructure; split_categories?: string[]; motif_structure_categories?: string[] })
         | null;
       if (!p || typeof p.name_en !== "string" || typeof p.icon_subject_base !== "string") return false;
       if (p.output_structure !== "split") return true;
       const category = String(input.category);
+      // v0.7.0-s13: motif_structure_categories는 motif_name + visual_structure
+      if ((p.motif_structure_categories ?? []).includes(category)) {
+        return typeof p.motif_name === "string" && typeof p.visual_structure === "string";
+      }
       if ((p.split_categories ?? DEFAULT_SPLIT_CATEGORIES).includes(category)) return typeof p.visual_structure === "string";
       if (["ACTIVITY", "PLACE"].includes(category)) return typeof p.representative_motif === "string";
       return true;
@@ -115,12 +120,15 @@ export const iconSubjectSuite: Suite = {
   async run(input, opts) {
     const structure = (opts.options.output_structure ?? "single") as OutputStructure;
     const splitCategories = (opts.options.split_categories as string[] | undefined) ?? DEFAULT_SPLIT_CATEGORIES;
+    // v0.7.0-s13 (#23): options.motif_structure_categories — 그 카테고리는 name_en + motif_name + visual_structure로 받는다.
+    const motifStructureCategories = (opts.options.motif_structure_categories as string[] | undefined) ?? [];
     const r = await planSubject(input as unknown as InputItem, {
       model: opts.model,
       temperature: opts.temperature,
       systemPrompt: opts.systemPrompt ?? undefined,
       outputStructure: structure,
       splitCategories,
+      motifStructureCategories,
     });
     // 평가 대상은 파이프라인이 조립한 최종 문구다 (split이면 "<name_en>, <visual_structure>" 등).
     // icon_subject_base 자리에 넣어 validator / judge / canary가 그대로 쓰게 하고,
@@ -131,6 +139,7 @@ export const iconSubjectSuite: Suite = {
           icon_subject_base: r.icon_subject_template ?? undefined,
           output_structure: structure,
           ...(structure === "split" ? { split_categories: splitCategories } : {}),
+          ...(structure === "split" && motifStructureCategories.length ? { motif_structure_categories: motifStructureCategories } : {}),
         }
       : null;
     return {

@@ -77,6 +77,8 @@ export interface SubjectPlan {
   visual_structure?: string;
   /** split 모드의 ACTIVITY / PLACE: 대표 사물 / 랜드마크 하나 */
   representative_motif?: string;
+  /** split 모드의 motifStructureCategories (v0.7.0-s13): 실제로 그릴 대상 (visual_structure와 함께) */
+  motif_name?: string;
 }
 
 /**
@@ -88,6 +90,8 @@ export interface SubjectPlan {
  *        — Kimchi Stew → Pot with bubbling stew — 정체성은 코드가 name_en으로 보장한다)
  *     - ACTIVITY / PLACE → representative_motif 그대로 (대표 사물로 치환하는 것이 목적)
  *     - ANIMAL → icon_subject_base 그대로 (이미 안정적)
+ *     - motifStructureCategories(v0.7.0-s13, 기본 없음) → name_en + motif_name + visual_structure → "<motif_name>, <visual_structure>"
+ *       (의미 선택과 형태 설계 분리, #23. v0.7.2-22b Oracle에서 "<대상>, <형태>" 문구로 실패 11개 중 7개가 해결됐다)
  */
 export type OutputStructure = "single" | "split";
 
@@ -165,7 +169,18 @@ const MOTIF_SCHEMA = {
   required: ["name_en", "representative_motif"],
 };
 
-function schemaFor(category: string, structure: OutputStructure, splitCategories: string[]) {
+const MOTIF_STRUCTURE_SCHEMA = {
+  type: "object",
+  properties: {
+    name_en: { type: "string" },
+    motif_name: { type: "string" },
+    visual_structure: { type: "string" },
+  },
+  required: ["name_en", "motif_name", "visual_structure"],
+};
+
+function schemaFor(category: string, structure: OutputStructure, splitCategories: string[], motifStructureCategories: string[] = []) {
+  if (structure === "split" && motifStructureCategories.includes(category)) return MOTIF_STRUCTURE_SCHEMA;
   if (structure === "split" && splitCategories.includes(category)) return IDENTITY_SCHEMA;
   if (structure === "split" && MOTIF_CATEGORIES.has(category)) return MOTIF_SCHEMA;
   return TEMPLATE_SCHEMA;
@@ -185,6 +200,8 @@ export interface PlanOptions {
   outputStructure?: OutputStructure;
   /** split에서 name_en + visual_structure로 나눌 카테고리. 기본 DEFAULT_SPLIT_CATEGORIES */
   splitCategories?: string[];
+  /** split에서 name_en + motif_name + visual_structure로 나눌 카테고리 (v0.7.0-s13). 기본 없음 */
+  motifStructureCategories?: string[];
 }
 
 async function callOllama(
@@ -248,7 +265,15 @@ function buildTemplate(
   category: string,
   structure: OutputStructure,
   splitCategories: string[],
+  motifStructureCategories: string[] = [],
 ): string | null {
+  if (structure === "split" && motifStructureCategories.includes(category)) {
+    if (typeof plan.motif_name !== "string" || typeof plan.visual_structure !== "string") return null;
+    const motif = clean(plan.motif_name).replace(/[,.;:]+$/, "");
+    const shape = clean(plan.visual_structure);
+    if (!motif) return null;
+    return shape ? `${motif}, ${shape}` : motif;
+  }
   if (structure === "split" && splitCategories.includes(category)) {
     if (typeof plan.name_en !== "string" || typeof plan.visual_structure !== "string") return null;
     // name_en 끝의 구두점은 지운다 (예: 팥빙수 "Red Bean Ice,")
@@ -286,8 +311,11 @@ export async function planSubject(
   const start = Date.now();
   const structure = opts.outputStructure ?? "single";
   const splitCategories = opts.splitCategories ?? DEFAULT_SPLIT_CATEGORIES;
+  const motifStructureCategories = opts.motifStructureCategories ?? [];
+  const overlap = motifStructureCategories.filter((c) => splitCategories.includes(c));
+  if (structure === "split" && overlap.length) throw new Error(`splitCategories와 motifStructureCategories가 겹친다: ${overlap.join(", ")}`);
   const systemPrompt = resolvePrompt(opts.systemPrompt ?? SYSTEM_PROMPT, item.category);
-  const res = await callOllama(userContent, systemPrompt, opts, schemaFor(item.category, structure, splitCategories));
+  const res = await callOllama(userContent, systemPrompt, opts, schemaFor(item.category, structure, splitCategories, motifStructureCategories));
 
   const record: TemplateRecord = {
     name: item.name,
@@ -310,7 +338,7 @@ export async function planSubject(
     return record;
   }
 
-  record.icon_subject_template = buildTemplate(record.plan, item.category, structure, splitCategories);
+  record.icon_subject_template = buildTemplate(record.plan, item.category, structure, splitCategories, motifStructureCategories);
   if (record.icon_subject_template === null) {
     record.error = "필수 필드 없음";
     return record;

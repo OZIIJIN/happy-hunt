@@ -3640,6 +3640,1350 @@
       "judged_in": "v0.7.0-s12",
       "judge_model": "codex (기본 모델, 이름 확인 못 함)",
       "judged_at": "2026-12-30T13:50:09.363Z"
+    },
+    "d463d829047ada92": {
+      "judge_input": {
+        "name": "노을",
+        "category": "NATURE",
+        "output": "Setting Sun, Circle with a descending line"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A setting sun directly evokes the evening glow.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The line descends without specifying where the sun meets the horizon.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The sun suggests dusk but the line may read as a ray.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The disk and line form one symbol.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "c2d2f40f7cd7bfdd": {
+      "judge_input": {
+        "name": "수영",
+        "category": "ACTIVITY",
+        "output": "Pool, Circular pool outline"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A pool is a swimming venue shared with other water activities.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The circular outline gives a contour but no clear rim or water surface.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A plain ring gives little indication of swimming.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The outline depicts a single pool.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "bdedcf6b7023dfd8": {
+      "judge_input": {
+        "name": "보름달",
+        "category": "NATURE",
+        "output": "Full Moon, Circle with a central, bright point."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The subject explicitly names the full moon.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The complete disk and centered point are precisely located.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The disk suggests a full moon although the central spot could make it look like a target.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The bright point is a small extra mark on the disk.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "314e1dc5056d08d4": {
+      "judge_input": {
+        "name": "초승달",
+        "category": "NATURE",
+        "output": "Half Moon, Crescent arc"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The half moon label conflicts with the requested crescent phase.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The arc suggests a crescent but the label also invites a semicircle.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The crescent cue evokes the phase if it dominates the conflicting label.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Both cues refer to a single moon.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "aa470411715d3916": {
+      "judge_input": {
+        "name": "단풍",
+        "category": "NATURE",
+        "output": "Falling Maple Leaf, Single leaf, downward curve"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A maple leaf is a direct symbol of autumn foliage.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A maple leaf has a distinctive lobed silhouette with a specified downward bend.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A falling maple leaf readily evokes autumn leaves.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The bend belongs to the single leaf.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "055a3873de4220ff": {
+      "judge_input": {
+        "name": "새싹",
+        "category": "NATURE",
+        "output": "Emerging shoot, Curved line rising from a small circle"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "An emerging shoot is a sprout.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The stem and base are clear but the growing tip is unspecified.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The bare curve could resemble a thread without a tiny leaf.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The base and stem form one shoot.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "07f3ef11f887a5a2": {
+      "judge_input": {
+        "name": "고드름",
+        "category": "NATURE",
+        "output": "Ice Crystal, Hexagonal prism"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "An ice crystal shares the material of an icicle but describes a different formation.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "A hexagonal prism has a definite geometric form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A prism lacks the hanging taper that identifies an icicle.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The crystal is one solid object.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "94753a3aca5bdf4e": {
+      "judge_input": {
+        "name": "일출",
+        "category": "NATURE",
+        "output": "Rising Sun, Circle with a line extending upwards from the bottom."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The rising sun names sunrise directly.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The upward stroke has no clear horizon against which the disk rises.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The upward cue suggests sunrise but could look like part of the sun.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The line and disk make one glyph.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "ccdfc98d3faf8241": {
+      "judge_input": {
+        "name": "무지개",
+        "category": "NATURE",
+        "output": "Rainbow arc, Curved line with seven distinct bands"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The phrase names the rainbow itself.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "Seven bands following an arc define the form clearly.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The banded arch immediately identifies a rainbow.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The bands are integral to one arch.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "f7f1c4d740a46a83": {
+      "judge_input": {
+        "name": "첫눈",
+        "category": "NATURE",
+        "output": "Falling Snow, Swirling flakes"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Falling snow includes snowfall beyond the first of the season.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The flakes are concrete but their number and arrangement remain open.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "Flurries convey snowfall readily but give no special cue for its first occurrence.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Several separate flakes make up the swirl.",
+          "score": 1
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "376ee2979a0fc315": {
+      "judge_input": {
+        "name": "별똥별",
+        "category": "NATURE",
+        "output": "Falling Star, A single, curved line with a small, bright dot at the end."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A falling star is another name for a shooting star.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The dot sits at the end of a curved trail.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The luminous head and trail immediately suggest a meteor.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The trail is part of the shooting star symbol.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "94eaf8896880ccae": {
+      "judge_input": {
+        "name": "소나기",
+        "category": "NATURE",
+        "output": "Cumulus cloud, Rounded, puffy cloud"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A cumulus cloud is associated with showers but omits the rain itself.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "Rounded puffs define a familiar cloud silhouette.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A dry cloud suggests cloud cover and requires explanation to imply a sudden shower.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The phrase depicts one cloud.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "ed1b0f97ad501765": {
+      "judge_input": {
+        "name": "은하수",
+        "category": "NATURE",
+        "output": "Spiral Galaxy, Swirling arm"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A spiral galaxy describes the broader class containing the Milky Way.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The galaxy and curling arm give a clear spiral form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The spiral suggests a galaxy but the familiar starry band would better identify the Milky Way.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The arm belongs to one galaxy.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "048eb13d321623e7": {
+      "judge_input": {
+        "name": "요가",
+        "category": "ACTIVITY",
+        "output": "Mat, Rectangle"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A generic mat lacks a specific connection to yoga.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "The rectangle gives the mat a definite outline.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A plain rectangular mat needs context to suggest yoga.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The mat is a single object.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "cac871e043d90bf6": {
+      "judge_input": {
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "output": "Bicycle, Simple bicycle outline"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The bicycle is the defining equipment for cycling.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The paired wheels and frame give a bicycle its familiar outline.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A bicycle immediately brings cycling to mind.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The entire bicycle is one object.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "3d8428803903586e": {
+      "judge_input": {
+        "name": "낚시",
+        "category": "ACTIVITY",
+        "output": "Fishing Rod, Curved rod with reel"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A fishing rod directly identifies fishing.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The curved shaft and attached reel specify the essential structure.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The reel makes the rod readily recognizable as fishing gear.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The reel is part of the rod assembly.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "964e0a8ebc47564b": {
+      "judge_input": {
+        "name": "볼링",
+        "category": "ACTIVITY",
+        "output": "Bowling ball, Sphere"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The bowling ball is specific to bowling.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A bowling ball has a familiar spherical form with finger holes.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The characteristic ball directly evokes bowling.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The ball stands alone.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "e214e29caf52f049": {
+      "judge_input": {
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "output": "Pencil, Simple pencil outline"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A pencil is a standard drawing implement.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A pencil has a familiar long body and sharpened tip.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The pencil suggests drawing but also commonly signifies writing.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The pencil is one tool.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "3d0cb5c89a21375f": {
+      "judge_input": {
+        "name": "스키",
+        "category": "ACTIVITY",
+        "output": "Ski boot, Simple, stylized boot shape"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A ski boot is equipment specifically made for skiing.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The boot outline leaves the rigid cuff and fastenings uncertain.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The boot suggests skiing but may resemble ordinary footwear at small size.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The subject is one boot.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "33034217e06e6956": {
+      "judge_input": {
+        "name": "카페",
+        "category": "PLACE",
+        "output": "Coffee cup, Simple cup shape with steam rising"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A coffee cup is a conventional symbol for a cafe.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The cup and steam above it have a clear spatial relationship.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A steaming coffee cup immediately evokes a cafe.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The steam adds a small flourish above the cup.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "470e5b0dcd5ba2e6": {
+      "judge_input": {
+        "name": "바다",
+        "category": "PLACE",
+        "output": "Wave, Curved line with a small crest"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A crested wave directly evokes the sea.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The curve and crest specify a recognizable wave profile.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The crest makes the wave a familiar symbol of the sea.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The crest is part of a single wave.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "9d6723a508eadd95": {
+      "judge_input": {
+        "name": "놀이공원",
+        "category": "PLACE",
+        "output": "Ferris Wheel, Circular outline with spokes"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A Ferris wheel is a characteristic amusement park attraction.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The rim and spokes define the familiar wheel structure.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The ride readily brings an amusement park to mind.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The spokes are integral parts of one ride.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "66929a8ec8e784ba": {
+      "judge_input": {
+        "name": "도서관",
+        "category": "PLACE",
+        "output": "Open Book, Simple, slightly open book shape"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "An open book is a conventional library symbol.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The partly open position defines the spread of the pages.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The book evokes a library but also commonly represents reading in general.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Both page groups belong to one book.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "faf5dd20bb9928a1": {
+      "judge_input": {
+        "name": "영화관",
+        "category": "PLACE",
+        "output": "Cinema Screen, Rectangular shape with a horizontal line across the center"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A cinema screen is a defining fixture of a movie theater.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The rectangle and center line are precise but leave the screen frame unclear.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A bisected rectangle needs context to suggest a movie theater.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The line is a minor additional mark on the screen.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s13",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:15:54.681Z"
+    },
+    "1293122a7c0ff3a8": {
+      "judge_input": {
+        "name": "노을",
+        "category": "NATURE",
+        "output": "Horizon glow, Upper arc, fading downwards"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The glow at the horizon captures the light of dusk but could also describe dawn.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The upper arc and fade give a contour but leave its meeting point with the horizon unclear.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A glowing arc suggests sunset less clearly than a sun dipping below the horizon.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The arc and its fading light form one symbol.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "48a91c4eceba8b56": {
+      "judge_input": {
+        "name": "수영",
+        "category": "ACTIVITY",
+        "output": "Swimming cap, A molded headform with a contoured brim."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A swim cap is equipment specific to swimming.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The molded dome is clear but the brim could produce a peaked hat.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The brim makes the cap less distinctive for swimming than goggles would be.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The shaped edge belongs to the cap itself.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "6d81a50860dcf574": {
+      "judge_input": {
+        "name": "보름달",
+        "category": "NATURE",
+        "output": "Full Moon, Circular disc, centered."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The phrase names the full moon itself.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A complete circular disc defines the lunar outline precisely.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The unbroken lunar disc immediately suggests the full phase.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The disc stands alone.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "d7694d327175d16d": {
+      "judge_input": {
+        "name": "초승달",
+        "category": "NATURE",
+        "output": "Crescent Moon, Curved arc, suggesting a sickle shape, positioned against a dark, flat background."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The crescent moon preserves the intended lunar phase in familiar pictorial form.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The sickle shape specifies a narrow curve with pointed ends.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The sickle silhouette immediately evokes a crescent moon.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The moon is the sole subject on a plain field.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "465713b7ef74528d": {
+      "judge_input": {
+        "name": "단풍",
+        "category": "NATURE",
+        "output": "Maple Leaf Cluster, Overlapping, partially shaded maple leaves."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Maple leaves represent a familiar subset of autumn foliage without specifying the seasonal change.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "Overlapping lobed leaves give the cluster a clear structure.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Maple leaves suggest autumn but can also represent the tree in any season.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "Several overlapping leaves form a tight group with more detail than a single leaf.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "b2fe5b01bf9eb196": {
+      "judge_input": {
+        "name": "새싹",
+        "category": "NATURE",
+        "output": "Emerging shoot, A single, curved stem with two small, tightly furled leaves at the tip."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "An emerging shoot is the young sprout itself.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The curved stem and paired leaves have clearly specified positions.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Two new leaves at the stem tip make the sprout easy to recognize.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The stem and leaves form one plant.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "54fc147d2f8a4199": {
+      "judge_input": {
+        "name": "고드름",
+        "category": "NATURE",
+        "output": "Ice Crystal, Six-pointed star, radiating outwards"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A star-shaped ice crystal shares the material of an icicle but depicts a different formation.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "Six radiating points define a precise star silhouette.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The star reads as a snowflake and lacks the hanging taper of an icicle.",
+          "score": 0
+        },
+        "compact_motif": {
+          "reason": "The radiating points belong to one crystal.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "df67cd6fd6a6cb0e": {
+      "judge_input": {
+        "name": "일출",
+        "category": "NATURE",
+        "output": "Rising Sun, Horizon line with a circular glow above it."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The rising sun explicitly identifies sunrise.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The horizon fixes the position of the circular glow above it.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A sun just above the horizon is a familiar sunrise symbol.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The horizon provides the essential reference line for the sun.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "8926f6aef81a4c3e": {
+      "judge_input": {
+        "name": "무지개",
+        "category": "NATURE",
+        "output": "arc of light, curved band spanning across a horizon line"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A generic light arc omits the defining rainbow concept and could depict other optical effects.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "The curved band spanning a line has a clear outline and placement.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The arch suggests a rainbow but a single band lacks its distinctive stripes.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The line anchors one luminous arch.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "08864fcd3cfa560e": {
+      "judge_input": {
+        "name": "첫눈",
+        "category": "NATURE",
+        "output": "Falling Snowflakes, Snowflakes drifting downwards, against a dark, horizontal line."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "Falling snow depicts snowfall generally without identifying the first fall of the season.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The flakes have a familiar shape and a clear downward arrangement relative to the line.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "Drifting flakes readily suggest snow but leave the seasonal first implied.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The separate flakes require several distinct shapes across the icon.",
+          "score": 1
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "7d10c429d2bcb2e0": {
+      "judge_input": {
+        "name": "별똥별",
+        "category": "NATURE",
+        "output": "Falling Star, A single, elongated streak descending diagonally."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A falling star is another name for a shooting star.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The single long diagonal streak specifies the visible path of a meteor.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A descending streak is a familiar symbol for a shooting star.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "One streak conveys the motion without a sequence.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "2945de50bb32ec08": {
+      "judge_input": {
+        "name": "소나기",
+        "category": "NATURE",
+        "output": "Cumulus cloud, Rounded, billowing cloud mass"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A cumulus cloud is associated with showers but omits the rain itself.",
+          "score": 1
+        },
+        "drawable_shape": {
+          "reason": "Rounded billows define a recognizable cloud silhouette.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A cloud alone needs explanation to convey a sudden shower.",
+          "score": 1
+        },
+        "compact_motif": {
+          "reason": "The billows form one cloud mass.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "df5ec68316b15201": {
+      "judge_input": {
+        "name": "은하수",
+        "category": "NATURE",
+        "output": "Spiral Galaxy, Swirling arm extending outwards."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A spiral galaxy describes the broader class containing the Milky Way.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The outward swirl gives a direction but leaves the central structure unclear.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The spiral suggests a galaxy while a dense star band would better evoke the Milky Way as seen from Earth.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The arm is part of one galaxy.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "81a6e9ca598bdbe2": {
+      "judge_input": {
+        "name": "요가",
+        "category": "ACTIVITY",
+        "output": "yoga mat, rolled mat"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A yoga mat directly identifies equipment used for yoga.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "Rolling the mat gives it a clear cylindrical form.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A rolled yoga mat is a familiar symbol of the practice.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The roll is a single piece of equipment.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "9d42c90ac488f9d0": {
+      "judge_input": {
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "output": "bicycle wheel, single front wheel"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A bicycle front wheel is a direct part of the equipment used for cycling.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "A bicycle wheel has a familiar circular rim and central hub.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "An isolated wheel suggests cycling but a bicycle frame would distinguish it from other wheeled vehicles.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The phrase isolates one wheel.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "b1cf29d3d0f5fc78": {
+      "judge_input": {
+        "name": "낚시",
+        "category": "ACTIVITY",
+        "output": "Fishing Rod, Curved rod with a reel at the end."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A fishing rod directly evokes fishing.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The bend of the rod and placement of the reel define its profile.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The rod and reel together immediately signal fishing.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The attached reel is an integral part of the rod.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "ba45247515e013c5": {
+      "judge_input": {
+        "name": "볼링",
+        "category": "ACTIVITY",
+        "output": "Bowling ball, Rounded sphere with a raised finger grip"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "The named bowling ball is specific to bowling.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The sphere is clear but the raised grip leaves the usual recessed finger holes uncertain.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "A protruding grip weakens the familiar three-hole bowling ball symbol.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The grip is attached to a single ball.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "38eb6fd397d1e0f6": {
+      "judge_input": {
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "output": "Pencil, Held in hand"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A pencil is a standard drawing tool shared with writing.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The pencil has a clear shape and the hand specifies how it is held.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A hand holding a pencil could just as easily indicate writing as drawing.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The hand adds a supporting element to the pencil.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "c804b19304ec2ba3": {
+      "judge_input": {
+        "name": "스키",
+        "category": "ACTIVITY",
+        "output": "Ski boot, High-top boot with a curved sole"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A ski boot is specialized skiing equipment.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The high cuff gives a profile but the curved sole leaves the rigid ski binding shape unclear.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The high boot could resemble ordinary footwear without distinctive ski buckles.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The sole and cuff belong to one boot.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "4137c8cea2f9e25e": {
+      "judge_input": {
+        "name": "카페",
+        "category": "PLACE",
+        "output": "Coffee cup, Handle and rim"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A coffee cup directly evokes the signature drink served at a cafe.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The handle and rim establish the familiar cup profile.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A handled coffee cup is a widely recognized cafe sign.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The rim and handle form part of one cup.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "80729cb279716a3f": {
+      "judge_input": {
+        "name": "바다",
+        "category": "PLACE",
+        "output": "Wave crest, Curved top of a breaking wave"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A breaking wave directly evokes the sea.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The curved crest defines the top of a breaking wave clearly.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "A curling wave is an immediately recognizable symbol of the sea.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The crest alone carries the motif.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "d0aaa10c89b08215": {
+      "judge_input": {
+        "name": "놀이공원",
+        "category": "PLACE",
+        "output": "Ferris Wheel, Rotating wheel with multiple gondolas"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A Ferris wheel is a characteristic amusement park attraction.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The wheel and its perimeter gondolas give the ride a distinctive structure.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The gondolas around a large wheel immediately suggest an amusement park.",
+          "score": 3
+        },
+        "compact_motif": {
+          "reason": "The cabins are integral parts of a single ride.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "e5d6a5456b39716f": {
+      "judge_input": {
+        "name": "도서관",
+        "category": "PLACE",
+        "output": "Reading Desk, Open book on a wooden surface"
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A reading desk is typical of libraries but equally at home in a private study.",
+          "score": 2
+        },
+        "drawable_shape": {
+          "reason": "The open book has a clear position on the flat desk surface.",
+          "score": 3
+        },
+        "representative_motif": {
+          "reason": "The desk suggests reading more readily than a library with its rows of books.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The book adds a separate object to the desk.",
+          "score": 2
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
+    },
+    "cf9920024e4254f5": {
+      "judge_input": {
+        "name": "영화관",
+        "category": "PLACE",
+        "output": "Cinema Screen, Rectangular screen with a visible film frame."
+      },
+      "scores": {
+        "identity_match": {
+          "reason": "A cinema screen is a defining fixture of a movie theater.",
+          "score": 3
+        },
+        "drawable_shape": {
+          "reason": "The rectangular outline is clear but the appearance of the film frame is unspecified.",
+          "score": 2
+        },
+        "representative_motif": {
+          "reason": "The film frame suggests movies but the screen could also resemble a television.",
+          "score": 2
+        },
+        "compact_motif": {
+          "reason": "The film frame appears within a single screen.",
+          "score": 3
+        }
+      },
+      "judged_in": "v0.7.0-s13b",
+      "judge_model": "codex (기본 모델, 이름 확인 못 함)",
+      "judged_at": "2026-12-31T06:34:36.319Z"
     }
   }
 }
