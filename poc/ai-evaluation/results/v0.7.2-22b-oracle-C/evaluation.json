@@ -1,0 +1,911 @@
+{
+  "config": {
+    "experiment": "icon-style",
+    "version": "v0.7.2-22b-oracle-C",
+    "baseline": "v0.7.2-19a-ck550-40",
+    "model": "z-image turbo (원본 가중치 -q 8, 9 steps, seed 42, 768px), 프롬프트 Style Spec 앞에 트리거 hhcrayonstyle + 자체 LoRA e8-2a (크레용 11장, rank 16) 550 step scale 1.0 — Oracle C: 사람이 쓴 문구 · LoRA 적용, 15개 (#23)",
+    "temperature": 0,
+    "prompt": "prompts/icon-style/v0.7.2-e8-trig.txt",
+    "dataset": "datasets/icon-subject-oracle15.json",
+    "options": {
+      "icon_subject_from": "v0.7.0-s11",
+      "render_model": {
+        "command": "mflux-generate-z-image-turbo",
+        "model": "z-image-turbo",
+        "quantization": 8,
+        "steps": 9,
+        "guidance": null,
+        "extraArgs": [
+          "--base-model",
+          "z-image-turbo",
+          "--lora-paths",
+          "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+          "--lora-scales",
+          "1.0"
+        ],
+        "width": 768,
+        "height": 768,
+        "seed": 42
+      },
+      "subject_overrides": "prompts/icon-style/v0.7.2-22b-oracle-subjects.json"
+    }
+  },
+  "baseline": "v0.7.2-19a-ck550-40",
+  "baseline_judged": true,
+  "judge": null,
+  "metrics": [
+    {
+      "key": "json_success",
+      "label": "JSON Success",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": true
+    },
+    {
+      "key": "rule_violation",
+      "label": "Rule Violation",
+      "value": 0,
+      "unit": "%",
+      "higherIsBetter": false,
+      "gate": true
+    },
+    {
+      "key": "check_has_icon_subject",
+      "label": "  └ has_icon_subject",
+      "value": 100,
+      "unit": "%",
+      "higherIsBetter": true,
+      "gate": false
+    },
+    {
+      "key": "latency_p50",
+      "label": "Latency p50",
+      "value": 0,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "latency_max",
+      "label": "Latency max",
+      "value": 0,
+      "unit": "ms",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "prompt_tokens",
+      "label": "Prompt tokens (합계)",
+      "value": 0,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    },
+    {
+      "key": "output_tokens",
+      "label": "Output tokens (합계)",
+      "value": 0,
+      "unit": "count",
+      "higherIsBetter": false,
+      "gate": false
+    }
+  ],
+  "comparison": {
+    "verdict": "PASS",
+    "counts": {
+      "improved": 0,
+      "same": 15,
+      "regressed": 0,
+      "changed": 0
+    },
+    "worse_gate_metrics": [],
+    "items": [
+      {
+        "id": "icon-002",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-004",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-005",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-009",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-013",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-016",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-018",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-019",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-020",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-021",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-024",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-025",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-028",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-029",
+        "change": "same",
+        "details": []
+      },
+      {
+        "id": "icon-031",
+        "change": "same",
+        "details": []
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "icon-002",
+      "input": {
+        "id": "icon-002",
+        "name": "책",
+        "category": "OBJECT",
+        "group": "basic"
+      },
+      "output": {
+        "name_en": "Book",
+        "visual_structure": "open book",
+        "icon_subject_base": "Book, a closed hardcover book standing at a slight angle, with the stacked page edges visible along one side",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-004",
+      "input": {
+        "id": "icon-004",
+        "name": "노을",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunset",
+        "icon_subject_base": "Sunset, a round sun half sunk below a straight horizon line, with a few long horizontal cloud bands across it",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-005",
+      "input": {
+        "id": "icon-005",
+        "name": "수영",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Swimming",
+        "representative_motif": "Pool",
+        "icon_subject_base": "Swimming goggles, two oval lenses joined by a short nose bridge, with a curved strap behind them",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-009",
+      "input": {
+        "id": "icon-009",
+        "name": "크림 파스타",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Cream Pasta",
+        "visual_structure": "Pasta swirl with a cream sauce drip",
+        "icon_subject_base": "Cream pasta, a shallow round bowl of twirled spaghetti covered in a thick creamy sauce, with a fork resting in the noodles",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-013",
+      "input": {
+        "id": "icon-013",
+        "name": "초승달",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Half Moon",
+        "icon_subject_base": "Crescent moon, a thin curved crescent with two pointed tips and an open inner curve",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Ice Crystal",
+        "icon_subject_base": "Icicles, three long tapering icicles of different lengths hanging down from a short horizontal roof edge",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-018",
+      "input": {
+        "id": "icon-018",
+        "name": "일출",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Sunrise",
+        "icon_subject_base": "Sunrise, the upper half of a round sun rising above a straight horizon line, with short rays spreading upward",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-019",
+      "input": {
+        "id": "icon-019",
+        "name": "무지개",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Rainbow",
+        "icon_subject_base": "Rainbow, one continuous arch formed by adjacent parallel curved bands, each end resting on a small cloud",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-020",
+      "input": {
+        "id": "icon-020",
+        "name": "첫눈",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "First Snow",
+        "icon_subject_base": "Snowflake, a six-pointed snowflake with short forked branches on each arm, with a few small snow dots falling around it",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-021",
+      "input": {
+        "id": "icon-021",
+        "name": "별똥별",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shooting Star",
+        "icon_subject_base": "Shooting star, a five-pointed star with a short tapered tail extending diagonally behind it",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-024",
+      "input": {
+        "id": "icon-024",
+        "name": "요가",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Yoga",
+        "representative_motif": "yoga mat",
+        "icon_subject_base": "Yoga mat, a rolled cylindrical mat with a visible spiral end and a short unrolled section lying flat",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-025",
+      "input": {
+        "id": "icon-025",
+        "name": "자전거 타기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Cycling",
+        "representative_motif": "bicycle wheel",
+        "icon_subject_base": "Bicycle, a side view of a bicycle with two round wheels, a triangular frame, handlebars and a seat",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "representative_motif": "Pencil",
+        "icon_subject_base": "Sketchbook, an open sketchbook with a simple drawn line on the page and a pencil resting across it",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "representative_motif": "Ski boot",
+        "icon_subject_base": "Skis, a pair of long narrow skis with curved-up tips, crossed with two ski poles",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    },
+    {
+      "id": "icon-031",
+      "input": {
+        "id": "icon-031",
+        "name": "바다",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Sea",
+        "representative_motif": "Wave",
+        "icon_subject_base": "Ocean wave, a single curling ocean wave with a foamy crest above a flat stretch of water",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Playful naive drawing aesthetic, Flat two-dimensional representation, Softly rounded organic shapes, Compact, simplified proportions, Slightly wobbly, imperfect handmade shapes, Shapes formed directly from filled crayon color areas, Edges defined by the natural boundary of the crayon pigment, Gently uneven, grainy crayon edges, Dense, even pigment coverage, Fine paper grain visible throughout each color area, Subtle, low-contrast crayon texture, Colors people commonly associate with each object, Each object in its own real color, slightly dusty, Each color area painted in a uniform flat tone, Essential details formed with small areas of flat color, Minimal internal details, Clear recognizable silhouette, Preserve the subject's defining visual features, Single isolated subject, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "checks": {
+        "has_icon_subject": true
+      },
+      "rule_violation": false,
+      "warning": false,
+      "judge": null,
+      "judge_source": null,
+      "judge_model": null,
+      "latency_ms": 0
+    }
+  ]
+}

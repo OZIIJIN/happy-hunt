@@ -1,0 +1,86 @@
+[
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book, open book",
+    "image": "canary/icon-002.png",
+    "cached": false
+  },
+  {
+    "id": "icon-004",
+    "input": {
+      "id": "icon-004",
+      "name": "노을",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Setting sun silhouette",
+    "image": "canary/icon-004.png",
+    "cached": false
+  },
+  {
+    "id": "icon-005",
+    "input": {
+      "id": "icon-005",
+      "name": "수영",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Pool",
+    "image": "canary/icon-005.png",
+    "cached": false
+  },
+  {
+    "id": "icon-009",
+    "input": {
+      "id": "icon-009",
+      "name": "크림 파스타",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Cream Pasta, Pasta swirl with a cream sauce drip",
+    "image": "canary/icon-009.png",
+    "cached": false
+  },
+  {
+    "id": "icon-013",
+    "input": {
+      "id": "icon-013",
+      "name": "초승달",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Crescent Moon",
+    "image": "canary/icon-013.png",
+    "cached": true
+  },
+  {
+    "id": "icon-016",
+    "input": {
+      "id": "icon-016",
+      "name": "고드름",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Frozen geometric shard",
+    "image": "canary/icon-016.png",
+    "cached": false
+  },
+  {
+    "id": "icon-018",
+    "input": {
+      "id": "icon-018",
+      "name": "일출",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Rising sun silhouette",
+    "image": "canary/icon-018.png",
+    "cached": false
+  }
+]
