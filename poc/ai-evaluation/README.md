@@ -85,6 +85,7 @@ icon-style 실험의 baseline은 **v0.7.2-a-zimage-40** (공통 Style Spec v0.7.
   `mflux-generate-flux2-edit`여야 한다. 파일 sha256이 canary 캐시 키와 `output.reference_sha256`에 들어간다 — 참조 원본은 커밋하지 않아도 된다.
 - `options.reference_prompt`: 참조 지시 파일 (`prompts/icon-style/` 아래, `#` 주석). 없으면 `generate-icons.ts`의 `REFERENCE_ROLE_INSTRUCTION`.
 - `options.subject_source: "name_en"`: icon_subject 대신 s11의 영어 이름만 그린다.
+- `options.subject_overrides`: `{ "<id>": "<문구>" }` JSON 경로 (ai-evaluation 기준). icon_subject 대신 그 문구를 그린다 — Oracle 입력 실험용 (v0.7.2-22b, #23). 평가셋의 모든 아이템이 파일에 있어야 한다.
 
 ### canary 이미지
 
@@ -247,6 +248,8 @@ poc/ai-evaluation/
     Known Issues와 재개 조건: [`poc/icon-subject-template/known-issues.md`](../icon-subject-template/known-issues.md)
   - **2026-12-30: ACTIVITY · NATURE 블록만 재개** (#19). LoRA(E8 1차 550) 40장에서 실패 11개 중 8개가 문구 의심, 두 카테고리에 몰림.
     다른 블록은 동결 유지. 근거: [`eval-results-v0.7.2-19a-lora-cause.md`](../icon-subject-template/eval-results-v0.7.2-19a-lora-cause.md)
+  - s12(규칙 문장 추가)는 폐기, s11 유지 (#22). **PLACE 블록도 재개** (2026-12-30, #23) — 다음은 Oracle 실험(v0.7.2-22b) 뒤
+    s13에서 ACTIVITY · NATURE · PLACE 출력을 `name_en` + `motif_name` + `visual_structure`로 나눈다. FOOD / OBJECT / ANIMAL은 동결 유지.
 - icon-style 실험 기록 (v0.7.1, canary 12개, judge 없음 — 개발자 이미지 판단. 결과 md: `poc/icon-generation-pipeline/eval-results-v0.7.1-*.md`)
 
   | 버전 | 모델 / Subject | 내용 | 판정 |
