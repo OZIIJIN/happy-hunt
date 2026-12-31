@@ -18,6 +18,7 @@
 
 > 2027-01-01: **s13c-ab 채택, 새 baseline `v0.7.0-s13c-ab`** (개발자 결정) — NATURE `motif_name` 제거 + ACTIVITY 대상 선택 기준, 해결 5 / 회귀 3
 > ([`eval-results-template-v0.7.0-s13c.md`](generated-templates/template-v0.7.0-s13c/eval-results-template-v0.7.0-s13c.md)). `visual_structure` 선택형(c / d)은 보류. PLACE 대상 선택 기준은 별도 실험.
+> 다음: #26 (S14 Semantic Fidelity) — s13c-ab 동결, icon_subject 프롬프트 규칙 추가 중단, 단계별 책임을 나눠 검증한다.
 
 ## 동결 상태
 
