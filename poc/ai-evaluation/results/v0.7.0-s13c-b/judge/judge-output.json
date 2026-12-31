@@ -1,0 +1,99 @@
+{
+  "results": [
+    {
+      "id": "icon-005",
+      "identity_match": {
+        "reason": "A swimming pool directly evokes the activity of swimming.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The rectangular basin and visible water surface clearly define the pool's form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A water-filled rectangle suggests swimming, though goggles would identify the activity more clearly at small size.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The water is integral to the basin and no surrounding facilities are shown.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-025",
+      "identity_match": {
+        "reason": "The bicycle is the equipment used for cycling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The bicycle has a familiar two-wheel silhouette, and the phrase highlights the frame and front wheel without excluding the rear wheel.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A bicycle immediately conveys cycling even without a rider.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The frame and wheel are parts of one bicycle.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-026",
+      "identity_match": {
+        "reason": "The rod and reel are equipment specific to fishing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The handle and reel give the long rod a distinctive profile.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A rod with a reel immediately brings fishing to mind.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The handle and reel form part of a single assembled rod.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-028",
+      "identity_match": {
+        "reason": "A sketchbook and pencil are tools directly associated with drawing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The open book has a clear form, but the pencil's position relative to the pages is unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "An open book with a pencil suggests drawing but could also read as writing without a visible sketch.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The pencil is one small accessory alongside the sketchbook.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-029",
+      "identity_match": {
+        "reason": "The phrase names a ski boot, but the high heel and metal edging suggest a different kind of footwear.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The heel and edging are drawable, but they leave the rigid cuff and fastening structure of a ski boot unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A high heel and metal edge could suggest an ice skate, making the skiing connection hard to recognize.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The heel and edging belong to a single boot.",
+        "score": 3
+      }
+    }
+  ]
+}

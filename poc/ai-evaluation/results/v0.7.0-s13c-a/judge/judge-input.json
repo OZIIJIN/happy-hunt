@@ -1,0 +1,74 @@
+[
+  {
+    "id": "icon-004",
+    "name": "노을",
+    "category": "NATURE",
+    "output": "Sunset, Horizon line with a descending, curved orange band."
+  },
+  {
+    "id": "icon-012",
+    "name": "보름달",
+    "category": "NATURE",
+    "output": "Full Moon, A circular disk, representing the moon's face."
+  },
+  {
+    "id": "icon-013",
+    "name": "초승달",
+    "category": "NATURE",
+    "output": "Half Moon, Curved arc, reflecting light."
+  },
+  {
+    "id": "icon-014",
+    "name": "단풍",
+    "category": "NATURE",
+    "output": "Autumn Maple, A single maple leaf, partially detached from a branch."
+  },
+  {
+    "id": "icon-015",
+    "name": "새싹",
+    "category": "NATURE",
+    "output": "Sprout, A single, curved stem with two emerging leaves."
+  },
+  {
+    "id": "icon-016",
+    "name": "고드름",
+    "category": "NATURE",
+    "output": "Ice Crystal, a six-sided geometric form, resembling a snowflake"
+  },
+  {
+    "id": "icon-018",
+    "name": "일출",
+    "category": "NATURE",
+    "output": "Sunrise, Horizon line with a radiating arc above it."
+  },
+  {
+    "id": "icon-019",
+    "name": "무지개",
+    "category": "NATURE",
+    "output": "Rainbow, arc spanning across a horizon line"
+  },
+  {
+    "id": "icon-020",
+    "name": "첫눈",
+    "category": "NATURE",
+    "output": "First Snow, A single, gently falling snowflake."
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Shooting Star, A streak of light across a dark expanse."
+  },
+  {
+    "id": "icon-022",
+    "name": "소나기",
+    "category": "NATURE",
+    "output": "Shower Cloud, Cumulus cloud with a downward-pointing rain shaft."
+  },
+  {
+    "id": "icon-023",
+    "name": "은하수",
+    "category": "NATURE",
+    "output": "Milky Way, Spiral arm extending from a central core."
+  }
+]

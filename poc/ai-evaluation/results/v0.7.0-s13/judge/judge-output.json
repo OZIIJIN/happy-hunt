@@ -1,0 +1,460 @@
+{
+  "results": [
+    {
+      "id": "icon-004",
+      "identity_match": {
+        "reason": "A setting sun directly evokes the evening glow.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The line descends without specifying where the sun meets the horizon.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The sun suggests dusk but the line may read as a ray.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The disk and line form one symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-005",
+      "identity_match": {
+        "reason": "A pool is a swimming venue shared with other water activities.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The circular outline gives a contour but no clear rim or water surface.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A plain ring gives little indication of swimming.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The outline depicts a single pool.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-012",
+      "identity_match": {
+        "reason": "The subject explicitly names the full moon.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The complete disk and centered point are precisely located.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The disk suggests a full moon although the central spot could make it look like a target.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The bright point is a small extra mark on the disk.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-013",
+      "identity_match": {
+        "reason": "The half moon label conflicts with the requested crescent phase.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The arc suggests a crescent but the label also invites a semicircle.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The crescent cue evokes the phase if it dominates the conflicting label.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "Both cues refer to a single moon.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-014",
+      "identity_match": {
+        "reason": "A maple leaf is a direct symbol of autumn foliage.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A maple leaf has a distinctive lobed silhouette with a specified downward bend.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A falling maple leaf readily evokes autumn leaves.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The bend belongs to the single leaf.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": {
+        "reason": "An emerging shoot is a sprout.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The stem and base are clear but the growing tip is unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The bare curve could resemble a thread without a tiny leaf.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The base and stem form one shoot.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": {
+        "reason": "An ice crystal shares the material of an icicle but describes a different formation.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "A hexagonal prism has a definite geometric form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A prism lacks the hanging taper that identifies an icicle.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The crystal is one solid object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-018",
+      "identity_match": {
+        "reason": "The rising sun names sunrise directly.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The upward stroke has no clear horizon against which the disk rises.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The upward cue suggests sunrise but could look like part of the sun.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The line and disk make one glyph.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": {
+        "reason": "The phrase names the rainbow itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "Seven bands following an arc define the form clearly.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The banded arch immediately identifies a rainbow.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The bands are integral to one arch.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-020",
+      "identity_match": {
+        "reason": "Falling snow includes snowfall beyond the first of the season.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The flakes are concrete but their number and arrangement remain open.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "Flurries convey snowfall readily but give no special cue for its first occurrence.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "Several separate flakes make up the swirl.",
+        "score": 1
+      }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": {
+        "reason": "A falling star is another name for a shooting star.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The dot sits at the end of a curved trail.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The luminous head and trail immediately suggest a meteor.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The trail is part of the shooting star symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-022",
+      "identity_match": {
+        "reason": "A cumulus cloud is associated with showers but omits the rain itself.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "Rounded puffs define a familiar cloud silhouette.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A dry cloud suggests cloud cover and requires explanation to imply a sudden shower.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The phrase depicts one cloud.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": {
+        "reason": "A spiral galaxy describes the broader class containing the Milky Way.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The galaxy and curling arm give a clear spiral form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The spiral suggests a galaxy but the familiar starry band would better identify the Milky Way.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The arm belongs to one galaxy.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-024",
+      "identity_match": {
+        "reason": "A generic mat lacks a specific connection to yoga.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "The rectangle gives the mat a definite outline.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A plain rectangular mat needs context to suggest yoga.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The mat is a single object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-025",
+      "identity_match": {
+        "reason": "The bicycle is the defining equipment for cycling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The paired wheels and frame give a bicycle its familiar outline.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A bicycle immediately brings cycling to mind.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The entire bicycle is one object.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-026",
+      "identity_match": {
+        "reason": "A fishing rod directly identifies fishing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The curved shaft and attached reel specify the essential structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The reel makes the rod readily recognizable as fishing gear.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The reel is part of the rod assembly.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-027",
+      "identity_match": {
+        "reason": "The bowling ball is specific to bowling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A bowling ball has a familiar spherical form with finger holes.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The characteristic ball directly evokes bowling.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The ball stands alone.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-028",
+      "identity_match": {
+        "reason": "A pencil is a standard drawing implement.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A pencil has a familiar long body and sharpened tip.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The pencil suggests drawing but also commonly signifies writing.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The pencil is one tool.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-029",
+      "identity_match": {
+        "reason": "A ski boot is equipment specifically made for skiing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The boot outline leaves the rigid cuff and fastenings uncertain.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The boot suggests skiing but may resemble ordinary footwear at small size.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The subject is one boot.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-030",
+      "identity_match": {
+        "reason": "A coffee cup is a conventional symbol for a cafe.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The cup and steam above it have a clear spatial relationship.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A steaming coffee cup immediately evokes a cafe.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The steam adds a small flourish above the cup.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-031",
+      "identity_match": {
+        "reason": "A crested wave directly evokes the sea.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The curve and crest specify a recognizable wave profile.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The crest makes the wave a familiar symbol of the sea.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The crest is part of a single wave.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-032",
+      "identity_match": {
+        "reason": "A Ferris wheel is a characteristic amusement park attraction.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The rim and spokes define the familiar wheel structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The ride readily brings an amusement park to mind.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The spokes are integral parts of one ride.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-033",
+      "identity_match": {
+        "reason": "An open book is a conventional library symbol.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The partly open position defines the spread of the pages.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The book evokes a library but also commonly represents reading in general.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "Both page groups belong to one book.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-034",
+      "identity_match": {
+        "reason": "A cinema screen is a defining fixture of a movie theater.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The rectangle and center line are precise but leave the screen frame unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A bisected rectangle needs context to suggest a movie theater.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The line is a minor additional mark on the screen.",
+        "score": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "icon-005",
+    "name": "수영",
+    "category": "ACTIVITY",
+    "output": "Swimming Pool, Rectangular basin with visible water surface."
+  },
+  {
+    "id": "icon-025",
+    "name": "자전거 타기",
+    "category": "ACTIVITY",
+    "output": "bicycle, frame and front wheel"
+  },
+  {
+    "id": "icon-026",
+    "name": "낚시",
+    "category": "ACTIVITY",
+    "output": "Fishing Rod, Handle and Reel"
+  },
+  {
+    "id": "icon-028",
+    "name": "그림 그리기",
+    "category": "ACTIVITY",
+    "output": "Sketchbook, Open book with visible pencil"
+  },
+  {
+    "id": "icon-029",
+    "name": "스키",
+    "category": "ACTIVITY",
+    "output": "Ski boot, High-heeled boot with a metal edging"
+  }
+]

@@ -243,6 +243,8 @@ poc/ai-evaluation/
   | v0.7.0-s10 | 40 / v4 | FOOD / OBJECT만 split (`split_categories`), NATURE는 s8 방식. 모든 지표 s8 이상, Representative 95%. 다른 카테고리 흔들림 확인. 딸기 케이크 canary는 디테일 ✅ / 형태(둥근 2단) ❌ | WARNING → **채택, 새 baseline** |
   | v0.7.0-s11 | 40 / v4 | 카테고리별 프롬프트 완전 분리 (RULE 블록). 지표는 s10과 비슷, prompt 토큰 −39%. 수영 `Pool`(레인 라인 있으면 더 직관적), 고드름 회귀, 딸기 케이크는 조각이 더 나음 | FAIL → **채택 (구조), 새 baseline** |
   | v0.7.0-s12 | 40 / v4 | ACTIVITY · NATURE 규칙 문장 추가 (#22). 문구 9개 변경, LoRA 550 그림에서 개선 2(일출, 자전거) / 회귀 4(노을, 수영, 무지개, 별똥별) — [결과](../icon-subject-template/generated-templates/template-v0.7.0-s12/eval-results-template-v0.7.0-s12.md) | WARNING → **폐기, s11 유지** |
+  | v0.7.0-s13b | 40 / v4 | ACTIVITY · NATURE · PLACE 출력을 `motif_name` + `visual_structure`로 분리 (#25, 중간 후보 s13은 그림 생략). LoRA 550 그림에서 해결 4(초승달, 일출, 첫눈, 스키) / 회귀 3(노을, 수영, 소나기), 실패 11 → 10 — [결과](../icon-subject-template/generated-templates/template-v0.7.0-s13b/eval-results-template-v0.7.0-s13b.md) | FAIL → **채택, 새 baseline** (기준 해결 > 회귀) |
+  | v0.7.0-s13c-ab | 40 / v4 | s13b에서 NATURE `motif_name` 제거(a) + ACTIVITY 대상 선택 기준(b). 후보 c(`visual_structure` 선택형) · d는 빈 값 0개로 보류. LoRA 550 그림에서 해결 5(노을, 고드름, 소나기, 수영, 자전거) / 회귀 3(보름달, 별똥별, 스키), 실패 10 → 8. 합본 재실행에서 볼링 문구만 달라짐(temp 0 비결정성) → 1장 추가 ✅ — [결과](../icon-subject-template/generated-templates/template-v0.7.0-s13c/eval-results-template-v0.7.0-s13c.md) | FAIL → **채택, 새 baseline** |
 
   - **icon-subject는 v0.7.0-s11에서 동결** (결정: 2026-11-16). 40장 이미지 평가 후 개별 항목 최적화는 보류하고 v0.7.1 Style Spec으로 넘어간다.
     Known Issues와 재개 조건: [`poc/icon-subject-template/known-issues.md`](../icon-subject-template/known-issues.md)
@@ -250,6 +252,9 @@ poc/ai-evaluation/
     다른 블록은 동결 유지. 근거: [`eval-results-v0.7.2-19a-lora-cause.md`](../icon-subject-template/eval-results-v0.7.2-19a-lora-cause.md)
   - s12(규칙 문장 추가)는 폐기, s11 유지 (#22). **PLACE 블록도 재개** (2026-12-30, #23) — 다음은 Oracle 실험(v0.7.2-22b) 뒤
     s13에서 ACTIVITY · NATURE · PLACE 출력을 `name_en` + `motif_name` + `visual_structure`로 나눈다. FOOD / OBJECT / ANIMAL은 동결 유지.
+  - **2026-12-31: s13b 채택, icon-subject 새 baseline `v0.7.0-s13b`** (#25). 다음은 s13b에서 출발한 s13c (NATURE `motif_name` 제거, ACTIVITY 대상 선택 기준, `visual_structure` 선택형).
+  - **2027-01-01: s13c-ab 채택, icon-subject 새 baseline `v0.7.0-s13c-ab`** (그림 `v0.7.2-23d-s13c-ab-ck550-40`). c / d 보류. temp 0에서도 출력이 달라질 수 있다 (볼링).
+  - **다음: #26 (S14 Semantic Fidelity)** — icon_subject 프롬프트에 규칙을 더하는 방식은 멈추고, s13c-ab를 동결한 채 단계별 책임(형태 설명 · Style Spec · 번역 · 모티프 · 색 · LoRA)을 나눠 검증한다.
 - icon-style 실험 기록 (v0.7.1, canary 12개, judge 없음 — 개발자 이미지 판단. 결과 md: `poc/icon-generation-pipeline/eval-results-v0.7.1-*.md`)
 
   | 버전 | 모델 / Subject | 내용 | 판정 |

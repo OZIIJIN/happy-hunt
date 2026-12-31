@@ -1,0 +1,146 @@
+[
+  {
+    "id": "icon-004",
+    "name": "노을",
+    "category": "NATURE",
+    "output": "Setting Sun, Circle with a descending line"
+  },
+  {
+    "id": "icon-005",
+    "name": "수영",
+    "category": "ACTIVITY",
+    "output": "Pool, Circular pool outline"
+  },
+  {
+    "id": "icon-012",
+    "name": "보름달",
+    "category": "NATURE",
+    "output": "Full Moon, Circle with a central, bright point."
+  },
+  {
+    "id": "icon-013",
+    "name": "초승달",
+    "category": "NATURE",
+    "output": "Half Moon, Crescent arc"
+  },
+  {
+    "id": "icon-014",
+    "name": "단풍",
+    "category": "NATURE",
+    "output": "Falling Maple Leaf, Single leaf, downward curve"
+  },
+  {
+    "id": "icon-015",
+    "name": "새싹",
+    "category": "NATURE",
+    "output": "Emerging shoot, Curved line rising from a small circle"
+  },
+  {
+    "id": "icon-016",
+    "name": "고드름",
+    "category": "NATURE",
+    "output": "Ice Crystal, Hexagonal prism"
+  },
+  {
+    "id": "icon-018",
+    "name": "일출",
+    "category": "NATURE",
+    "output": "Rising Sun, Circle with a line extending upwards from the bottom."
+  },
+  {
+    "id": "icon-019",
+    "name": "무지개",
+    "category": "NATURE",
+    "output": "Rainbow arc, Curved line with seven distinct bands"
+  },
+  {
+    "id": "icon-020",
+    "name": "첫눈",
+    "category": "NATURE",
+    "output": "Falling Snow, Swirling flakes"
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Falling Star, A single, curved line with a small, bright dot at the end."
+  },
+  {
+    "id": "icon-022",
+    "name": "소나기",
+    "category": "NATURE",
+    "output": "Cumulus cloud, Rounded, puffy cloud"
+  },
+  {
+    "id": "icon-023",
+    "name": "은하수",
+    "category": "NATURE",
+    "output": "Spiral Galaxy, Swirling arm"
+  },
+  {
+    "id": "icon-024",
+    "name": "요가",
+    "category": "ACTIVITY",
+    "output": "Mat, Rectangle"
+  },
+  {
+    "id": "icon-025",
+    "name": "자전거 타기",
+    "category": "ACTIVITY",
+    "output": "Bicycle, Simple bicycle outline"
+  },
+  {
+    "id": "icon-026",
+    "name": "낚시",
+    "category": "ACTIVITY",
+    "output": "Fishing Rod, Curved rod with reel"
+  },
+  {
+    "id": "icon-027",
+    "name": "볼링",
+    "category": "ACTIVITY",
+    "output": "Bowling ball, Sphere"
+  },
+  {
+    "id": "icon-028",
+    "name": "그림 그리기",
+    "category": "ACTIVITY",
+    "output": "Pencil, Simple pencil outline"
+  },
+  {
+    "id": "icon-029",
+    "name": "스키",
+    "category": "ACTIVITY",
+    "output": "Ski boot, Simple, stylized boot shape"
+  },
+  {
+    "id": "icon-030",
+    "name": "카페",
+    "category": "PLACE",
+    "output": "Coffee cup, Simple cup shape with steam rising"
+  },
+  {
+    "id": "icon-031",
+    "name": "바다",
+    "category": "PLACE",
+    "output": "Wave, Curved line with a small crest"
+  },
+  {
+    "id": "icon-032",
+    "name": "놀이공원",
+    "category": "PLACE",
+    "output": "Ferris Wheel, Circular outline with spokes"
+  },
+  {
+    "id": "icon-033",
+    "name": "도서관",
+    "category": "PLACE",
+    "output": "Open Book, Simple, slightly open book shape"
+  },
+  {
+    "id": "icon-034",
+    "name": "영화관",
+    "category": "PLACE",
+    "output": "Cinema Screen, Rectangular shape with a horizontal line across the center"
+  }
+]

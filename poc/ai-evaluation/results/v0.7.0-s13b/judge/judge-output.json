@@ -1,0 +1,460 @@
+{
+  "results": [
+    {
+      "id": "icon-004",
+      "identity_match": {
+        "reason": "The glow at the horizon captures the light of dusk but could also describe dawn.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The upper arc and fade give a contour but leave its meeting point with the horizon unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A glowing arc suggests sunset less clearly than a sun dipping below the horizon.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The arc and its fading light form one symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-005",
+      "identity_match": {
+        "reason": "A swim cap is equipment specific to swimming.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The molded dome is clear but the brim could produce a peaked hat.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The brim makes the cap less distinctive for swimming than goggles would be.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The shaped edge belongs to the cap itself.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-012",
+      "identity_match": {
+        "reason": "The phrase names the full moon itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A complete circular disc defines the lunar outline precisely.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The unbroken lunar disc immediately suggests the full phase.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The disc stands alone.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-013",
+      "identity_match": {
+        "reason": "The crescent moon preserves the intended lunar phase in familiar pictorial form.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The sickle shape specifies a narrow curve with pointed ends.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The sickle silhouette immediately evokes a crescent moon.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The moon is the sole subject on a plain field.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-014",
+      "identity_match": {
+        "reason": "Maple leaves represent a familiar subset of autumn foliage without specifying the seasonal change.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "Overlapping lobed leaves give the cluster a clear structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Maple leaves suggest autumn but can also represent the tree in any season.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "Several overlapping leaves form a tight group with more detail than a single leaf.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": {
+        "reason": "An emerging shoot is the young sprout itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The curved stem and paired leaves have clearly specified positions.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Two new leaves at the stem tip make the sprout easy to recognize.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The stem and leaves form one plant.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": {
+        "reason": "A star-shaped ice crystal shares the material of an icicle but depicts a different formation.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "Six radiating points define a precise star silhouette.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The star reads as a snowflake and lacks the hanging taper of an icicle.",
+        "score": 0
+      },
+      "compact_motif": {
+        "reason": "The radiating points belong to one crystal.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-018",
+      "identity_match": {
+        "reason": "The rising sun explicitly identifies sunrise.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The horizon fixes the position of the circular glow above it.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A sun just above the horizon is a familiar sunrise symbol.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The horizon provides the essential reference line for the sun.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": {
+        "reason": "A generic light arc omits the defining rainbow concept and could depict other optical effects.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "The curved band spanning a line has a clear outline and placement.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The arch suggests a rainbow but a single band lacks its distinctive stripes.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The line anchors one luminous arch.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-020",
+      "identity_match": {
+        "reason": "Falling snow depicts snowfall generally without identifying the first fall of the season.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The flakes have a familiar shape and a clear downward arrangement relative to the line.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Drifting flakes readily suggest snow but leave the seasonal first implied.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The separate flakes require several distinct shapes across the icon.",
+        "score": 1
+      }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": {
+        "reason": "A falling star is another name for a shooting star.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The single long diagonal streak specifies the visible path of a meteor.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A descending streak is a familiar symbol for a shooting star.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "One streak conveys the motion without a sequence.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-022",
+      "identity_match": {
+        "reason": "A cumulus cloud is associated with showers but omits the rain itself.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "Rounded billows define a recognizable cloud silhouette.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A cloud alone needs explanation to convey a sudden shower.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The billows form one cloud mass.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": {
+        "reason": "A spiral galaxy describes the broader class containing the Milky Way.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The outward swirl gives a direction but leaves the central structure unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The spiral suggests a galaxy while a dense star band would better evoke the Milky Way as seen from Earth.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The arm is part of one galaxy.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-024",
+      "identity_match": {
+        "reason": "A yoga mat directly identifies equipment used for yoga.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "Rolling the mat gives it a clear cylindrical form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A rolled yoga mat is a familiar symbol of the practice.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The roll is a single piece of equipment.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-025",
+      "identity_match": {
+        "reason": "A bicycle front wheel is a direct part of the equipment used for cycling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A bicycle wheel has a familiar circular rim and central hub.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "An isolated wheel suggests cycling but a bicycle frame would distinguish it from other wheeled vehicles.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The phrase isolates one wheel.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-026",
+      "identity_match": {
+        "reason": "A fishing rod directly evokes fishing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The bend of the rod and placement of the reel define its profile.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The rod and reel together immediately signal fishing.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The attached reel is an integral part of the rod.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-027",
+      "identity_match": {
+        "reason": "The named bowling ball is specific to bowling.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The sphere is clear but the raised grip leaves the usual recessed finger holes uncertain.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A protruding grip weakens the familiar three-hole bowling ball symbol.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The grip is attached to a single ball.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-028",
+      "identity_match": {
+        "reason": "A pencil is a standard drawing tool shared with writing.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The pencil has a clear shape and the hand specifies how it is held.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A hand holding a pencil could just as easily indicate writing as drawing.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The hand adds a supporting element to the pencil.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-029",
+      "identity_match": {
+        "reason": "A ski boot is specialized skiing equipment.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The high cuff gives a profile but the curved sole leaves the rigid ski binding shape unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The high boot could resemble ordinary footwear without distinctive ski buckles.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The sole and cuff belong to one boot.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-030",
+      "identity_match": {
+        "reason": "A coffee cup directly evokes the signature drink served at a cafe.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The handle and rim establish the familiar cup profile.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A handled coffee cup is a widely recognized cafe sign.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The rim and handle form part of one cup.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-031",
+      "identity_match": {
+        "reason": "A breaking wave directly evokes the sea.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The curved crest defines the top of a breaking wave clearly.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A curling wave is an immediately recognizable symbol of the sea.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The crest alone carries the motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-032",
+      "identity_match": {
+        "reason": "A Ferris wheel is a characteristic amusement park attraction.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The wheel and its perimeter gondolas give the ride a distinctive structure.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The gondolas around a large wheel immediately suggest an amusement park.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The cabins are integral parts of a single ride.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-033",
+      "identity_match": {
+        "reason": "A reading desk is typical of libraries but equally at home in a private study.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The open book has a clear position on the flat desk surface.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The desk suggests reading more readily than a library with its rows of books.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The book adds a separate object to the desk.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-034",
+      "identity_match": {
+        "reason": "A cinema screen is a defining fixture of a movie theater.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The rectangular outline is clear but the appearance of the film frame is unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "The film frame suggests movies but the screen could also resemble a television.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The film frame appears within a single screen.",
+        "score": 3
+      }
+    }
+  ]
+}

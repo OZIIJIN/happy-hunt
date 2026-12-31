@@ -1,0 +1,232 @@
+{
+  "results": [
+    {
+      "id": "icon-004",
+      "identity_match": {
+        "reason": "Sunset captures the evening glow named in Korean.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The horizon anchors the band, but its intersection with the horizon is unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A curved band suggests sunset less clearly than a sun dipping below the horizon.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The horizon and glow form a single symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-012",
+      "identity_match": {
+        "reason": "The phrase names the full moon and preserves its phase.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A circular disk specifies the entire visible outline.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The complete lunar disk is the standard symbol for a full moon.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The disk alone forms the icon.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-013",
+      "identity_match": {
+        "reason": "A half moon is a different lunar phase from the young crescent.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "The arc suggests curvature but leaves the illuminated inner edge unclear.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A half disk would need explanation to stand for a thin waxing crescent.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "The illuminated moon is a single motif.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-014",
+      "identity_match": {
+        "reason": "An autumn maple leaf narrows autumn foliage to one common species.",
+        "score": 2
+      },
+      "drawable_shape": {
+        "reason": "The distinctive lobed leaf and its attachment to a branch give a clear form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A maple leaf readily evokes autumn foliage.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The branch adds a small secondary element to the leaf.",
+        "score": 2
+      }
+    },
+    {
+      "id": "icon-015",
+      "identity_match": {
+        "reason": "The phrase directly names a sprout.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "Two emerging leaves on a curved stem define a clear silhouette.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The paired young leaves immediately suggest new growth.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The leaves and stem belong to one plant.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-016",
+      "identity_match": {
+        "reason": "A snowflake is a different ice formation from an icicle.",
+        "score": 1
+      },
+      "drawable_shape": {
+        "reason": "The six-sided snowflake gives the crystal a definite geometric form.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The snowflake suggests snow and lacks the hanging taper that identifies an icicle.",
+        "score": 1
+      },
+      "compact_motif": {
+        "reason": "One crystal fits into a single icon.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-018",
+      "identity_match": {
+        "reason": "The phrase explicitly identifies sunrise.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The horizon fixes the position of the radiating solar arc.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "Rays spreading above a low sun readily suggest dawn.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The arc, rays and essential horizon line form one sunrise symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-019",
+      "identity_match": {
+        "reason": "The subject is the rainbow itself.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The spanning arc gives the rainbow a clear outline and orientation.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "An arch of rainbow bands is immediately recognizable.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The horizon serves as a simple baseline for the arch.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-020",
+      "identity_match": {
+        "reason": "The phrase explicitly names the first snowfall.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A single snowflake has a familiar branching silhouette.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A lone falling flake naturally evokes the start of snowfall.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The falling motion requires no additional objects.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-021",
+      "identity_match": {
+        "reason": "A shooting star is the requested meteor phenomenon.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The streak gives a direction of travel but leaves the leading point and taper unspecified.",
+        "score": 2
+      },
+      "representative_motif": {
+        "reason": "A light streak suggests a meteor but a bright head with a trailing tail would be clearer.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The dark expanse introduces a background behind the streak.",
+        "score": 1
+      }
+    },
+    {
+      "id": "icon-022",
+      "identity_match": {
+        "reason": "The localized shaft of rain directly depicts a shower.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "A rounded cloud with a rain shaft below it has a clear vertical arrangement.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "A concentrated burst of rain from one cloud readily suggests a shower.",
+        "score": 3
+      },
+      "compact_motif": {
+        "reason": "The rain shaft and its source form one weather symbol.",
+        "score": 3
+      }
+    },
+    {
+      "id": "icon-023",
+      "identity_match": {
+        "reason": "The phrase names the Milky Way and describes its galactic structure.",
+        "score": 3
+      },
+      "drawable_shape": {
+        "reason": "The central core anchors the outward curve of the spiral arm.",
+        "score": 3
+      },
+      "representative_motif": {
+        "reason": "The spiral suggests a generic galaxy more readily than the familiar starry band of the Milky Way.",
+        "score": 2
+      },
+      "compact_motif": {
+        "reason": "The core and arm are parts of one galaxy.",
+        "score": 3
+      }
+    }
+  ]
+}
