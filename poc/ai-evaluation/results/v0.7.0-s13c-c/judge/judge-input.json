@@ -1,0 +1,134 @@
+[
+  {
+    "id": "icon-004",
+    "name": "노을",
+    "category": "NATURE",
+    "output": "Horizon glow, Upper arc"
+  },
+  {
+    "id": "icon-005",
+    "name": "수영",
+    "category": "ACTIVITY",
+    "output": "Swimming cap, A molded headform"
+  },
+  {
+    "id": "icon-012",
+    "name": "보름달",
+    "category": "NATURE",
+    "output": "Full Moon, Circular disc"
+  },
+  {
+    "id": "icon-013",
+    "name": "초승달",
+    "category": "NATURE",
+    "output": "Half Moon, Curved arc, suggesting a crescent shape."
+  },
+  {
+    "id": "icon-014",
+    "name": "단풍",
+    "category": "NATURE",
+    "output": "Falling maple leaf, Single leaf, downward"
+  },
+  {
+    "id": "icon-015",
+    "name": "새싹",
+    "category": "NATURE",
+    "output": "Emerging shoot, Bud with two small leaves"
+  },
+  {
+    "id": "icon-018",
+    "name": "일출",
+    "category": "NATURE",
+    "output": "Rising Sun, Horizon line"
+  },
+  {
+    "id": "icon-019",
+    "name": "무지개",
+    "category": "NATURE",
+    "output": "Arc of light, Curved band"
+  },
+  {
+    "id": "icon-020",
+    "name": "첫눈",
+    "category": "NATURE",
+    "output": "Falling Snow, Snowflakes"
+  },
+  {
+    "id": "icon-021",
+    "name": "별똥별",
+    "category": "NATURE",
+    "output": "Falling Star, A streak across the sky"
+  },
+  {
+    "id": "icon-022",
+    "name": "소나기",
+    "category": "NATURE",
+    "output": "Cumulus cloud, Rounded cloud with downward-pointing rain streaks"
+  },
+  {
+    "id": "icon-023",
+    "name": "은하수",
+    "category": "NATURE",
+    "output": "Spiral Galaxy, Swirling arms"
+  },
+  {
+    "id": "icon-024",
+    "name": "요가",
+    "category": "ACTIVITY",
+    "output": "Mat, Folded rectangle"
+  },
+  {
+    "id": "icon-025",
+    "name": "자전거 타기",
+    "category": "ACTIVITY",
+    "output": "Bicycle, Frame with two wheels"
+  },
+  {
+    "id": "icon-026",
+    "name": "낚시",
+    "category": "ACTIVITY",
+    "output": "Fishing rod, Rod with line and hook"
+  },
+  {
+    "id": "icon-027",
+    "name": "볼링",
+    "category": "ACTIVITY",
+    "output": "Bowling ball, Rounded sphere with a raised stripe"
+  },
+  {
+    "id": "icon-028",
+    "name": "그림 그리기",
+    "category": "ACTIVITY",
+    "output": "Pencil, Simple pencil with visible graphite tip"
+  },
+  {
+    "id": "icon-029",
+    "name": "스키",
+    "category": "ACTIVITY",
+    "output": "Ski boot, Downhill ski boot"
+  },
+  {
+    "id": "icon-030",
+    "name": "카페",
+    "category": "PLACE",
+    "output": "Coffee cup, Circular base with a handle and a small portion of a cup visible."
+  },
+  {
+    "id": "icon-031",
+    "name": "바다",
+    "category": "PLACE",
+    "output": "Wave, Curved crest"
+  },
+  {
+    "id": "icon-033",
+    "name": "도서관",
+    "category": "PLACE",
+    "output": "Reading Room, Open archway"
+  },
+  {
+    "id": "icon-034",
+    "name": "영화관",
+    "category": "PLACE",
+    "output": "Cinema Screen, Rectangular shape with a horizontal line across the center."
+  }
+]

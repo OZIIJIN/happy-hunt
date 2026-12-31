@@ -1,0 +1,21 @@
+{
+  "experiment": "icon-subject",
+  "version": "v0.7.0-s13c-ab",
+  "baseline": "v0.7.0-s13b",
+  "model": "gemma3:4b-it-q8_0",
+  "temperature": 0,
+  "prompt": "prompts/icon-subject/v0.7.0-s13c-ab.txt",
+  "dataset": "datasets/icon-subject-40.json",
+  "options": {
+    "output_structure": "split",
+    "split_categories": [
+      "FOOD",
+      "OBJECT",
+      "NATURE"
+    ],
+    "motif_structure_categories": [
+      "ACTIVITY",
+      "PLACE"
+    ]
+  }
+}
