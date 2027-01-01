@@ -1,0 +1,146 @@
+[
+  {
+    "id": "icon-001",
+    "input": {
+      "id": "icon-001",
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Strawberry Cake",
+    "image": "canary/icon-001.png",
+    "cached": false
+  },
+  {
+    "id": "icon-002",
+    "input": {
+      "id": "icon-002",
+      "name": "책",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Book",
+    "image": "canary/icon-002.png",
+    "cached": false
+  },
+  {
+    "id": "icon-009",
+    "input": {
+      "id": "icon-009",
+      "name": "크림 파스타",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Cream Pasta",
+    "image": "canary/icon-009.png",
+    "cached": false
+  },
+  {
+    "id": "icon-012",
+    "input": {
+      "id": "icon-012",
+      "name": "보름달",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Full Moon",
+    "image": "canary/icon-012.png",
+    "cached": false
+  },
+  {
+    "id": "icon-016",
+    "input": {
+      "id": "icon-016",
+      "name": "고드름",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Ice Crystal",
+    "image": "canary/icon-016.png",
+    "cached": false
+  },
+  {
+    "id": "icon-021",
+    "input": {
+      "id": "icon-021",
+      "name": "별똥별",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Shooting Star",
+    "image": "canary/icon-021.png",
+    "cached": false
+  },
+  {
+    "id": "icon-022",
+    "input": {
+      "id": "icon-022",
+      "name": "소나기",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Shower Cloud",
+    "image": "canary/icon-022.png",
+    "cached": false
+  },
+  {
+    "id": "icon-024",
+    "input": {
+      "id": "icon-024",
+      "name": "요가",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "yoga mat",
+    "image": "canary/icon-024.png",
+    "cached": true
+  },
+  {
+    "id": "icon-028",
+    "input": {
+      "id": "icon-028",
+      "name": "그림 그리기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Sketchbook",
+    "image": "canary/icon-028.png",
+    "cached": false
+  },
+  {
+    "id": "icon-029",
+    "input": {
+      "id": "icon-029",
+      "name": "스키",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Ski boot",
+    "image": "canary/icon-029.png",
+    "cached": true
+  },
+  {
+    "id": "icon-031",
+    "input": {
+      "id": "icon-031",
+      "name": "바다",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Wave crest",
+    "image": "canary/icon-031.png",
+    "cached": false
+  },
+  {
+    "id": "icon-037",
+    "input": {
+      "id": "icon-037",
+      "name": "우산",
+      "category": "OBJECT",
+      "group": "basic"
+    },
+    "output": "Umbrella",
+    "image": "canary/icon-037.png",
+    "cached": false
+  }
+]
