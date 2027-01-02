@@ -1,0 +1,424 @@
+{
+  "config": {
+    "experiment": "icon-style",
+    "version": "v0.7.2-26b-compact-a",
+    "baseline": "v0.7.2-23d-s13c-ab-ck550-40",
+    "model": "z-image turbo (원본 가중치 -q 8, 9 steps, seed 42, 768px), Style Spec 맨 앞 트리거 hhcrayonstyle + 자체 LoRA e8-2a (크레용 11장, rank 16) 550 step scale 1.0 — S14-2 Compact Style Spec, icon_subject v0.7.0-s13c-ab, 8개 (#26)",
+    "temperature": 0,
+    "prompt": "prompts/icon-style/v0.7.2-26b-compact.txt",
+    "dataset": "datasets/icon-subject-s14-2-8.json",
+    "options": {
+      "icon_subject_from": "v0.7.0-s13c-ab",
+      "render_model": {
+        "command": "mflux-generate-z-image-turbo",
+        "model": "z-image-turbo",
+        "quantization": 8,
+        "steps": 9,
+        "guidance": null,
+        "extraArgs": [
+          "--base-model",
+          "z-image-turbo",
+          "--lora-paths",
+          "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+          "--lora-scales",
+          "1.0"
+        ],
+        "width": 768,
+        "height": 768,
+        "seed": 42
+      }
+    }
+  },
+  "system_prompt": "hhcrayonstyle\n\nFine-grained matte wax crayon illustration\n\nShapes formed from flat color areas\n\nPreserve the subject's defining visual features\n\nCentered composition\n\nBalanced white margins\n\nPlain white background\n",
+  "started_at": "2027-01-01T14:49:34.980Z",
+  "results": [
+    {
+      "id": "icon-001",
+      "input": {
+        "id": "icon-001",
+        "name": "딸기 케이크",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Strawberry Cake",
+        "visual_structure": "Layered cake with strawberry slices",
+        "icon_subject_base": "Strawberry Cake, Layered cake with strawberry slices",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-009",
+      "input": {
+        "id": "icon-009",
+        "name": "크림 파스타",
+        "category": "FOOD",
+        "group": "compound"
+      },
+      "output": {
+        "name_en": "Cream Pasta",
+        "visual_structure": "Pasta swirl with a cream sauce drip",
+        "icon_subject_base": "Cream Pasta, Pasta swirl with a cream sauce drip",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Ice Crystal",
+        "visual_structure": "a six-sided geometric form, resembling a snowflake",
+        "icon_subject_base": "Ice Crystal, a six-sided geometric form, resembling a snowflake",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-022",
+      "input": {
+        "id": "icon-022",
+        "name": "소나기",
+        "category": "NATURE",
+        "group": "time_phenomenon"
+      },
+      "output": {
+        "name_en": "Shower Cloud",
+        "visual_structure": "Cumulus cloud with a downward-pointing rain shaft.",
+        "icon_subject_base": "Shower Cloud, Cumulus cloud with a downward-pointing rain shaft.",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-024",
+      "input": {
+        "id": "icon-024",
+        "name": "요가",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Yoga",
+        "motif_name": "yoga mat",
+        "visual_structure": "rolled mat",
+        "icon_subject_base": "yoga mat, rolled mat",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "motif_name": "Sketchbook",
+        "visual_structure": "Open book with visible pencil",
+        "icon_subject_base": "Sketchbook, Open book with visible pencil",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "motif_name": "Ski boot",
+        "visual_structure": "High-heeled boot with a metal edging",
+        "icon_subject_base": "Ski boot, High-heeled boot with a metal edging",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-031",
+      "input": {
+        "id": "icon-031",
+        "name": "바다",
+        "category": "PLACE",
+        "group": "place"
+      },
+      "output": {
+        "name_en": "Sea",
+        "motif_name": "Wave crest",
+        "visual_structure": "Curved top of a breaking wave",
+        "icon_subject_base": "Wave crest, Curved top of a breaking wave",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}

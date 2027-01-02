@@ -255,6 +255,8 @@ poc/ai-evaluation/
   - **2026-12-31: s13b 채택, icon-subject 새 baseline `v0.7.0-s13b`** (#25). 다음은 s13b에서 출발한 s13c (NATURE `motif_name` 제거, ACTIVITY 대상 선택 기준, `visual_structure` 선택형).
   - **2027-01-01: s13c-ab 채택, icon-subject 새 baseline `v0.7.0-s13c-ab`** (그림 `v0.7.2-23d-s13c-ab-ck550-40`). c / d 보류. temp 0에서도 출력이 달라질 수 있다 (볼링).
   - **다음: #26 (S14 Semantic Fidelity)** — icon_subject 프롬프트에 규칙을 더하는 방식은 멈추고, s13c-ab를 동결한 채 단계별 책임(형태 설명 · Style Spec · 번역 · 모티프 · 색 · LoRA)을 나눠 검증한다.
+    S14-1 (v0.7.2-26a) · S14-2 (v0.7.2-26b, Compact Style Spec 8 / 11) 완료.
+  - **2027-01-02: 아이콘 생성 실험 일시 중단** — 상태 · 재개 가이드: [`paused-2027-01-resume-guide.md`](../icon-generation-quality/paused-2027-01-resume-guide.md)
 - icon-style 실험 기록 (v0.7.1, canary 12개, judge 없음 — 개발자 이미지 판단. 결과 md: `poc/icon-generation-pipeline/eval-results-v0.7.1-*.md`)
 
   | 버전 | 모델 / Subject | 내용 | 판정 |

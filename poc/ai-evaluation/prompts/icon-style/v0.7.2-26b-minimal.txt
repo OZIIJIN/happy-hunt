@@ -1,0 +1,7 @@
+hhcrayonstyle
+
+Centered composition
+
+Balanced white margins
+
+Plain white background

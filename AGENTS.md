@@ -255,6 +255,9 @@ mflux로 돌린다. 같은 klein 계열이라도 9B는 비상업 라이선스이
     2026-12-31 **s13b 채택 — icon-subject 새 baseline `v0.7.0-s13b`** (#25, 해결 4 / 회귀 3). 다음은 s13b에서 출발한 s13c.
     2027-01-01 **s13c-ab 채택 — 새 baseline `v0.7.0-s13c-ab`** (NATURE `motif_name` 제거 + ACTIVITY 대상 선택 기준, 해결 5 / 회귀 3).
     다음은 #26 (S14 Semantic Fidelity) — s13c-ab 동결, icon_subject 프롬프트 규칙 추가는 멈추고 단계별 책임을 나눠 검증한다.
+    S14-1 · S14-2 완료 (S14-2: Compact Style Spec이 11줄 중 8 통과, 다음 검증 후보).
+  - **2027-01-02: 아이콘 생성 실험 전체 일시 중단** (icon-subject · icon-style · E8 LoRA). 한 달 실험했지만 채택할 파이프라인이 뚜렷하게 나오지 않았다.
+    멈춘 시점의 상태, 알게 된 것, 재개 순서, 환경(저장소 밖 LoRA 파일 등)은 `poc/icon-generation-quality/paused-2027-01-resume-guide.md`를 먼저 읽는다.
   - `poc/ai-evaluation/`: **모든 POC 공통 Prompt / Model Regression Runner**. 프롬프트·모델을
     바꾼 실험은 이 도구로 실행하고 이전 버전과 비교한다. 사용법·규칙·현재 상태는
     `poc/ai-evaluation/README.md`를 먼저 읽는다. 요점:

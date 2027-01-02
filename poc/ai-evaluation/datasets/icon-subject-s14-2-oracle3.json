@@ -1,0 +1,20 @@
+[
+  {
+    "id": "icon-016",
+    "name": "고드름",
+    "category": "NATURE",
+    "group": "state"
+  },
+  {
+    "id": "icon-028",
+    "name": "그림 그리기",
+    "category": "ACTIVITY",
+    "group": "activity"
+  },
+  {
+    "id": "icon-029",
+    "name": "스키",
+    "category": "ACTIVITY",
+    "group": "activity"
+  }
+]
