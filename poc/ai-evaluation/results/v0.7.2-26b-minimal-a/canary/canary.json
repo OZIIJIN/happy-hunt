@@ -1,0 +1,98 @@
+[
+  {
+    "id": "icon-001",
+    "input": {
+      "id": "icon-001",
+      "name": "딸기 케이크",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Strawberry Cake, Layered cake with strawberry slices",
+    "image": "canary/icon-001.png",
+    "cached": false
+  },
+  {
+    "id": "icon-009",
+    "input": {
+      "id": "icon-009",
+      "name": "크림 파스타",
+      "category": "FOOD",
+      "group": "compound"
+    },
+    "output": "Cream Pasta, Pasta swirl with a cream sauce drip",
+    "image": "canary/icon-009.png",
+    "cached": false
+  },
+  {
+    "id": "icon-016",
+    "input": {
+      "id": "icon-016",
+      "name": "고드름",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Ice Crystal, a six-sided geometric form, resembling a snowflake",
+    "image": "canary/icon-016.png",
+    "cached": false
+  },
+  {
+    "id": "icon-022",
+    "input": {
+      "id": "icon-022",
+      "name": "소나기",
+      "category": "NATURE",
+      "group": "time_phenomenon"
+    },
+    "output": "Shower Cloud, Cumulus cloud with a downward-pointing rain shaft.",
+    "image": "canary/icon-022.png",
+    "cached": false
+  },
+  {
+    "id": "icon-024",
+    "input": {
+      "id": "icon-024",
+      "name": "요가",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "yoga mat, rolled mat",
+    "image": "canary/icon-024.png",
+    "cached": false
+  },
+  {
+    "id": "icon-028",
+    "input": {
+      "id": "icon-028",
+      "name": "그림 그리기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Sketchbook, Open book with visible pencil",
+    "image": "canary/icon-028.png",
+    "cached": false
+  },
+  {
+    "id": "icon-029",
+    "input": {
+      "id": "icon-029",
+      "name": "스키",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Ski boot, High-heeled boot with a metal edging",
+    "image": "canary/icon-029.png",
+    "cached": false
+  },
+  {
+    "id": "icon-031",
+    "input": {
+      "id": "icon-031",
+      "name": "바다",
+      "category": "PLACE",
+      "group": "place"
+    },
+    "output": "Wave crest, Curved top of a breaking wave",
+    "image": "canary/icon-031.png",
+    "cached": false
+  }
+]

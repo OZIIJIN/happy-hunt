@@ -1,0 +1,38 @@
+[
+  {
+    "id": "icon-016",
+    "input": {
+      "id": "icon-016",
+      "name": "고드름",
+      "category": "NATURE",
+      "group": "state"
+    },
+    "output": "Icicles, three long tapering icicles of different lengths hanging down from a short horizontal roof edge",
+    "image": "canary/icon-016.png",
+    "cached": false
+  },
+  {
+    "id": "icon-028",
+    "input": {
+      "id": "icon-028",
+      "name": "그림 그리기",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Sketchbook, an open sketchbook with a simple drawn line on the page and a pencil resting across it",
+    "image": "canary/icon-028.png",
+    "cached": false
+  },
+  {
+    "id": "icon-029",
+    "input": {
+      "id": "icon-029",
+      "name": "스키",
+      "category": "ACTIVITY",
+      "group": "activity"
+    },
+    "output": "Skis, a pair of long narrow skis with curved-up tips, crossed with two ski poles",
+    "image": "canary/icon-029.png",
+    "cached": false
+  }
+]

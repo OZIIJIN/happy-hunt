@@ -1,0 +1,186 @@
+{
+  "config": {
+    "experiment": "icon-style",
+    "version": "v0.7.2-26b-compact-oracle",
+    "baseline": "v0.7.2-22b-oracle-C",
+    "model": "z-image turbo (원본 가중치 -q 8, 9 steps, seed 42, 768px), Style Spec 맨 앞 트리거 hhcrayonstyle + 자체 LoRA e8-2a (크레용 11장, rank 16) 550 step scale 1.0 — S14-2 Compact Style Spec, 22b Oracle subject (고드름 · 그림 그리기 · 스키), 3개 (#26)",
+    "temperature": 0,
+    "prompt": "prompts/icon-style/v0.7.2-26b-compact.txt",
+    "dataset": "datasets/icon-subject-s14-2-oracle3.json",
+    "options": {
+      "icon_subject_from": "v0.7.0-s13c-ab",
+      "render_model": {
+        "command": "mflux-generate-z-image-turbo",
+        "model": "z-image-turbo",
+        "quantization": 8,
+        "steps": 9,
+        "guidance": null,
+        "extraArgs": [
+          "--base-model",
+          "z-image-turbo",
+          "--lora-paths",
+          "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+          "--lora-scales",
+          "1.0"
+        ],
+        "width": 768,
+        "height": 768,
+        "seed": 42
+      },
+      "subject_overrides": "prompts/icon-style/v0.7.2-26b-oracle3-subjects.json"
+    }
+  },
+  "system_prompt": "hhcrayonstyle\n\nFine-grained matte wax crayon illustration\n\nShapes formed from flat color areas\n\nPreserve the subject's defining visual features\n\nCentered composition\n\nBalanced white margins\n\nPlain white background\n",
+  "started_at": "2027-01-01T15:10:11.152Z",
+  "results": [
+    {
+      "id": "icon-016",
+      "input": {
+        "id": "icon-016",
+        "name": "고드름",
+        "category": "NATURE",
+        "group": "state"
+      },
+      "output": {
+        "name_en": "Ice Crystal",
+        "visual_structure": "a six-sided geometric form, resembling a snowflake",
+        "icon_subject_base": "Icicles, three long tapering icicles of different lengths hanging down from a short horizontal roof edge",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-028",
+      "input": {
+        "id": "icon-028",
+        "name": "그림 그리기",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Drawing",
+        "motif_name": "Sketchbook",
+        "visual_structure": "Open book with visible pencil",
+        "icon_subject_base": "Sketchbook, an open sketchbook with a simple drawn line on the page and a pencil resting across it",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "id": "icon-029",
+      "input": {
+        "id": "icon-029",
+        "name": "스키",
+        "category": "ACTIVITY",
+        "group": "activity"
+      },
+      "output": {
+        "name_en": "Ski",
+        "motif_name": "Ski boot",
+        "visual_structure": "High-heeled boot with a metal edging",
+        "icon_subject_base": "Skis, a pair of long narrow skis with curved-up tips, crossed with two ski poles",
+        "output_structure": "split",
+        "split_categories": [
+          "FOOD",
+          "OBJECT",
+          "NATURE"
+        ],
+        "motif_structure_categories": [
+          "ACTIVITY",
+          "PLACE"
+        ],
+        "subject_source": "override",
+        "style_spec": "hhcrayonstyle, Fine-grained matte wax crayon illustration, Shapes formed from flat color areas, Preserve the subject's defining visual features, Centered composition, Balanced white margins, Plain white background",
+        "render_model": {
+          "command": "mflux-generate-z-image-turbo",
+          "model": "z-image-turbo",
+          "quantization": 8,
+          "steps": 9,
+          "guidance": null,
+          "extraArgs": [
+            "--base-model",
+            "z-image-turbo",
+            "--lora-paths",
+            "/Users/seoyejin/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors",
+            "--lora-scales",
+            "1.0"
+          ],
+          "width": 768,
+          "height": 768,
+          "seed": 42
+        }
+      },
+      "error": null,
+      "raw_output": "",
+      "latency_ms": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0
+    }
+  ]
+}
