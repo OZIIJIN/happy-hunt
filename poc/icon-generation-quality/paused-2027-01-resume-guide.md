@@ -45,7 +45,7 @@
 
 ## 5. 재개 절차
 
-1. 이 문서 → `gh issue list` (#26 S14, #14 E8) → 위 결과 md들을 읽는다.
+1. 이 문서 → 닫힌 #26 (S14) · #14 (E8)를 다시 연다 (`gh issue reopen`) → 위 결과 md들을 읽는다.
 2. 실험 절차는 skill `ai-eval-experiment`와 `poc/ai-evaluation/README.md`를 따른다 (plan → 확인 → 실행 → 결과 md).
 3. 환경 확인:
    - **LoRA 파일은 저장소 밖에 있다**: `~/models/lora-train/e8-2a-11img/adapters/0000550_adapter.safetensors` (1차 550 — 지금 기준).
@@ -64,9 +64,9 @@
 - 기존 결과 / 캐시를 지우거나 덮어쓰지 않는다.
 - 학습 데이터(ChatGPT 생성 이미지)는 출시 전 OpenAI 최신 약관을 다시 확인한다 (E8 결과 md).
 
-## 7. 열린 이슈 (중단 시점)
+## 7. 관련 이슈 (중단 시점)
 
-- #26 S14 Semantic Fidelity — S14-1 · S14-2 완료, S14-3 ~ S14-6 남음
-- #14 E8 Style LoRA — 일시 중단 중 (1차 550 사용)
-- #11 ai-eval이 canary 생성 시간 / 메모리를 기록하지 않음 (tooling)
-- #3 이미지 비교 grid / 색 수치 스크립트가 저장소 밖(세션 scratchpad)에 있음 (tooling) — 이번 달 그리드도 모두 scratchpad에서 만들었다
+- #26 S14 Semantic Fidelity — S14-1 · S14-2 완료, S14-3 ~ S14-6 남음. **not planned로 닫힘 (2027-01-02), 재개하면 다시 연다**
+- #14 E8 Style LoRA — 1차 550 사용, 2차 미채택. **not planned로 닫힘 (2027-01-02), 재개하면 다시 연다**
+- 열려 있음: #11 ai-eval이 canary 생성 시간 / 메모리를 기록하지 않음 (tooling)
+- 열려 있음: #3 이미지 비교 grid / 색 수치 스크립트가 저장소 밖(세션 scratchpad)에 있음 (tooling) — 이번 달 그리드도 모두 scratchpad에서 만들었다
