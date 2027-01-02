@@ -20,6 +20,8 @@
 > ([`eval-results-template-v0.7.0-s13c.md`](generated-templates/template-v0.7.0-s13c/eval-results-template-v0.7.0-s13c.md)). `visual_structure` 선택형(c / d)은 보류. PLACE 대상 선택 기준은 별도 실험.
 > 다음: #26 (S14 Semantic Fidelity) — s13c-ab 동결, icon_subject 프롬프트 규칙 추가 중단, 단계별 책임을 나눠 검증한다.
 
+> 2027-01-02: **아이콘 생성 실험 전체 일시 중단** (개발자 결정). 재개할 때는 [`paused-2027-01-resume-guide.md`](../icon-generation-quality/paused-2027-01-resume-guide.md)부터 읽는다.
+
 ## 동결 상태
 
 - baseline: `v0.7.0-s11` (`poc/ai-evaluation/configs/icon-subject-v0.7.0-s11.json`)
